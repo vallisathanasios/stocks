@@ -1,1022 +1,1763 @@
 <!DOCTYPE html>
-<html lang="el" class="light">
+<html lang="el" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Χαρτοφυλάκιο Επενδύσεων &amp; Μετοχών</title>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              800: '#16243d',
-              900: '#0f172a',
-              950: '#090e1a',
-            },
-          },
-        },
-      },
-    };
-  </script>
-  <!-- Chart.js via CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
   <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #059669;
+      --accent-bg: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --indigo: #4f46e5;
+      --indigo-bg: #eef2ff;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --sky: #0284c7;
+      --sky-bg: #f0f9ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
     }
-    .tabular-nums {
+
+    [data-theme="dark"] {
+      --bg: #090e1a;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263244;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #34d399;
+      --accent-bg: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --indigo: #818cf8;
+      --indigo-bg: rgba(99, 102, 241, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --sky: #38bdf8;
+      --sky-bg: rgba(14, 165, 233, 0.14);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
       font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
-    .custom-scroll::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
+
+    .hidden { display: none !important; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--text-muted); }
+    .text-gain { color: var(--accent); }
+    .text-loss { color: var(--danger); }
+    .text-indigo { color: var(--indigo); }
+    .text-amber { color: var(--amber); }
+    .text-sky { color: var(--sky); }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+
+    /* Buttons & Inputs */
+    button, input, select { font-family: inherit; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid transparent;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s ease;
+      background: var(--surface-2); color: var(--text); border-color: var(--border);
     }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
+    .btn:hover { filter: brightness(0.96); }
+    [data-theme="dark"] .btn:hover { filter: brightness(1.12); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: transparent; }
+    .btn-primary:hover { background: var(--primary-hover); filter: none; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .btn-danger-solid { background: var(--danger); color: #fff; border-color: transparent; }
+    .btn-icon { padding: 8px; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .input, .select {
+      width: 100%; padding: 9px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 14px; outline: none; transition: border-color 0.15s;
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background-color: rgba(148, 163, 184, 0.4);
-      border-radius: 9999px;
+    .input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+    .inline-input {
+      width: 96px; padding: 5px 8px; border-radius: 8px; text-align: right;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 13px; font-weight: 700; outline: none;
     }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      opacity: 0.6;
+    .inline-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-bg); }
+
+    /* Auth Screen */
+    .auth-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at top right, var(--accent-bg), transparent 55%), var(--bg);
+    }
+    .auth-card {
+      width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 30px; box-shadow: var(--shadow-lg);
+    }
+    .auth-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px; color: #fff; flex-shrink: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #059669 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+    .pass-wrap { position: relative; }
+    .pass-wrap .input { padding-right: 40px; }
+    .pass-toggle {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; color: var(--text-muted); cursor: pointer;
+      padding: 6px; display: flex; align-items: center;
+    }
+    .auth-error {
+      background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger);
+      padding: 10px 12px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 18px; cursor: pointer; }
+
+    /* Header & Tabs */
+    .header {
+      position: sticky; top: 0; z-index: 30; background: var(--surface);
+      border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0;
+    }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .user-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+      background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border);
+      font-size: 12.5px; font-weight: 700;
+    }
+    .tabs {
+      display: flex; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border-top: 1px solid var(--border); padding-top: 4px;
+    }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 11px 16px;
+      border: none; background: transparent; color: var(--text-muted); font-size: 13.5px;
+      font-weight: 600; cursor: pointer; white-space: nowrap; border-bottom: 2.5px solid transparent;
+      transition: 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Layout & Cards */
+    .main { padding: 22px 0 48px; }
+    .section-stack { display: flex; flex-direction: column; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-5-2 { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; }
+    .grid-3-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .card-highlight { border: 2px solid var(--accent-border); }
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .card-title { font-size: 15.5px; font-weight: 700; }
+    .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-icon {
+      width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: var(--accent-bg); color: var(--accent);
+    }
+    .kpi-icon.indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .kpi-icon.amber { background: var(--amber-bg); color: var(--amber); }
+    .kpi-value { font-size: 24px; font-weight: 800; margin-top: 8px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left; padding: 11px 12px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
+      background: var(--surface-2); border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-2); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-gain { background: var(--accent-bg); color: var(--accent); }
+    .badge-loss { background: var(--danger-bg); color: var(--danger); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge-sky { background: var(--sky-bg); color: var(--sky); }
+
+    /* Progress Bar */
+    .progress-track { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--sky), var(--indigo), var(--accent)); transition: width 0.3s; }
+
+    /* Chart Container */
+    .chart-box { position: relative; height: 270px; width: 100%; }
+    .chart-box-lg { position: relative; height: 310px; width: 100%; }
+    .chart-fallback {
+      height: 100%; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 13px; text-align: center; padding: 16px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    /* Toast */
+    .toast-wrap { position: fixed; bottom: 18px; right: 18px; z-index: 70; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
+    }
+
+    .summary-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: var(--radius-sm); background: var(--surface-2);
+      border: 1px solid var(--border); font-size: 12.5px; margin-bottom: 12px;
+    }
+
+    .fund-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-5-2, .grid-3-1 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hide-sm { display: none; }
+      .kpi-value { font-size: 21px; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 min-h-screen transition-colors duration-200 tabular-nums">
+<body>
+  <div id="toast-wrap" class="toast-wrap"></div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- ==================== SIGN-IN SCREEN ==================== -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-slate-50 to-emerald-50/40 dark:from-navy-950 dark:via-navy-900 dark:to-slate-900">
-    <div class="w-full max-w-md bg-white dark:bg-navy-900 rounded-3xl p-7 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xl">
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-emerald-600 dark:from-emerald-500 dark:to-teal-700 flex items-center justify-center text-white shadow-sm">
-            <i data-lucide="trending-up" class="w-5 h-5"></i>
+  <!-- ==================== SIGN-IN OVERLAY ==================== -->
+  <div id="auth-screen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
           </div>
           <div>
-            <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">Χαρτοφυλάκιο Επενδύσεων</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Σύνδεση στον λογαριασμό σας</p>
+            <div style="font-size:17px;font-weight:800;">Χαρτοφυλάκιο Επενδύσεων</div>
+            <div class="text-xs text-muted">Σύνδεση στον λογαριασμό σας</div>
           </div>
         </div>
-        <button type="button" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition" title="Εναλλαγή θέματος">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-        </button>
+        <button type="button" id="auth-theme-btn" class="btn btn-icon" title="Εναλλαγή θέματος"></button>
       </div>
 
-      <!-- Error Banner -->
-      <div id="auth-error" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-medium flex items-center gap-2">
-        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+      <div id="auth-error" class="auth-error hidden">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         <span>Λάθος email ή κωδικός πρόσβασης. Προσπαθήστε ξανά.</span>
       </div>
 
-      <form onsubmit="handleSignIn(event)" class="space-y-4">
-        <div>
-          <label for="auth-email" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Email</label>
-          <input type="email" id="auth-email" required autocomplete="username" placeholder="name@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+      <form id="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="auth-email">Email</label>
+          <input type="email" id="auth-email" class="input" required autocomplete="username" placeholder="name@example.com" />
         </div>
-
-        <div>
-          <label for="auth-password" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Κωδικός</label>
-          <div class="relative">
-            <input type="password" id="auth-password" required autocomplete="current-password" placeholder="••••••••••" class="w-full pl-3.5 pr-10 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
-            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition" title="Εμφάνιση/Απόκρυψη κωδικού">
-              <i id="auth-eye-show" data-lucide="eye" class="w-4 h-4"></i>
-              <i id="auth-eye-hide" data-lucide="eye-off" class="w-4 h-4 hidden"></i>
+        <div class="form-group">
+          <label class="form-label" for="auth-password">Κωδικός</label>
+          <div class="pass-wrap">
+            <input type="password" id="auth-password" class="input" required autocomplete="current-password" placeholder="••••••••••" />
+            <button type="button" id="pass-toggle-btn" class="pass-toggle" title="Εμφάνιση/Απόκρυψη κωδικού">
+              <svg id="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eye-closed" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
             </button>
           </div>
         </div>
-
-        <label class="flex items-center gap-2.5 cursor-pointer select-none pt-0.5">
-          <input type="checkbox" id="auth-remember" checked class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500" />
-          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Παραμονή συνδεδεμένος</span>
+        <label class="checkbox-row">
+          <input type="checkbox" id="auth-remember" checked />
+          <span>Παραμονή συνδεδεμένος</span>
         </label>
-
-        <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white shadow-sm transition flex items-center justify-center gap-2">
-          <i data-lucide="log-in" class="w-4 h-4"></i>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
           Είσοδος
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MAIN APP SHELL ==================== -->
+  <!-- ==================== MAIN APP ==================== -->
   <div id="app-shell" class="hidden">
-
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
-        <!-- Brand -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-emerald-600 dark:from-emerald-500 dark:to-teal-700 flex items-center justify-center text-white shadow-sm">
-            <i data-lucide="trending-up" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">Το Χαρτοφυλάκιό μου</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Βάλλης Αθανάσιος • Ενημέρωση: 02/12/2026</p>
-          </div>
-        </div>
-
-        <!-- Action Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Logged-in User Badge -->
-          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
-            <i data-lucide="user" class="w-3.5 h-3.5"></i>
-            <span id="header-user-name">Χρήστης</span>
-          </div>
-
-          <button onclick="exportBackup()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Εξαγωγή Backup</span>
-          </button>
-
-          <label class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
-            <i data-lucide="upload" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Εισαγωγή Backup</span>
-            <input type="file" id="import-file" accept=".json" class="hidden" onchange="importBackup(event)" />
-          </label>
-
-          <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 transition">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Επαναφορά</span>
-          </button>
-
-          <!-- Dark/Light Toggle -->
-          <button onclick="toggleTheme()" id="theme-toggle" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition" title="Εναλλαγή θέματος">
-            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-          </button>
-
-          <!-- Sign Out Button -->
-          <button onclick="handleSignOut()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition" title="Αποσύνδεση">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Αποσύνδεση</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 5-Tab Navigation -->
-      <nav class="flex gap-1 overflow-x-auto custom-scroll -mb-px" id="main-tabs">
-        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold border-b-2 transition">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          Σύνοψη
-        </button>
-        <button data-tab="stocks" onclick="switchTab('stocks')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold border-b-2 transition">
-          <i data-lucide="candlestick-chart" class="w-4 h-4"></i>
-          Μετοχές Πειραιώς
-        </button>
-        <button data-tab="dividends" onclick="switchTab('dividends')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold border-b-2 transition">
-          <i data-lucide="coins" class="w-4 h-4"></i>
-          Μερίσματα
-        </button>
-        <button data-tab="etf" onclick="switchTab('etf')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold border-b-2 transition">
-          <i data-lucide="globe" class="w-4 h-4"></i>
-          ETF Revolut
-        </button>
-        <button data-tab="monthly" onclick="switchTab('monthly')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold border-b-2 transition">
-          <i data-lucide="calendar-range" class="w-4 h-4"></i>
-          Μηνιαίες Καταβολές
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- ==================== TAB 1: DASHBOARD (ΣΥΝΟΨΗ) ==================== -->
-    <section id="tab-dashboard" class="tab-content space-y-6">
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Συνολική Περιουσία</span>
-            <span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <i data-lucide="wallet" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <p id="kpi-total-wealth" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">0,00 €</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Επενδύσεις, Alpha Gold &amp; Μετρητά</p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Επενδυμένο Κεφάλαιο</span>
-            <span class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <p id="kpi-invested" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">0,00 €</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Μετοχές, ETF Revolut &amp; Μηνιαίες Καταβολές</p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Συνολικό Κέρδος / Ζημία</span>
-            <span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <i data-lucide="trending-up" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <p id="kpi-profit" class="text-2xl font-extrabold mt-2">0,00 €</p>
-          <p id="kpi-profit-pct" class="text-xs font-semibold mt-1">0,00%</p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Συνολικά Μερίσματα</span>
-            <span class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-              <i data-lucide="coins" class="w-4 h-4"></i>
-            </span>
-          </div>
-          <p id="kpi-dividends" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">0,00 €</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Κέρδος Πωλήσεων Χ.Α.: <strong class="text-slate-700 dark:text-slate-300">4.774,20 €</strong></p>
-        </div>
-      </div>
-
-      <!-- Charts Row -->
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white mb-1">Κατανομή Περιουσίας</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Ποσοστιαία συμμετοχή ανά κατηγορία</p>
-          <div class="relative flex-1 min-h-[260px] flex items-center justify-center">
-            <canvas id="allocationDoughnutChart"></canvas>
-          </div>
-        </div>
-
-        <div class="lg:col-span-3 bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white mb-1">Αξία ανά Κατηγορία (€)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Σύγκριση επενδυτικών λογαριασμών &amp; διαθεσίμων</p>
-          <div class="relative flex-1 min-h-[260px]">
-            <canvas id="allocationBarChart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Editable Asset Buckets Table -->
-      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Αναλυτική Εικόνα Περιουσίας (Σύνοψη)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Οι τιμές Μετοχών, ETF Revolut και Μηνιαίων Καταβολών ενημερώνονται αυτόματα από τις αντίστοιχες καρτέλες</p>
-          </div>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
-              <tr>
-                <th class="px-5 py-3.5 font-semibold">Κατηγορία / Λογαριασμός</th>
-                <th class="px-5 py-3.5 font-semibold">Πηγή / Σημείωση</th>
-                <th class="px-5 py-3.5 font-semibold text-right">Αξία (€)</th>
-                <th class="px-5 py-3.5 font-semibold text-right">Βάρος (%)</th>
-              </tr>
-            </thead>
-            <tbody id="summary-buckets-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: GREEK STOCKS (ΠΕΙΡΑΙΩΣ) ==================== -->
-    <section id="tab-stocks" class="tab-content hidden space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Τρέχουσα Αξία Μετοχών</span>
-          <p id="stocks-total-current" class="text-xl font-bold text-slate-900 dark:text-white mt-1">0,00 €</p>
-          <p id="stocks-total-return" class="text-xs font-semibold mt-0.5">+0,00%</p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ταμειακά Διαθέσιμα Χρηματιστηριακού</span>
-          <div class="flex items-center gap-2 mt-1">
-            <input type="number" step="0.01" id="stocks-cash-input" oninput="updatePortfolioCash(this.value)" class="w-32 px-2.5 py-1 text-base font-bold rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none" />
-            <span class="text-sm font-bold text-slate-500">€</span>
-          </div>
-          <p class="text-xs text-slate-400 mt-0.5">Σύνολο Πειραιώς: <span id="stocks-grand-total" class="font-semibold text-slate-600 dark:text-slate-300">0,00 €</span></p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Μελλοντική Αξία Στόχων</span>
-          <p id="stocks-total-target" class="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">0,00 €</p>
-          <p id="stocks-target-upside" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">+0,00% από σήμερα</p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Αναμ. Μερίσματα 2026:</span>
-            <strong id="stocks-exp-div-2026" class="text-indigo-600 dark:text-indigo-400">0,00 €</strong>
-          </div>
-          <button onclick="openStockModal()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white transition shadow-sm">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            Νέα Κίνηση / Μετοχή
-          </button>
-        </div>
-      </div>
-
-      <!-- Stocks Table -->
-      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Ελληνικές Μετοχές (Χ.Α. — Πειραιώς)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Αλλάξτε απευθείας την «Τιμή Σήμερα» ή την «Τιμή Στόχο» • Κάντε κλικ στο όνομα για προβολή των πακέτων αγοράς (lots)</p>
-          </div>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
-              <tr>
-                <th class="px-4 py-3.5 font-semibold">Μετοχή</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Τεμάχια</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Μέση Τιμή</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Τιμή Σήμερα (€)</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Τρέχουσα Αξία</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Απόδοση</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Βάρος</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Στόχος (€)</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Αξία Στόχου</th>
-                <th class="px-4 py-3.5 font-semibold text-right">Περιθώριο</th>
-                <th class="px-4 py-3.5 font-semibold text-center">Ενέργεια</th>
-              </tr>
-            </thead>
-            <tbody id="stocks-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: DIVIDENDS (ΜΕΡΙΣΜΑΤΑ) ==================== -->
-    <section id="tab-dividends" class="tab-content hidden space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Σύνολο Μερισμάτων</span>
-          <p id="div-kpi-total" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">0,00 €</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Συνολικές εισπράξεις</p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Επενδεδυμένα</span>
-          <p id="div-kpi-invested" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">0,00 €</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Επανεπενδύθηκαν στο χαρτοφυλάκιο</p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Αδιάθετα</span>
-          <p id="div-kpi-available" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-2">0,00 €</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Διαθέσιμα προς επένδυση</p>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Αναμενόμενα 2026</span>
-          <p id="div-kpi-expected" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-2">0,00 €</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Βάσει τρεχόντων τεμαχίων</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white mb-1">Συνολικά Μερίσματα ανά Εταιρεία</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Κατάταξη εταιρειών βάσει εισπραχθέντων μερισμάτων (€)</p>
-          <div class="h-64">
-            <canvas id="dividendsBarChart"></canvas>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white mb-4">Καταχώριση Νέου Μερίσματος</h2>
-          <form onsubmit="addDividend(event)" class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Εταιρεία</label>
-              <input type="text" id="new-div-company" required placeholder="π.χ. ΕΛΠΕ, ΔΕΗ, METLEN" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none uppercase" />
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ποσό (€)</label>
-                <input type="number" step="0.001" min="0.01" id="new-div-amount" required placeholder="120.50" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ημερομηνία</label>
-                <input type="date" id="new-div-date" required class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none" />
-              </div>
+    <header class="header">
+      <div class="container">
+        <div class="header-top">
+          <div class="brand">
+            <div class="brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Κατάσταση</label>
-              <select id="new-div-status" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none">
-                <option value="ΑΔΙΑΘΕΤΟ">ΑΔΙΑΘΕΤΟ</option>
-                <option value="ΕΠΕΝΔΕΔΥΜΕΝΟ">ΕΠΕΝΔΕΔΥΜΕΝΟ</option>
-              </select>
+              <div style="font-size:17px;font-weight:800;">Το Χαρτοφυλάκιό μου</div>
+              <div class="text-xs text-muted">Βάλλης Αθανάσιος • Ενημέρωση: 02/12/2026</div>
             </div>
-            <button type="submit" class="w-full py-2.5 text-sm font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white transition shadow-sm">
-              Προσθήκη Μερίσματος
+          </div>
+
+          <div class="header-actions">
+            <span class="user-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span id="header-user-name">Θάνος Β.</span>
+            </span>
+
+            <button type="button" id="btn-export" class="btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="hide-sm">Εξαγωγή Backup</span>
             </button>
-          </form>
+
+            <label class="btn" style="cursor:pointer;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span class="hide-sm">Εισαγωγή Backup</span>
+              <input type="file" id="input-import" accept=".json" class="hidden" />
+            </label>
+
+            <button type="button" id="btn-reset" class="btn btn-danger">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span class="hide-sm">Επαναφορά</span>
+            </button>
+
+            <button type="button" id="header-theme-btn" class="btn btn-icon" title="Εναλλαγή θέματος"></button>
+
+            <button type="button" id="btn-signout" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span class="hide-sm">Αποσύνδεση</span>
+            </button>
+          </div>
         </div>
+
+        <nav class="tabs" id="nav-tabs">
+          <button type="button" class="tab-btn active" data-tab="dashboard">Σύνοψη</button>
+          <button type="button" class="tab-btn" data-tab="stocks">Μετοχές Πειραιώς</button>
+          <button type="button" class="tab-btn" data-tab="dividends">Μερίσματα</button>
+          <button type="button" class="tab-btn" data-tab="etf">ETF Revolut</button>
+          <button type="button" class="tab-btn" data-tab="monthly">Μηνιαίες Καταβολές</button>
+        </nav>
       </div>
+    </header>
 
-      <!-- Dividends Table -->
-      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-200 dark:border-slate-800">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Ιστορικό Εισπραχθέντων Μερισμάτων</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Κάντε κλικ στην κατάσταση για εναλλαγή μεταξύ «ΕΠΕΝΔΕΔΥΜΕΝΟ» και «ΑΔΙΑΘΕΤΟ»</p>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
-              <tr>
-                <th class="px-5 py-3.5 font-semibold">#</th>
-                <th class="px-5 py-3.5 font-semibold">Ημερομηνία</th>
-                <th class="px-5 py-3.5 font-semibold">Εταιρεία</th>
-                <th class="px-5 py-3.5 font-semibold text-right">Ποσό (€)</th>
-                <th class="px-5 py-3.5 font-semibold text-center">Κατάσταση</th>
-                <th class="px-5 py-3.5 font-semibold text-center">Διαγραφή</th>
-              </tr>
-            </thead>
-            <tbody id="dividends-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: ETF REVOLUT ==================== -->
-    <section id="tab-etf" class="tab-content hidden space-y-6">
-      <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 mb-2">
-              <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
-              Revolut
-            </span>
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white">ETF World ex USA — Revolut</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Μακροπρόθεσμη παγκόσμια έκθεση εκτός ΗΠΑ • Επεξεργασία τιμής σε πραγματικό χρόνο</p>
-          </div>
-          <button onclick="openEtfModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white transition shadow-sm">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            Νέα Αγορά ETF (Revolut)
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-5">
-          <div>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Συνολικά Τεμάχια</span>
-            <p id="etf-shares" class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">0</p>
-          </div>
-          <div>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Μέση Τιμή Κτήσης</span>
-            <p id="etf-avg-price" class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">0,00 €</p>
-          </div>
-          <div>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Τιμή Σήμερα (€)</span>
-            <input type="number" step="0.01" id="etf-current-price" oninput="updateEtfPrice(this.value)" class="mt-0.5 w-28 px-2.5 py-1 text-base font-bold rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none" />
-          </div>
-          <div>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Κόστος Κτήσης</span>
-            <p id="etf-cost" class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">0,00 €</p>
-          </div>
-          <div>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Τρέχουσα Αξία</span>
-            <p id="etf-value" class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">0,00 €</p>
-          </div>
-          <div>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Απόδοση</span>
-            <p id="etf-return" class="text-lg font-bold mt-0.5">+0,00%</p>
-            <p id="etf-profit-eur" class="text-xs font-semibold text-slate-500">+0,00 €</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Revolut ETF Purchase Lots Table -->
-      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-200 dark:border-slate-800">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Ιστορικό Αγορών ETF (Revolut)</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Αναλυτικά πακέτα αγοράς (lots) και κόστος κτήσης</p>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
-              <tr>
-                <th class="px-5 py-3.5 font-semibold">#</th>
-                <th class="px-5 py-3.5 font-semibold text-right">Τεμάχια</th>
-                <th class="px-5 py-3.5 font-semibold text-right">Τιμή Αγοράς (€)</th>
-                <th class="px-5 py-3.5 font-semibold text-right">Κόστος (€)</th>
-                <th class="px-5 py-3.5 font-semibold text-right">Τρέχουσα Αξία (€)</th>
-                <th class="px-5 py-3.5 font-semibold text-right">Απόδοση</th>
-              </tr>
-            </thead>
-            <tbody id="etf-lots-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 5: MONTHLY CONTRIBUTIONS (ΜΗΝΙΑΙΕΣ ΚΑΤΑΒΟΛΕΣ) ==================== -->
-    <section id="tab-monthly" class="tab-content hidden space-y-6">
-
-      <!-- PROMINENT LIVE PRICING & ANALYTICS PANEL -->
-      <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border-2 border-emerald-500/30 dark:border-emerald-500/40 shadow-sm space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                Ζωντανή Αποτίμηση
-              </span>
-              <span id="prog-month-badge" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Μήνας 12</span>
+    <main class="main container">
+      <!-- ==================== TAB 1: ΣΥΝΟΨΗ ==================== -->
+      <section id="tab-dashboard" class="section-stack">
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Συνολική Περιουσία</span>
+              <span class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
             </div>
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Τρέχουσα Αποτίμηση &amp; Σύγκριση με Μέση Εκτίμηση (8,4%)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Πληκτρολογήστε την τρέχουσα τιμή μονάδας για τα 3 τμήματα του προγράμματος για άμεσο υπολογισμό απόδοσης &amp; σύγκρισης</p>
-          </div>
-          <button onclick="openMonthlyModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white transition shadow-sm">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            Νέα Μηνιαία Καταβολή
-          </button>
-        </div>
-
-        <!-- 3 Editable Fund Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="three-funds-grid">
-          <!-- Rendered by JS -->
-        </div>
-
-        <!-- 4 Program KPI Summary Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Τρέχουσα Αξία Προγράμματος</span>
-            <p id="prog-kpi-value" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0,00 €</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Άθροισμα των 3 τμημάτων</p>
+            <div id="kpi-total-wealth" class="kpi-value">0,00 €</div>
+            <div class="kpi-sub">Επενδύσεις, Alpha Gold &amp; Μετρητά</div>
           </div>
 
-          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Σύνολο Καταβολών</span>
-            <p id="prog-kpi-paid" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0,00 €</p>
-            <p id="prog-kpi-net" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Καθαρό Επενδεδυμένο: 0,00 €</p>
-          </div>
-
-          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Απόδοση Προγράμματος</span>
-            <p id="prog-kpi-return" class="text-2xl font-extrabold mt-1">0,00%</p>
-            <p id="prog-kpi-return-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed"></p>
-          </div>
-
-          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Σύγκριση με Μέση Εκτίμηση (8,4%)</span>
-            <div class="flex items-center gap-2 mt-1">
-              <p id="prog-kpi-diff-eur" class="text-2xl font-extrabold">0,00 €</p>
-              <span id="prog-kpi-diff-badge" class="px-2 py-0.5 rounded-full text-xs font-bold">0,00%</span>
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Επενδυμένο Κεφάλαιο</span>
+              <span class="kpi-icon indigo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
             </div>
-            <p id="prog-kpi-diff-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+            <div id="kpi-invested" class="kpi-value">0,00 €</div>
+            <div class="kpi-sub">Μετοχές, ETF Revolut &amp; Μηνιαίες Καταβολές</div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Συνολικό Κέρδος / Ζημία</span>
+              <span class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+            </div>
+            <div id="kpi-profit" class="kpi-value">0,00 €</div>
+            <div id="kpi-profit-pct" class="kpi-sub font-bold">0,00%</div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Συνολικά Μερίσματα</span>
+              <span class="kpi-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+            </div>
+            <div id="kpi-dividends" class="kpi-value">0,00 €</div>
+            <div class="kpi-sub">Κέρδος Πωλήσεων Χ.Α.: <strong id="kpi-realized-sales">4.774,20 €</strong></div>
           </div>
         </div>
 
-        <!-- Visual Comparison Bar: Actual vs 6% / 8.4% / 10% -->
-        <div class="rounded-2xl p-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Θέση Πραγματικής Αξίας έναντι Σεναρίων (<span id="comp-month-label">Μήνας 12</span>)</h3>
-            <span id="comp-status-text" class="text-xs font-semibold"></span>
+        <div class="grid-5-2">
+          <div class="card">
+            <div class="card-title">Κατανομή Περιουσίας</div>
+            <div class="card-sub" style="margin-bottom:12px;">Ποσοστιαία συμμετοχή ανά κατηγορία</div>
+            <div class="chart-box"><canvas id="chart-doughnut"></canvas></div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
-              <span class="text-slate-500 dark:text-slate-400 block">Συντηρητική (6%)</span>
-              <strong id="comp-est-6" class="text-sm text-sky-600 dark:text-sky-400">0,00 €</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-white dark:bg-navy-900 border-2 border-indigo-500/40">
-              <span class="text-indigo-600 dark:text-indigo-400 font-semibold block">Μέση Εκτίμηση (8,4%)</span>
-              <strong id="comp-est-84" class="text-sm text-indigo-700 dark:text-indigo-300">0,00 €</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
-              <span class="text-slate-500 dark:text-slate-400 block">Αισιόδοξη (10%)</span>
-              <strong id="comp-est-10" class="text-sm text-amber-600 dark:text-amber-400">0,00 €</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-500/50">
-              <span class="text-emerald-700 dark:text-emerald-300 font-semibold block">Πραγματική Τρέχουσα</span>
-              <strong id="comp-actual" class="text-sm text-emerald-700 dark:text-emerald-300">0,00 €</strong>
+          <div class="card">
+            <div class="card-title">Αξία ανά Κατηγορία (€)</div>
+            <div class="card-sub" style="margin-bottom:12px;">Σύγκριση επενδυτικών λογαριασμών &amp; διαθεσίμων</div>
+            <div class="chart-box"><canvas id="chart-bar"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Αναλυτική Εικόνα Περιουσίας</div>
+              <div class="card-sub">Μπορείτε να επεξεργαστείτε απευθείας τα ποσά Alpha Gold &amp; Μετρητών. Οι επενδύσεις ενημερώνονται αυτόματα.</div>
             </div>
           </div>
-          <!-- Progress Gauge Bar -->
-          <div class="pt-2">
-            <div class="relative h-3 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-              <div id="comp-bar-fill" class="h-full rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500 transition-all duration-300" style="width: 50%"></div>
-            </div>
-            <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-              <span>Συντηρητική (6%)</span>
-              <span>Μέση (8,4%)</span>
-              <span>Αισιόδοξη (10%)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Chart: Actual vs Estimates (Months 1-12+) -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white mb-1">Πραγματική Εξέλιξη vs Εκτιμήσεις (6% / 8,4% / 10%)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Μηνιαία σύγκριση πραγματικής αξίας προγράμματος με τη Μέση Εκτίμηση (8,4%)</p>
-          <div class="h-72">
-            <canvas id="monthlyActualVsEstChart"></canvas>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
-          <div class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Ιστορικό Μηνιαίων Καταβολών</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Καταβληθέν, Πραγματική Αξία &amp; Εκτίμηση 8,4%</p>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <label for="monthly-year-filter" class="sr-only">Επιλογή Έτους</label>
-                <select id="monthly-year-filter" onchange="onMonthlyYearChange(this.value)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 outline-none cursor-pointer">
-                </select>
-              </div>
-            </div>
-            <!-- Compact summary strip for selected year -->
-            <div id="monthly-year-summary" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 text-[11px] text-slate-600 dark:text-slate-300">
-            </div>
-          </div>
-          <div class="overflow-y-auto custom-scroll max-h-80 flex-1">
-            <table class="w-full text-xs text-left">
-              <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 sticky top-0">
+          <div class="table-wrap">
+            <table>
+              <thead>
                 <tr>
-                  <th class="px-3 py-2.5 font-semibold">Μήνας</th>
-                  <th class="px-3 py-2.5 font-semibold text-right">Καταβλ.</th>
-                  <th class="px-3 py-2.5 font-semibold text-right">Αξία</th>
-                  <th class="px-3 py-2.5 font-semibold text-right">Εκτ. 8,4%</th>
+                  <th>Κατηγορία / Λογαριασμός</th>
+                  <th>Πηγή / Σημείωση</th>
+                  <th class="text-right">Αξία (€)</th>
+                  <th class="text-right">Βάρος (%)</th>
                 </tr>
               </thead>
-              <tbody id="monthly-history-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+              <tbody id="summary-tbody"></tbody>
             </table>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- 25-Year Projection Chart -->
-      <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Εκτιμώμενη Εξέλιξη (25ετία)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">12 έτη καταβολών (36.000 €) &amp; ανατοκισμός έως το 25ο έτος</p>
+      <!-- ==================== TAB 2: ΜΕΤΟΧΕΣ ΠΕΙΡΑΙΩΣ ==================== -->
+      <section id="tab-stocks" class="section-stack hidden">
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-label">Τρέχουσα Αξία Μετοχών</div>
+            <div id="stocks-val" class="kpi-value">0,00 €</div>
+            <div id="stocks-ret" class="kpi-sub font-bold">0,00%</div>
           </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-medium">6%: 107.663 €</span>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-medium">8,4%: 167.319 €</span>
-            <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-medium">10%: 223.957 €</span>
+          <div class="card">
+            <div class="kpi-label">Ταμειακά Διαθέσιμα Χ.Α.</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+              <input type="number" step="0.01" id="stocks-cash-input" class="inline-input" style="width:120px;font-size:16px;" />
+              <span class="font-bold text-muted">€</span>
+            </div>
+            <div class="kpi-sub">Σύνολο Πειραιώς: <strong id="stocks-grand">0,00 €</strong></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Μελλοντική Αξία Στόχων</div>
+            <div id="stocks-target-val" class="kpi-value text-gain">0,00 €</div>
+            <div id="stocks-target-upside" class="kpi-sub text-gain font-bold">+0,00%</div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div class="text-xs text-muted" style="display:flex;justify-content:space-between;">
+              <span>Αναμ. Μερίσματα 2026:</span>
+              <strong id="stocks-exp-div" class="text-indigo">0,00 €</strong>
+            </div>
+            <button type="button" id="btn-add-stock" class="btn btn-primary" style="width:100%;">+ Νέα Αγορά / Μετοχή</button>
           </div>
         </div>
-        <div class="h-80">
-          <canvas id="projection25Chart"></canvas>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ελληνικές Μετοχές (Χ.Α. — Πειραιώς)</div>
+              <div class="card-sub">Αλλάξτε απευθείας την Τιμή Σήμερα ή τον Στόχο • Κάντε κλικ σε μια μετοχή για τα πακέτα αγοράς (lots)</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Μετοχή</th>
+                  <th class="text-right">Τεμάχια</th>
+                  <th class="text-right">Μέση Τιμή</th>
+                  <th class="text-right">Τιμή Σήμερα (€)</th>
+                  <th class="text-right">Τρέχουσα Αξία</th>
+                  <th class="text-right">Απόδοση</th>
+                  <th class="text-right">Βάρος</th>
+                  <th class="text-right">Στόχος (€)</th>
+                  <th class="text-right">Αξία Στόχου</th>
+                  <th class="text-right">Περιθώριο</th>
+                </tr>
+              </thead>
+              <tbody id="stocks-tbody"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:4px;">Αναμενόμενα Μερίσματα 2026 (βάσει τρεχόντων τεμαχίων)</div>
+          <div class="card-sub" style="margin-bottom:12px;">Εκτιμώμενες αποδόσεις μερισμάτων ανά μετοχή</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Μετοχή</th>
+                  <th class="text-right">Τεμάχια</th>
+                  <th class="text-right">Μέρισμα / Μετοχή (€)</th>
+                  <th class="text-right">Εκτιμώμενο Σύνολο (€)</th>
+                </tr>
+              </thead>
+              <tbody id="exp-div-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ΜΕΡΙΣΜΑΤΑ ==================== -->
+      <section id="tab-dividends" class="section-stack hidden">
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-label">Σύνολο Μερισμάτων</div>
+            <div id="div-total" class="kpi-value">0,00 €</div>
+            <div class="kpi-sub">Συνολικές εισπράξεις</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Επενδεδυμένα</div>
+            <div id="div-invested" class="kpi-value text-gain">0,00 €</div>
+            <div class="kpi-sub">Επανεπενδύθηκαν</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Αδιάθετα</div>
+            <div id="div-available" class="kpi-value text-amber">0,00 €</div>
+            <div class="kpi-sub">Διαθέσιμα προς επένδυση</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Αναμενόμενα 2026</div>
+            <div id="div-expected" class="kpi-value text-indigo">0,00 €</div>
+            <div class="kpi-sub">Εκτίμηση τρέχοντος έτους</div>
+          </div>
+        </div>
+
+        <div class="grid-3-1">
+          <div class="card">
+            <div class="card-title">Μερίσματα ανά Εταιρεία (€)</div>
+            <div class="card-sub" style="margin-bottom:12px;">Συνολικές εισπράξεις ανά εταιρεία</div>
+            <div class="chart-box"><canvas id="chart-dividends"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">+ Προσθήκη Μερίσματος</div>
+            <form id="form-add-dividend">
+              <div class="form-group">
+                <label class="form-label">Εταιρεία</label>
+                <input type="text" id="div-in-company" class="input" required placeholder="π.χ. ΕΛΠΕ" />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label class="form-label">Ποσό (€)</label>
+                  <input type="number" step="0.001" min="0.01" id="div-in-amount" class="input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Ημερομηνία</label>
+                  <input type="date" id="div-in-date" class="input" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Κατάσταση</label>
+                <select id="div-in-status" class="select">
+                  <option value="ΑΔΙΑΘΕΤΟ">ΑΔΙΑΘΕΤΟ</option>
+                  <option value="ΕΠΕΝΔΕΔΥΜΕΝΟ">ΕΠΕΝΔΕΔΥΜΕΝΟ</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Καταχώρηση</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ιστορικό Μερισμάτων</div>
+              <div class="card-sub">Κάντε κλικ στην κατάσταση για εναλλαγή ΕΠΕΝΔΕΔΥΜΕΝΟ / ΑΔΙΑΘΕΤΟ</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Ημερομηνία</th>
+                  <th>Εταιρεία</th>
+                  <th class="text-right">Ποσό (€)</th>
+                  <th class="text-center">Κατάσταση</th>
+                  <th class="text-center">Διαγραφή</th>
+                </tr>
+              </thead>
+              <tbody id="dividends-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ETF REVOLUT ==================== -->
+      <section id="tab-etf" class="section-stack hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="badge badge-indigo" style="margin-bottom:6px;">Revolut</span>
+              <div class="card-title" style="font-size:19px;">ETF WORLD EX USA — Revolut</div>
+              <div class="card-sub">Επεξεργαστείτε την τρέχουσα τιμή για ζωντανή αποτίμηση</div>
+            </div>
+            <button type="button" id="btn-add-etf" class="btn btn-primary">+ Νέα Αγορά ETF</button>
+          </div>
+
+          <div class="grid-3" style="margin-top:14px;">
+            <div class="fund-card">
+              <div class="text-xs text-muted">Συνολικά Τεμάχια &amp; Μέση Τιμή</div>
+              <div id="etf-qty" style="font-size:20px;font-weight:800;">0</div>
+              <div class="text-xs text-muted">Μέση Τιμή Κτήσης: <strong id="etf-avg">0,00 €</strong></div>
+            </div>
+            <div class="fund-card">
+              <div class="text-xs text-muted">Τρέχουσα Τιμή (€)</div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <input type="number" step="0.01" id="etf-price-input" class="inline-input" style="width:120px;font-size:18px;" />
+                <span class="font-bold text-muted">€</span>
+              </div>
+              <div class="text-xs text-muted">Κόστος Κτήσης: <strong id="etf-cost">0,00 €</strong></div>
+            </div>
+            <div class="fund-card">
+              <div class="text-xs text-muted">Τρέχουσα Αξία &amp; Απόδοση</div>
+              <div id="etf-val" style="font-size:20px;font-weight:800;" class="text-gain">0,00 €</div>
+              <div id="etf-ret" class="text-xs font-bold">+0,00%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px;">Ιστορικό Αγορών ETF (Revolut)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="text-right">Τεμάχια</th>
+                  <th class="text-right">Τιμή Αγοράς (€)</th>
+                  <th class="text-right">Κόστος (€)</th>
+                  <th class="text-right">Τρέχουσα Αξία (€)</th>
+                  <th class="text-right">Απόδοση</th>
+                </tr>
+              </thead>
+              <tbody id="etf-lots-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ΜΗΝΙΑΙΕΣ ΚΑΤΑΒΟΛΕΣ ==================== -->
+      <section id="tab-monthly" class="section-stack hidden">
+        <div class="card card-highlight">
+          <div class="card-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <span class="badge badge-gain">Ζωντανή Αποτίμηση 3 Τμημάτων</span>
+                <span id="prog-month-badge" class="text-xs font-bold text-muted">Μήνας 12</span>
+              </div>
+              <div class="card-title" style="font-size:18px;">Τρέχουσα Αποτίμηση &amp; Σύγκριση με Μέση Εκτίμηση (8,4%)</div>
+              <div class="card-sub">Αλλάξτε τις τρέχουσες τιμές των 3 τμημάτων για άμεσο υπολογισμό απόδοσης και συγχρονισμό με τη Σύνοψη</div>
+            </div>
+            <button type="button" id="btn-add-month" class="btn btn-primary">+ Καταχώρηση Νέου Μήνα</button>
+          </div>
+
+          <div class="grid-3" id="funds-grid" style="margin-bottom:18px;"></div>
+
+          <div class="grid-4" style="margin-bottom:18px;">
+            <div class="fund-card">
+              <div class="text-xs text-muted">Τρέχουσα Αξία Προγράμματος</div>
+              <div id="prog-val" style="font-size:22px;font-weight:800;">0,00 €</div>
+              <div class="text-xs text-muted">Άθροισμα των 3 τμημάτων</div>
+            </div>
+            <div class="fund-card">
+              <div class="text-xs text-muted">Σύνολο Καταβολών</div>
+              <div id="prog-paid" style="font-size:22px;font-weight:800;">0,00 €</div>
+              <div id="prog-net" class="text-xs text-muted">Καθαρό Επενδεδυμένο: 0,00 €</div>
+            </div>
+            <div class="fund-card">
+              <div class="text-xs text-muted">Απόδοση Προγράμματος</div>
+              <div id="prog-ret-net" style="font-size:22px;font-weight:800;">0,00%</div>
+              <div id="prog-ret-paid" class="text-xs text-muted">Έναντι καταβολών: 0,00%</div>
+            </div>
+            <div class="fund-card">
+              <div class="text-xs text-muted">vs Μέση Εκτίμηση (8,4%)</div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="prog-diff-eur" style="font-size:20px;font-weight:800;">0,00 €</span>
+                <span id="prog-diff-badge" class="badge badge-gain">0,00%</span>
+              </div>
+              <div id="prog-diff-label" class="text-xs font-bold"></div>
+            </div>
+          </div>
+
+          <div class="fund-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">
+              <strong class="text-sm">Σύγκριση με Σενάρια (<span id="comp-m-text">Μήνας 12</span>)</strong>
+              <span id="comp-status-badge" class="badge badge-gain"></span>
+            </div>
+            <div class="grid-4" style="gap:10px;">
+              <div><div class="text-xs text-muted">Συντηρητική (6%)</div><strong id="comp-6" class="text-sky">0,00 €</strong></div>
+              <div><div class="text-xs text-indigo font-bold">Μέση Εκτίμηση (8,4%)</div><strong id="comp-84" class="text-indigo">0,00 €</strong></div>
+              <div><div class="text-xs text-muted">Αισιόδοξη (10%)</div><strong id="comp-10" class="text-amber">0,00 €</strong></div>
+              <div><div class="text-xs text-gain font-bold">Πραγματική Τρέχουσα</div><strong id="comp-act" class="text-gain">0,00 €</strong></div>
+            </div>
+            <div class="progress-track"><div id="comp-bar" class="progress-fill" style="width:50%;"></div></div>
+          </div>
+        </div>
+
+        <div class="grid-3-1">
+          <div class="card">
+            <div class="card-title">Πραγματική Εξέλιξη vs Εκτιμήσεις (6% / 8,4% / 10%)</div>
+            <div class="card-sub" style="margin-bottom:12px;">Μηνιαία πορεία πραγματικής αξίας έναντι Μέσης Εκτίμησης</div>
+            <div class="chart-box-lg"><canvas id="chart-monthly"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <div class="card-title">Ιστορικό Καταβολών</div>
+                <div class="card-sub">Επιλέξτε έτος προβολής</div>
+              </div>
+              <select id="monthly-year-select" class="select" style="width:auto;padding:6px 10px;font-size:12.5px;"></select>
+            </div>
+            <div id="monthly-year-summary" class="summary-strip"></div>
+            <div class="table-wrap" style="max-height:290px;overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Μήνας</th>
+                    <th class="text-right">Καταβλ.</th>
+                    <th class="text-right">Αξία</th>
+                    <th class="text-right">Εκτ. 8,4%</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <!-- ==================== MODALS ==================== -->
-
-  <!-- Stock Transaction Modal -->
-  <div id="stock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Νέα Κίνηση / Προσθήκη Μετοχής</h3>
-        <button onclick="closeModal('stock-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">✕</button>
+  <!-- Add Stock Modal -->
+  <div id="modal-stock" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <strong style="font-size:16px;">Νέα Αγορά / Προσθήκη Μετοχής</strong>
+        <button type="button" class="btn btn-sm" data-close="modal-stock">✕</button>
       </div>
-      <form onsubmit="saveStockTransaction(event)" class="space-y-3.5">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Τύπος Κίνησης</label>
-            <select id="tx-type" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none">
-              <option value="buy">Αγορά</option>
-              <option value="sell">Πώληση</option>
-            </select>
+      <form id="form-stock">
+        <div class="form-group">
+          <label class="form-label">Μετοχή (Σύμβολο)</label>
+          <input type="text" id="st-name" class="input" list="stocks-datalist" required placeholder="π.χ. ΕΛΠΕ" />
+          <datalist id="stocks-datalist"></datalist>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label class="form-label">Τεμάχια</label>
+            <input type="number" id="st-qty" class="input" min="1" step="1" required />
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Σύμβολο / Μετοχή</label>
-            <input type="text" id="tx-name" required list="existing-stocks-list" placeholder="π.χ. ΕΛΠΕ" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none uppercase" />
-            <datalist id="existing-stocks-list"></datalist>
+          <div class="form-group">
+            <label class="form-label">Τιμή Αγοράς (€)</label>
+            <input type="number" id="st-price" class="input" min="0.0001" step="0.0001" required />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Τεμάχια</label>
-            <input type="number" step="1" min="1" id="tx-qty" required class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label class="form-label">Τιμή Στόχος (€) (προαιρετικό)</label>
+            <input type="number" id="st-target" class="input" min="0.01" step="0.01" />
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Τιμή Συναλλαγής (€)</label>
-            <input type="number" step="0.0001" min="0.0001" id="tx-price" required class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
+          <div class="form-group">
+            <label class="form-label">Σημείωση</label>
+            <input type="text" id="st-note" class="input" value="ΑΓΟΡΑ" />
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Τιμή Στόχος (€) <span class="font-normal text-slate-400">(για νέα μετοχή)</span></label>
-          <input type="number" step="0.01" min="0.01" id="tx-target" placeholder="Προαιρετικό" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('stock-modal')" class="px-4 py-2 text-sm font-medium rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ακύρωση</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-900 dark:bg-emerald-600 text-white">Αποθήκευση</button>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="modal-stock">Ακύρωση</button>
+          <button type="submit" class="btn btn-primary">Αποθήκευση</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Stock Lots Modal -->
-  <div id="lots-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="lots-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Πακέτα Αγοράς</h3>
-        <button onclick="closeModal('lots-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">✕</button>
+  <div id="modal-lots" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="lots-title" style="font-size:16px;">Πακέτα Αγοράς</strong>
+        <button type="button" class="btn btn-sm" data-close="modal-lots">✕</button>
       </div>
-      <div class="max-h-72 overflow-y-auto custom-scroll">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
+      <div class="table-wrap">
+        <table>
+          <thead>
             <tr>
-              <th class="px-3 py-2 font-semibold">#</th>
-              <th class="px-3 py-2 font-semibold text-right">Τεμάχια</th>
-              <th class="px-3 py-2 font-semibold text-right">Τιμή (€)</th>
-              <th class="px-3 py-2 font-semibold text-right">Κόστος (€)</th>
+              <th>#</th>
+              <th class="text-right">Τεμάχια</th>
+              <th class="text-right">Τιμή (€)</th>
+              <th class="text-right">Κόστος (€)</th>
+              <th>Σημείωση</th>
             </tr>
           </thead>
-          <tbody id="lots-modal-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          <tbody id="lots-tbody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- ETF Purchase Modal (Revolut) -->
-  <div id="etf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Νέα Αγορά ETF (Revolut)</h3>
-        <button onclick="closeModal('etf-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">✕</button>
+  <!-- Add ETF Modal -->
+  <div id="modal-etf" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <strong style="font-size:16px;">Νέα Αγορά ETF (Revolut)</strong>
+        <button type="button" class="btn btn-sm" data-close="modal-etf">✕</button>
       </div>
-      <form onsubmit="saveEtfPurchase(event)" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ποσό Αγοράς (€)</label>
-          <input type="number" step="0.01" min="1" id="etf-buy-amount" required placeholder="π.χ. 150.00" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
+      <form id="form-etf">
+        <div class="form-group">
+          <label class="form-label">Τεμάχια</label>
+          <input type="number" id="etf-in-qty" class="input" min="0.0001" step="0.0001" required placeholder="π.χ. 3.75" />
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Τιμή Μονάδας (€)</label>
-          <input type="number" step="0.01" min="0.01" id="etf-buy-price" required placeholder="π.χ. 40.84" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
+        <div class="form-group">
+          <label class="form-label">Τιμή Αγοράς (€)</label>
+          <input type="number" id="etf-in-price" class="input" min="0.01" step="0.01" required placeholder="π.χ. 40.84" />
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('etf-modal')" class="px-4 py-2 text-sm font-medium rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ακύρωση</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-900 dark:bg-emerald-600 text-white">Καταχώριση</button>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="modal-etf">Ακύρωση</button>
+          <button type="submit" class="btn btn-primary">Καταχώρηση</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- New Monthly Contribution Modal -->
-  <div id="monthly-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="monthly-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Νέα Μηνιαία Καταβολή</h3>
-        <button onclick="closeModal('monthly-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">✕</button>
+  <!-- Add Monthly Contribution Modal -->
+  <div id="modal-month" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="month-modal-title" style="font-size:16px;">Καταχώρηση Νέου Μήνα</strong>
+        <button type="button" class="btn btn-sm" data-close="modal-month">✕</button>
       </div>
-      <form onsubmit="saveMonthlyContribution(event)" class="space-y-3.5">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ημερομηνία</label>
-            <input type="date" id="mc-date" required class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
+      <form id="form-month">
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label class="form-label">Ημερομηνία</label>
+            <input type="date" id="mc-date" class="input" required />
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Μικτή Καταβολή (€)</label>
-            <input type="number" step="0.01" min="1" id="mc-gross" value="250.67" required class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Καθαρό Ποσό Επένδυσης (€) <span class="font-normal text-slate-400">(από Μήνα 13 συνήθως 250.67€)</span></label>
-          <input type="number" step="0.01" min="1" id="mc-net" value="250.67" required class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
-        </div>
-        <div class="pt-1 border-t border-slate-200 dark:border-slate-800">
-          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Τιμές Αγοράς Μονάδων (€):</p>
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Blue Chips (70%)</label>
-              <input type="number" step="0.0001" min="0.01" id="mc-p-bc" required class="w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Allocate (25%)</label>
-              <input type="number" step="0.0001" min="0.01" id="mc-p-al" required class="w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Euro Agg (5%)</label>
-              <input type="number" step="0.0001" min="0.01" id="mc-p-ea" required class="w-full px-2.5 py-1.5 text-sm rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 outline-none" />
-            </div>
+          <div class="form-group">
+            <label class="form-label">Μικτή Καταβολή (€)</label>
+            <input type="number" id="mc-gross" class="input" step="0.01" value="250.67" required />
           </div>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('monthly-modal')" class="px-4 py-2 text-sm font-medium rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ακύρωση</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-900 dark:bg-emerald-600 text-white">Καταχώριση</button>
+        <div class="form-group">
+          <label class="form-label">Καθαρό Ποσό Επένδυσης (€)</label>
+          <input type="number" id="mc-net" class="input" step="0.01" value="250.67" required />
+        </div>
+        <div class="grid-3" style="gap:8px;">
+          <div class="form-group">
+            <label class="form-label">Blue Chips (70%)</label>
+            <input type="number" id="mc-bc" class="input" step="0.0001" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Allocate (25%)</label>
+            <input type="number" id="mc-al" class="input" step="0.0001" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Euro Agg (5%)</label>
+            <input type="number" id="mc-ea" class="input" step="0.0001" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="modal-month">Ακύρωση</button>
+          <button type="submit" class="btn btn-primary">Καταχώρηση</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Reset Confirmation Modal -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Επαναφορά Αρχικών Δεδομένων;</h3>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Όλες οι τοπικές αλλαγές θα αντικατασταθούν με τα αρχικά δεδομένα του αρχείου <strong>ΜΕΤΟΧΕΣ.xlsx</strong>.</p>
-      <div class="flex justify-end gap-2">
-        <button onclick="closeModal('reset-modal')" class="px-4 py-2 text-sm font-medium rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ακύρωση</button>
-        <button onclick="confirmReset()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white">Επαναφορά</button>
+  <!-- Reset Confirm Modal -->
+  <div id="modal-reset" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <strong style="font-size:16px;">Επαναφορά Αρχικών Δεδομένων;</strong>
+        <button type="button" class="btn btn-sm" data-close="modal-reset">✕</button>
+      </div>
+      <p class="text-sm text-muted">Όλες οι τοπικές αλλαγές θα αντικατασταθούν με τα αρχικά δεδομένα του αρχείου <strong>ΜΕΤΟΧΕΣ.xlsx</strong>.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close="modal-reset">Ακύρωση</button>
+        <button type="button" id="btn-confirm-reset" class="btn btn-danger-solid">Επαναφορά</button>
       </div>
     </div>
   </div>
-
-  </div> <!-- End #app-shell -->
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    const STORAGE_KEY = 'greek_portfolio_tracker_v2_revolut';
-    const AUTH_SESSION_KEY = 'greek_portfolio_auth_session_v1';
+    (function () {
+      'use strict';
 
-    const ALLOWED_USERS = [
-      { email: 'vallisathanasios@gmail.com', pass: '6976058855', name: 'Θάνος Β.' },
-      { email: 'paraskevixatz98@gmail.com', pass: '6950132316', name: 'Παρασκευή Χ.' },
-    ];
+      const STORAGE_KEY = 'vallis_portfolio_v4';
+      const AUTH_KEY = 'vallis_auth_v4';
+      const THEME_KEY = 'vallis_theme_v4';
 
-    // Default real data from ΜΕΤΟΧΕΣ.xlsx
-    const DEFAULT_DATA = {
-      portfolioCash: 2454.75,
-      cashBuckets: {
-        alphaGoldShortTerm: 83755.00,
-        alphaGoldCash: 290.00,
-        piraeusCash: 10000.00,
-        alphaCash: 1223.00,
-      },
-      stocks: [
-        { id: 1, name: 'ΕΛΠΕ', qty: 600, avgPrice: 8.00, currentPrice: 17.36, targetPrice: 20.00, expDiv2026: 1.20, lots: [{ q: 600, p: 8.00 }] },
-        { id: 2, name: 'ΑΔΜΗΕ', qty: 827, avgPrice: 3.5657, currentPrice: 4.44, targetPrice: 5.00, expDiv2026: 0.07, lots: [{ q: 200, p: 2.62 }, { q: 157, p: 3.18 }, { q: 130, p: 4.22 }, { q: 140, p: 4.05 }, { q: 200, p: 4.05 }] },
-        { id: 3, name: 'ΔΕΗ', qty: 73, avgPrice: 14.6259, currentPrice: 22.74, targetPrice: 27.00, expDiv2026: 0.80, lots: [{ q: 69, p: 14.65 }, { q: 4, p: 14.21 }] },
-        { id: 4, name: 'UNIBIOS', qty: 479, avgPrice: 2.90, currentPrice: 2.04, targetPrice: 4.00, expDiv2026: 0.00, lots: [{ q: 479, p: 2.90 }] },
-        { id: 5, name: 'LAMDA', qty: 1010, avgPrice: 6.5409, currentPrice: 5.66, targetPrice: 9.00, expDiv2026: 0.00, lots: [{ q: 285, p: 7.18 }, { q: 275, p: 7.38 }, { q: 90, p: 6.20 }, { q: 90, p: 5.95 }, { q: 120, p: 5.10 }, { q: 150, p: 5.50 }] },
-        { id: 6, name: 'METLEN', qty: 132, avgPrice: 37.6888, currentPrice: 43.50, targetPrice: 55.00, expDiv2026: 1.50, lots: [{ q: 29, p: 35.78 }, { q: 16, p: 33.00 }, { q: 17, p: 32.30 }, { q: 17, p: 33.70 }, { q: 15, p: 37.10 }, { q: 14, p: 42.80 }, { q: 12, p: 48.70 }, { q: 12, p: 45.60 }] },
-        { id: 7, name: 'ALLWYN', qty: 547, avgPrice: 12.2135, currentPrice: 10.08, targetPrice: 15.00, expDiv2026: 1.00, lots: [{ q: 35, p: 14.65 }, { q: 35, p: 14.50 }, { q: 40, p: 14.08 }, { q: 40, p: 13.27 }, { q: 40, p: 13.20 }, { q: 45, p: 12.45 }, { q: 8, p: 13.47 }, { q: 45, p: 12.13 }, { q: 47, p: 11.95 }, { q: 50, p: 11.12 }, { q: 60, p: 9.50 }, { q: 57, p: 10.00 }, { q: 45, p: 12.60 }] },
-        { id: 8, name: 'ΟΛΠ', qty: 18, avgPrice: 38.00, currentPrice: 41.15, targetPrice: 50.00, expDiv2026: 1.90, lots: [{ q: 18, p: 38.00 }] },
-      ],
-      dividends: [
-        { id: 1, date: '2024-05-01', company: 'ΕΛΠΕ', amount: 561.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 2, date: '2025-03-01', company: 'ΕΛΠΕ', amount: 200.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 3, date: '2025-05-01', company: 'ΕΛΠΕ', amount: 500.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 4, date: '2025-06-01', company: 'ΑΛΦΑ', amount: 20.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 5, date: '2025-06-01', company: 'ΔΕΗ', amount: 26.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 6, date: '2025-08-01', company: 'ΑΔΜΗΕ', amount: 21.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 7, date: '2025-10-01', company: 'ΑΔΜΗΕ', amount: 41.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 8, date: '2025-10-01', company: 'UNIBIOS', amount: 10.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 9, date: '2025-12-01', company: 'ΑΛΦΑ', amount: 15.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 10, date: '2026-01-01', company: 'ΕΛΠΕ', amount: 190.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 11, date: '2026-05-01', company: 'ALLWYN', amount: 106.53, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 12, date: '2026-05-20', company: 'ΟΛΘ', amount: 58.52, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 13, date: '2026-07-08', company: 'ΕΛΠΕ', amount: 380.00, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 14, date: '2026-07-08', company: 'ΑΛΦΑ', amount: 20.995, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
-        { id: 15, date: '2026-07-16', company: 'METLEN', amount: 94.00, status: 'ΑΔΙΑΘΕΤΟ' },
-        { id: 16, date: '2026-07-24', company: 'ΔΕΗ', amount: 41.00, status: 'ΑΔΙΑΘΕΤΟ' },
-        { id: 17, date: '2026-09-04', company: 'ΑΔΜΗΕ', amount: 10.00, status: 'ΑΔΙΑΘΕΤΟ' },
-        { id: 18, date: '2026-11-12', company: 'ALLWYN', amount: 86.00, status: 'ΑΔΙΑΘΕΤΟ' },
-      ],
-      etf: {
-        currentPrice: 40.84,
-        lots: [
-          { units: 38, price: 39.37 },
-          { units: 1, price: 40.96 },
-          { units: 3.71, price: 40.43 },
-          { units: 3.781, price: 39.67 },
-          { units: 3.722, price: 40.30 },
-          { units: 3.7133, price: 40.40 },
+      const ALLOWED_USERS = [
+        { email: 'vallisathanasios@gmail.com', pass: '6976058855', name: 'Θάνος Β.' },
+        { email: 'paraskevixatz98@gmail.com', pass: '6950132316', name: 'Παρασκευή Χ.' },
+      ];
+
+      const DEFAULT_DATA = {
+        cash: {
+          alphaGoldBonds: 83755.00,
+          alphaGoldCash: 290.00,
+          piraeusCash: 10000.00,
+          alphaBankCash: 1223.00,
+          piraeusBrokerCash: 2454.75,
+          realizedSalesProfit: 4774.20,
+        },
+        stocks: [
+          { name: 'ΕΛΠΕ', currentPrice: 17.36, targetPrice: 20, expDiv: 1.20, lots: [{ qty: 600, price: 8.00, note: 'ΑΓΟΡΑ' }] },
+          { name: 'ΑΔΜΗΕ', currentPrice: 4.44, targetPrice: 5, expDiv: 0.07, lots: [{ qty: 200, price: 2.62, note: 'ΑΓΟΡΑ+ΜΕΡΙΣΜΑ(200)' }, { qty: 157, price: 3.18, note: 'ΜΕΡΙΣΜΑ(500)' }, { qty: 130, price: 4.22, note: 'ΑΓΟΡΑ' }, { qty: 140, price: 4.05, note: 'ΑΓΟΡΑ' }, { qty: 200, price: 4.05, note: 'ΑΓΟΡΑ' }] },
+          { name: 'ΔΕΗ', currentPrice: 22.74, targetPrice: 27, expDiv: 0.80, lots: [{ qty: 69, price: 14.65, note: 'ΑΓΟΡΑ+ΜΕΡΙΣΜΑ(20)' }, { qty: 4, price: 14.21, note: 'ΑΓΟΡΑ+ΜΕΡΙΣΜΑ(26)' }] },
+          { name: 'UNIBIOS', currentPrice: 2.04, targetPrice: 4, expDiv: 0.00, lots: [{ qty: 479, price: 2.90, note: 'ΑΓΟΡΑ' }] },
+          { name: 'LAMDA', currentPrice: 5.66, targetPrice: 9, expDiv: 0.00, lots: [{ qty: 285, price: 7.18, note: 'ΑΓΟΡΑ' }, { qty: 275, price: 7.38, note: 'ΑΓΟΡΑ' }, { qty: 90, price: 6.20, note: 'ΑΓΟΡΑ' }, { qty: 90, price: 5.95, note: 'ΑΓΟΡΑ' }, { qty: 120, price: 5.10, note: 'ΑΓΟΡΑ' }, { qty: 150, price: 5.50, note: 'ΑΓΟΡΑ' }] },
+          { name: 'METLEN', currentPrice: 43.50, targetPrice: 55, expDiv: 1.50, lots: [{ qty: 29, price: 35.78, note: 'ΑΓΟΡΑ' }, { qty: 16, price: 33.00, note: 'ΑΓΟΡΑ' }, { qty: 17, price: 32.30, note: 'ΑΓΟΡΑ' }, { qty: 17, price: 33.70, note: 'ΑΓΟΡΑ' }, { qty: 15, price: 37.10, note: 'ΑΓΟΡΑ' }, { qty: 14, price: 42.80, note: 'ΑΓΟΡΑ' }, { qty: 12, price: 48.70, note: 'ΑΓΟΡΑ' }, { qty: 12, price: 45.60, note: 'ΑΓΟΡΑ' }] },
+          { name: 'ALLWYN', currentPrice: 10.08, targetPrice: 15, expDiv: 1.00, lots: [{ qty: 35, price: 14.65, note: 'ΑΓΟΡΑ' }, { qty: 35, price: 14.50, note: 'ΑΓΟΡΑ' }, { qty: 40, price: 14.08, note: 'ΑΓΟΡΑ' }, { qty: 40, price: 13.27, note: 'ΑΓΟΡΑ' }, { qty: 40, price: 13.20, note: 'ΑΓΟΡΑ' }, { qty: 45, price: 12.45, note: 'ΑΓΟΡΑ' }, { qty: 8, price: 13.47, note: 'ΑΓΟΡΑ' }, { qty: 45, price: 12.13, note: 'ΑΓΟΡΑ' }, { qty: 47, price: 11.95, note: 'ΑΓΟΡΑ' }, { qty: 50, price: 11.12, note: 'ΑΓΟΡΑ' }, { qty: 60, price: 9.50, note: 'ΑΓΟΡΑ' }, { qty: 57, price: 10.00, note: 'ΑΓΟΡΑ' }, { qty: 45, price: 12.60, note: 'ΑΓΟΡΑ' }] },
+          { name: 'ΟΛΠ', currentPrice: 41.15, targetPrice: 50, expDiv: 1.90, lots: [{ qty: 18, price: 38.00, note: 'ΑΓΟΡΑ' }] },
         ],
-      },
-      monthlyProgram: {
-        funds: [
-          { key: 'blueChips', name: 'GLOBAL BLUE CHIPS', weightTarget: 0.70, isin: 'GRF000221009', initialPrice: 42.99, currentPrice: 50.28, units: 31.210277 },
-          { key: 'allocate', name: 'GLOBAL ALLOCATE', weightTarget: 0.25, isin: 'GRF000213006', initialPrice: 26.15, currentPrice: 28.68, units: 18.944631 },
-          { key: 'euroAgg', name: 'EURO AGGREGATE', weightTarget: 0.05, isin: 'GRF000237005', initialPrice: 6.03, currentPrice: 5.9254, units: 17.504966 },
+        dividends: [
+          { id: 1, date: '2024-05-01', company: 'ΕΛΠΕ', amount: 561, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 2, date: '2025-03-01', company: 'ΕΛΠΕ', amount: 200, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 3, date: '2025-05-01', company: 'ΕΛΠΕ', amount: 500, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 4, date: '2025-06-01', company: 'ΑΛΦΑ', amount: 20, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 5, date: '2025-06-01', company: 'ΔΕΗ', amount: 26, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 6, date: '2025-08-01', company: 'ΑΔΜΗΕ', amount: 21, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 7, date: '2025-10-01', company: 'ΑΔΜΗΕ', amount: 41, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 8, date: '2025-10-01', company: 'UNIBIOS', amount: 10, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 9, date: '2025-12-01', company: 'ΑΛΦΑ', amount: 15, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 10, date: '2026-01-01', company: 'ΕΛΠΕ', amount: 190, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 11, date: '2026-05-01', company: 'ALLWYN', amount: 106.53, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 12, date: '2026-05-20', company: 'ΟΛΘ', amount: 58.52, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 13, date: '2026-07-08', company: 'ΕΛΠΕ', amount: 380, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 14, date: '2026-07-08', company: 'ΑΛΦΑ', amount: 20.995, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
+          { id: 15, date: '2026-07-16', company: 'METLEN', amount: 94, status: 'ΑΔΙΑΘΕΤΟ' },
+          { id: 16, date: '2026-07-24', company: 'ΔΕΗ', amount: 41, status: 'ΑΔΙΑΘΕΤΟ' },
+          { id: 17, date: '2026-09-04', company: 'ΑΔΜΗΕ', amount: 10, status: 'ΑΔΙΑΘΕΤΟ' },
+          { id: 18, date: '2026-11-12', company: 'ALLWYN', amount: 86, status: 'ΑΔΙΑΘΕΤΟ' },
         ],
-        history: [
-          { m: 1, date: '2026-01-02', net: 175, paid: 275.67, val: 175.00, bcP: 42.99, bcU: 2.849500, alP: 26.15, alU: 1.673040, eaP: 6.03, eaU: 1.451078 },
-          { m: 2, date: '2026-02-02', net: 175, paid: 526.34, val: 352.30, bcP: 43.55, bcU: 5.662359, alP: 26.50, alU: 3.323984, eaP: 6.11, eaU: 2.883157 },
-          { m: 3, date: '2026-03-02', net: 175, paid: 777.01, val: 530.34, bcP: 43.86, bcU: 8.455336, alP: 26.88, alU: 4.951588, eaP: 6.12, eaU: 4.312895 },
-          { m: 4, date: '2026-04-02', net: 175, paid: 1027.68, val: 691.62, bcP: 42.68, bcU: 11.325533, alP: 26.26, alU: 6.617620, eaP: 5.9636, eaU: 5.780130 },
-          { m: 5, date: '2026-05-02', net: 175, paid: 1278.35, val: 907.76, bcP: 45.72, bcU: 14.004886, alP: 27.26, alU: 8.222535, eaP: 5.98, eaU: 7.243340 },
-          { m: 6, date: '2026-06-02', net: 175, paid: 1529.02, val: 1131.05, bcP: 48.55, bcU: 16.528058, alP: 28.25, alU: 9.771208, eaP: 6.05, eaU: 8.689621 },
-          { m: 7, date: '2026-07-02', net: 175, paid: 1779.69, val: 1313.55, bcP: 48.93, bcU: 19.031634, alP: 28.35, alU: 11.314418, eaP: 6.0779, eaU: 10.129263 },
-          { m: 8, date: '2026-08-02', net: 175, paid: 2030.36, val: 1503.49, bcP: 49.63, bcU: 21.499899, alP: 28.48, alU: 12.850584, eaP: 6.093, eaU: 11.565337 },
-          { m: 9, date: '2026-09-02', net: 175, paid: 2281.03, val: 1679.56, bcP: 49.74, bcU: 23.962706, alP: 28.52, alU: 14.384595, eaP: 5.9363, eaU: 13.039320 },
-          { m: 10, date: '2026-10-02', net: 175, paid: 2531.70, val: 1902.92, bcP: 51.54, bcU: 26.339501, alP: 28.98, alU: 15.894257, eaP: 5.83, eaU: 14.540177 },
-          { m: 11, date: '2026-11-02', net: 175, paid: 2782.37, val: 2041.91, bcP: 50.32, bcU: 28.773920, alP: 28.69, alU: 17.419178, eaP: 5.88, eaU: 16.028272 },
-          { m: 12, date: '2026-12-02', net: 175, paid: 3033.04, val: 2216.31, bcP: 50.28, bcU: 31.210277, alP: 28.68, alU: 18.944631, eaP: 5.9254, eaU: 17.504966 },
-        ],
-      },
-    };
+        etf: {
+          currentPrice: 40.84,
+          lots: [
+            { qty: 38, price: 39.37 },
+            { qty: 1, price: 40.96 },
+            { qty: 3.71, price: 40.43 },
+            { qty: 3.781, price: 39.67 },
+            { qty: 3.722, price: 40.30 },
+            { qty: 3.7133, price: 40.40 },
+          ],
+        },
+        monthly: {
+          funds: [
+            { key: 'bc', name: 'Global Blue Chips (70%)', isin: 'GRF000221009', weight: 0.70, livePrice: 50.28 },
+            { key: 'al', name: 'Global Allocate (25%)', isin: 'GRF000213006', weight: 0.25, livePrice: 28.68 },
+            { key: 'ea', name: 'Euro Aggregate (5%)', isin: 'GRF000237005', weight: 0.05, livePrice: 5.9254 },
+          ],
+          history: [
+            { m: 1, date: '2026-01-02', invested: 175, paid: 275.67, bcP: 42.99, bcU: 2.849500, alP: 26.15, alU: 1.673040, eaP: 6.03, eaU: 1.451078 },
+            { m: 2, date: '2026-02-02', invested: 175, paid: 526.34, bcP: 43.55, bcU: 5.662359, alP: 26.50, alU: 3.323984, eaP: 6.11, eaU: 2.883157 },
+            { m: 3, date: '2026-03-02', invested: 175, paid: 777.01, bcP: 43.86, bcU: 8.455336, alP: 26.88, alU: 4.951588, eaP: 6.12, eaU: 4.312895 },
+            { m: 4, date: '2026-04-02', invested: 175, paid: 1027.68, bcP: 42.68, bcU: 11.325533, alP: 26.26, alU: 6.617620, eaP: 5.9636, eaU: 5.780130 },
+            { m: 5, date: '2026-05-02', invested: 175, paid: 1278.35, bcP: 45.72, bcU: 14.004886, alP: 27.26, alU: 8.222535, eaP: 5.98, eaU: 7.243340 },
+            { m: 6, date: '2026-06-02', invested: 175, paid: 1529.02, bcP: 48.55, bcU: 16.528058, alP: 28.25, alU: 9.771208, eaP: 6.05, eaU: 8.689621 },
+            { m: 7, date: '2026-07-02', invested: 175, paid: 1779.69, bcP: 48.93, bcU: 19.031634, alP: 28.35, alU: 11.314418, eaP: 6.0779, eaU: 10.129263 },
+            { m: 8, date: '2026-08-02', invested: 175, paid: 2030.36, bcP: 49.63, bcU: 21.499899, alP: 28.48, alU: 12.850584, eaP: 6.093, eaU: 11.565337 },
+            { m: 9, date: '2026-09-02', invested: 175, paid: 2281.03, bcP: 49.74, bcU: 23.962706, alP: 28.52, alU: 14.384595, eaP: 5.9363, eaU: 13.039320 },
+            { m: 10, date: '2026-10-02', invested: 175, paid: 2531.70, bcP: 51.54, bcU: 26.339501, alP: 28.98, alU: 15.894257, eaP: 5.83, eaU: 14.540177 },
+            { m: 11, date: '2026-11-02', invested: 175, paid: 2782.37, bcP: 50.32, bcU: 28.773920, alP: 28.69, alU: 17.419178, eaP: 5.88, eaU: 16.028272 },
+            { m: 12, date: '2026-12-02', invested: 175, paid: 3033.04, bcP: 50.28, bcU: 31.210277, alP: 28.68, alU: 18.944631, eaP: 5.9254, eaU: 17.504966 },
+          ],
+        },
+      };
 
-    let state = loadState();
-    let charts = {};
-    let selectedMonthlyYear = String(new Date().getFullYear());
-    let appInitialized = false;
+      let state = loadState();
+      let selectedYear = String(new Date().getFullYear());
+      let activeTab = 'dashboard';
+      let charts = {};
 
-    // ==================== AUTHENTICATION ====================
-    function getActiveSession() {
-      try {
-        const raw = localStorage.getItem(AUTH_SESSION_KEY) || sessionStorage.getItem(AUTH_SESSION_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        const valid = ALLOWED_USERS.find((u) => u.email === parsed.email);
-        return valid ? { email: valid.email, name: valid.name } : null;
-      } catch {
-        return null;
-      }
-    }
+      // ==================== HELPERS ====================
+      function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
-    function togglePasswordVisibility() {
-      const input = document.getElementById('auth-password');
-      const eyeShow = document.getElementById('auth-eye-show');
-      const eyeHide = document.getElementById('auth-eye-hide');
-      if (input.type === 'password') {
-        input.type = 'text';
-        eyeShow.classList.add('hidden');
-        eyeHide.classList.remove('hidden');
-      } else {
-        input.type = 'password';
-        eyeShow.classList.remove('hidden');
-        eyeHide.classList.add('hidden');
-      }
-    }
-
-    function handleSignIn(e) {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim().toLowerCase();
-      const pass = document.getElementById('auth-password').value;
-      const remember = document.getElementById('auth-remember').checked;
-      const errEl = document.getElementById('auth-error');
-
-      const matched = ALLOWED_USERS.find((u) => u.email === email && u.pass === pass);
-      if (!matched) {
-        errEl.classList.remove('hidden');
-        return;
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.cash && Array.isArray(parsed.stocks) && parsed.monthly) return parsed;
+          }
+        } catch (e) {}
+        return clone(DEFAULT_DATA);
       }
 
-      errEl.classList.add('hidden');
-      const sessionObj = JSON.stringify({ email: matched.email, name: matched.name });
-      localStorage.removeItem(AUTH_SESSION_KEY);
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-      if (remember) {
-        localStorage.setItem(AUTH_SESSION_KEY, sessionObj);
-      } else {
-        sessionStorage.setItem(AUTH_SESSION_KEY, sessionObj);
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      enterApp(matched);
-      showToast(`Καλώς ήρθες, ${matched.name}!`);
-    }
+      function fmtEur(v) {
+        return Number(v || 0).toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+      }
+      function fmtNum(v, dec = 2) {
+        return Number(v || 0).toLocaleString('el-GR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+      function fmtPct(v) {
+        const n = Number(v || 0);
+        return (n >= 0 ? '+' : '') + n.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+      }
 
-    function enterApp(user) {
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      document.getElementById('header-user-name').textContent = user.name;
+      function showToast(msg) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
 
-      if (!appInitialized) {
-        switchTab('dashboard');
+      // Compound monthly estimate for a given annual rate & month count
+      function calcMonthlyEstimate(monthIndex, annualRate) {
+        const r = Math.pow(1 + annualRate, 1 / 12) - 1;
+        let val = 0;
+        for (let i = 1; i <= monthIndex; i++) {
+          const contrib = i <= 12 ? 175 : (i <= 144 ? 250.67 : 0);
+          val = (val + contrib) * (1 + r);
+        }
+        return val;
+      }
+
+      // ==================== THEME ====================
+      const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+        const icon = theme === 'dark' ? SUN_SVG : MOON_SVG;
+        document.getElementById('auth-theme-btn').innerHTML = icon;
+        document.getElementById('header-theme-btn').innerHTML = icon;
+        if (!document.getElementById('app-shell').classList.contains('hidden')) {
+          renderCharts();
+        }
+      }
+
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      }
+
+      // ==================== AUTH ====================
+      function getSession() {
+        try {
+          const raw = localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY);
+          if (!raw) return null;
+          const p = JSON.parse(raw);
+          return ALLOWED_USERS.find((u) => u.email === p.email) || null;
+        } catch (e) { return null; }
+      }
+
+      function enterApp(user) {
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        document.getElementById('header-user-name').textContent = user.name;
         renderAll();
-        appInitialized = true;
-      } else {
-        renderAllCharts();
       }
-      if (window.lucide) lucide.createIcons();
-    }
 
-    function handleSignOut() {
-      localStorage.removeItem(AUTH_SESSION_KEY);
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-      document.getElementById('auth-password').value = '';
-      document.getElementById('auth-error').classList.add('hidden');
-      showToast('Αποσυνδεθήκατε επιτυχώς.');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      const session = getActiveSession();
-      if (session) {
-        enterApp(session);
-      } else {
-        document.getElementById('auth-screen').classList.remove('hidden');
-        document.getElementById('app-shell').classList.add('hidden');
-        if (window.lucide) lucide.createIcons();
+      // ==================== CALCULATIONS ====================
+      function calcStocksSummary() {
+        let totalCost = 0, totalVal = 0, totalTarget = 0, totalExpDiv = 0;
+        const rows = state.stocks.map((s, idx) => {
+          const qty = s.lots.reduce((a, l) => a + Number(l.qty), 0);
+          const cost = s.lots.reduce((a, l) => a + Number(l.qty) * Number(l.price), 0);
+          const avg = qty > 0 ? cost / qty : 0;
+          const val = qty * Number(s.currentPrice);
+          const targetVal = qty * Number(s.targetPrice);
+          const retPct = cost > 0 ? ((val - cost) / cost) * 100 : 0;
+          const upsidePct = val > 0 ? ((targetVal - val) / val) * 100 : 0;
+          const expDivTotal = qty * Number(s.expDiv || 0);
+          totalCost += cost; totalVal += val; totalTarget += targetVal; totalExpDiv += expDivTotal;
+          return { ...s, idx, qty, cost, avg, val, targetVal, retPct, upsidePct, expDivTotal };
+        });
+        return { rows, totalCost, totalVal, totalTarget, totalExpDiv };
       }
-    });
+
+      function calcEtfSummary() {
+        const qty = state.etf.lots.reduce((a, l) => a + Number(l.qty), 0);
+        const cost = state.etf.lots.reduce((a, l) => a + Number(l.qty) * Number(l.price), 0);
+        const avg = qty > 0 ? cost / qty : 0;
+        const val = qty * Number(state.etf.currentPrice);
+        const profit = val - cost;
+        const retPct = cost > 0 ? (profit / cost) * 100 : 0;
+        return { qty, cost, avg, val, profit, retPct };
+      }
+
+      function calcMonthlySummary() {
+        const hist = state.monthly.history;
+        const last = hist[hist.length - 1] || { m: 0, paid: 0, bcU: 0, alU: 0, eaU: 0 };
+        const totalNet = hist.reduce((a, h) => a + Number(h.invested), 0);
+        const funds = state.monthly.funds;
+        const unitsMap = { bc: last.bcU, al: last.alU, ea: last.eaU };
+        let liveTotal = 0;
+        const fundStats = funds.map((f) => {
+          const u = Number(unitsMap[f.key] || 0);
+          const v = u * Number(f.livePrice);
+          liveTotal += v;
+          return { ...f, units: u, value: v };
+        });
+        const mCount = last.m || hist.length;
+        const est6 = calcMonthlyEstimate(mCount, 0.06);
+        const est84 = calcMonthlyEstimate(mCount, 0.084);
+        const est10 = calcMonthlyEstimate(mCount, 0.10);
+        return { last, mCount, totalNet, totalPaid: last.paid, liveTotal, fundStats, est6, est84, est10 };
+      }
+
+      function calcDividendsSummary() {
+        let total = 0, invested = 0, available = 0;
+        state.dividends.forEach((d) => {
+          const amt = Number(d.amount);
+          total += amt;
+          if (d.status === 'ΕΠΕΝΔΕΔΥΜΕΝΟ') invested += amt;
+          else available += amt;
+        });
+        return { total, invested, available };
+      }
+
+      // ==================== RENDERING ====================
+      function renderAll() {
+        renderDashboard();
+        renderStocks();
+        renderDividends();
+        renderEtf();
+        renderMonthly();
+        renderCharts();
+      }
+
+      function renderDashboard() {
+        const st = calcStocksSummary();
+        const etf = calcEtfSummary();
+        const mo = calcMonthlySummary();
+        const div = calcDividendsSummary();
+        const c = state.cash;
+
+        const totalInvestedVal = st.totalVal + etf.val + mo.liveTotal;
+        const totalInvestedCost = st.totalCost + etf.cost + mo.totalPaid;
+        const totalWealth = totalInvestedVal + c.piraeusBrokerCash + c.alphaGoldBonds + c.alphaGoldCash + c.piraeusCash + c.alphaBankCash;
+        const profit = totalInvestedVal - totalInvestedCost;
+        const profitPct = totalInvestedCost > 0 ? (profit / totalInvestedCost) * 100 : 0;
+
+        document.getElementById('kpi-total-wealth').textContent = fmtEur(totalWealth);
+        document.getElementById('kpi-invested').textContent = fmtEur(totalInvestedVal);
+        const pEl = document.getElementById('kpi-profit');
+        pEl.textContent = (profit >= 0 ? '+' : '') + fmtEur(profit);
+        pEl.className = 'kpi-value ' + (profit >= 0 ? 'text-gain' : 'text-loss');
+        const ppEl = document.getElementById('kpi-profit-pct');
+        ppEl.textContent = fmtPct(profitPct);
+        ppEl.className = 'kpi-sub font-bold ' + (profit >= 0 ? 'text-gain' : 'text-loss');
+        document.getElementById('kpi-dividends').textContent = fmtEur(div.total);
+        document.getElementById('kpi-realized-sales').textContent = fmtEur(c.realizedSalesProfit);
+
+        const buckets = [
+          { label: 'Μετοχές Χ.Α. (Πειραιώς)', note: 'Αυτόματο από Μετοχές', val: st.totalVal, key: null },
+          { label: 'Ταμειακά Διαθέσιμα Χ.Α. (Πειραιώς)', note: 'Επεξεργάσιμο', val: c.piraeusBrokerCash, key: 'piraeusBrokerCash' },
+          { label: 'ETF WORLD EX USA (Revolut)', note: 'Αυτόματο από ETF Revolut', val: etf.val, key: null },
+          { label: 'Μηνιαίες Καταβολές (3 Τμήματα)', note: 'Αυτόματο από Ζωντανή Αποτίμηση', val: mo.liveTotal, key: null },
+          { label: 'Alpha Gold Ομόλογα / Βραχυπρόθεσμες', note: 'Επεξεργάσιμο', val: c.alphaGoldBonds, key: 'alphaGoldBonds' },
+          { label: 'Alpha Gold Μετρητά', note: 'Επεξεργάσιμο', val: c.alphaGoldCash, key: 'alphaGoldCash' },
+          { label: 'Μετρητά Πειραιώς', note: 'Επεξεργάσιμο', val: c.piraeusCash, key: 'piraeusCash' },
+          { label: 'Μετρητά Alpha Bank', note: 'Επεξεργάσιμο', val: c.alphaBankCash, key: 'alphaBankCash' },
+        ];
+
+        const tbody = document.getElementById('summary-tbody');
+        tbody.innerHTML = buckets.map((b) => {
+          const w = totalWealth > 0 ? (b.val / totalWealth) * 100 : 0;
+          const valCell = b.key
+            ? `<input type="number" step="0.01" class="inline-input cash-edit" data-key="${b.key}" value="${b.val}" />`
+            : `<strong>${fmtEur(b.val)}</strong>`;
+          return `<tr>
+            <td class="font-bold">${b.label}</td>
+            <td class="text-xs text-muted">${b.note}</td>
+            <td class="text-right">${valCell}</td>
+            <td class="text-right text-muted">${fmtNum(w, 1)}%</td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('.cash-edit').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            state.cash[e.target.dataset.key] = parseFloat(e.target.value) || 0;
+            saveState();
+            renderDashboard();
+            renderStocks();
+            renderCharts();
+          });
+        });
+      }
+
+      function renderStocks() {
+        const st = calcStocksSummary();
+        const retPct = st.totalCost > 0 ? ((st.totalVal - st.totalCost) / st.totalCost) * 100 : 0;
+        const upside = st.totalVal > 0 ? ((st.totalTarget - st.totalVal) / st.totalVal) * 100 : 0;
+
+        document.getElementById('stocks-val').textContent = fmtEur(st.totalVal);
+        const rEl = document.getElementById('stocks-ret');
+        rEl.textContent = `${fmtPct(retPct)} (${st.totalVal - st.totalCost >= 0 ? '+' : ''}${fmtEur(st.totalVal - st.totalCost)})`;
+        rEl.className = 'kpi-sub font-bold ' + (retPct >= 0 ? 'text-gain' : 'text-loss');
+
+        document.getElementById('stocks-cash-input').value = state.cash.piraeusBrokerCash;
+        document.getElementById('stocks-grand').textContent = fmtEur(st.totalVal + state.cash.piraeusBrokerCash);
+        document.getElementById('stocks-target-val').textContent = fmtEur(st.totalTarget);
+        document.getElementById('stocks-target-upside').textContent = fmtPct(upside) + ' από σήμερα';
+        document.getElementById('stocks-exp-div').textContent = fmtEur(st.totalExpDiv);
+        document.getElementById('div-expected').textContent = fmtEur(st.totalExpDiv);
+
+        document.getElementById('stocks-datalist').innerHTML = state.stocks.map((s) => `<option value="${s.name}">`).join('');
+
+        const tbody = document.getElementById('stocks-tbody');
+        tbody.innerHTML = st.rows.map((r) => {
+          const weight = st.totalVal > 0 ? (r.val / st.totalVal) * 100 : 0;
+          return `<tr>
+            <td><button type="button" class="btn btn-sm stock-lots-btn" data-idx="${r.idx}" style="font-weight:800;">${r.name} <span class="text-xs text-muted">(${r.lots.length})</span></button></td>
+            <td class="text-right font-bold">${fmtNum(r.qty, 0)}</td>
+            <td class="text-right text-muted">${fmtEur(r.avg)}</td>
+            <td class="text-right"><input type="number" step="0.01" class="inline-input st-cur-edit" data-idx="${r.idx}" value="${r.currentPrice}" /></td>
+            <td class="text-right font-bold">${fmtEur(r.val)}</td>
+            <td class="text-right"><span class="badge ${r.retPct >= 0 ? 'badge-gain' : 'badge-loss'}">${fmtPct(r.retPct)}</span></td>
+            <td class="text-right text-muted">${fmtNum(weight, 1)}%</td>
+            <td class="text-right"><input type="number" step="0.1" class="inline-input st-tgt-edit" data-idx="${r.idx}" value="${r.targetPrice}" /></td>
+            <td class="text-right font-bold">${fmtEur(r.targetVal)}</td>
+            <td class="text-right text-gain font-bold">${fmtPct(r.upsidePct)}</td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('.st-cur-edit').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            state.stocks[e.target.dataset.idx].currentPrice = parseFloat(e.target.value) || 0;
+            saveState(); renderAll();
+          });
+        });
+        tbody.querySelectorAll('.st-tgt-edit').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            state.stocks[e.target.dataset.idx].targetPrice = parseFloat(e.target.value) || 0;
+            saveState(); renderAll();
+          });
+        });
+        tbody.querySelectorAll('.stock-lots-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openLotsModal(Number(btn.dataset.idx)));
+        });
+
+        const expRows = st.rows.filter((r) => r.expDiv > 0);
+        document.getElementById('exp-div-tbody').innerHTML = expRows.map((r) => `
+          <tr>
+            <td class="font-bold">${r.name}</td>
+            <td class="text-right">${fmtNum(r.qty, 0)}</td>
+            <td class="text-right">${fmtEur(r.expDiv)}</td>
+            <td class="text-right font-bold text-indigo">${fmtEur(r.expDivTotal)}</td>
+          </tr>`).join('') + `
+          <tr style="background:var(--surface-2);">
+            <td colspan="3" class="font-bold">Σύνολο Αναμενόμενων Μερισμάτων 2026</td>
+            <td class="text-right font-extrabold text-indigo">${fmtEur(st.totalExpDiv)}</td>
+          </tr>`;
+      }
+
+      function openLotsModal(idx) {
+        const s = state.stocks[idx];
+        document.getElementById('lots-title').textContent = `Πακέτα Αγοράς — ${s.name}`;
+        document.getElementById('lots-tbody').innerHTML = s.lots.map((l, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td class="text-right font-bold">${fmtNum(l.qty, 0)}</td>
+            <td class="text-right">${fmtEur(l.price)}</td>
+            <td class="text-right font-bold">${fmtEur(l.qty * l.price)}</td>
+            <td class="text-xs text-muted">${l.note || 'ΑΓΟΡΑ'}</td>
+          </tr>`).join('');
+        openModal('modal-lots');
+      }
+
+      function renderDividends() {
+        const d = calcDividendsSummary();
+        document.getElementById('div-total').textContent = fmtEur(d.total);
+        document.getElementById('div-invested').textContent = fmtEur(d.invested);
+        document.getElementById('div-available').textContent = fmtEur(d.available);
+
+        const tbody = document.getElementById('dividends-tbody');
+        tbody.innerHTML = [...state.dividends].reverse().map((item, i) => `
+          <tr>
+            <td class="text-muted">${state.dividends.length - i}</td>
+            <td>${item.date}</td>
+            <td class="font-bold">${item.company}</td>
+            <td class="text-right font-bold">${fmtEur(item.amount)}</td>
+            <td class="text-center">
+              <button type="button" class="badge div-status-btn ${item.status === 'ΕΠΕΝΔΕΔΥΜΕΝΟ' ? 'badge-gain' : 'badge-amber'}" data-id="${item.id}" style="border:none;cursor:pointer;">${item.status}</button>
+            </td>
+            <td class="text-center">
+              <button type="button" class="btn btn-sm btn-danger div-del-btn" data-id="${item.id}">✕</button>
+            </td>
+          </tr>`).join('');
+
+        tbody.querySelectorAll('.div-status-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = state.dividends.find((x) => x.id === Number(btn.dataset.id));
+            if (target) {
+              target.status = target.status === 'ΕΠΕΝΔΕΔΥΜΕΝΟ' ? 'ΑΔΙΑΘΕΤΟ' : 'ΕΠΕΝΔΕΔΥΜΕΝΟ';
+              saveState(); renderAll();
+            }
+          });
+        });
+        tbody.querySelectorAll('.div-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.dividends = state.dividends.filter((x) => x.id !== Number(btn.dataset.id));
+            saveState(); renderAll(); showToast('Το μέρισμα διαγράφηκε.');
+          });
+        });
+      }
+
+      function renderEtf() {
+        const e = calcEtfSummary();
+        document.getElementById('etf-qty').textContent = fmtNum(e.qty, 4);
+        document.getElementById('etf-avg').textContent = fmtEur(e.avg);
+        document.getElementById('etf-price-input').value = state.etf.currentPrice;
+        document.getElementById('etf-cost').textContent = fmtEur(e.cost);
+        document.getElementById('etf-val').textContent = fmtEur(e.val);
+        const rEl = document.getElementById('etf-ret');
+        rEl.textContent = `${fmtPct(e.retPct)} (${e.profit >= 0 ? '+' : ''}${fmtEur(e.profit)})`;
+        rEl.className = 'text-xs font-bold ' + (e.profit >= 0 ? 'text-gain' : 'text-loss');
+
+        document.getElementById('etf-lots-tbody').innerHTML = state.etf.lots.map((l, i) => {
+          const cost = l.qty * l.price;
+          const val = l.qty * state.etf.currentPrice;
+          const pct = cost > 0 ? ((val - cost) / cost) * 100 : 0;
+          return `<tr>
+            <td>${i + 1}</td>
+            <td class="text-right font-bold">${fmtNum(l.qty, 4)}</td>
+            <td class="text-right">${fmtEur(l.price)}</td>
+            <td class="text-right">${fmtEur(cost)}</td>
+            <td class="text-right font-bold">${fmtEur(val)}</td>
+            <td class="text-right"><span class="badge ${pct >= 0 ? 'badge-gain' : 'badge-loss'}">${fmtPct(pct)}</span></td>
+          </tr>`;
+        }).join('');
+      }
+
+      function renderMonthly() {
+        const mo = calcMonthlySummary();
+        document.getElementById('prog-month-badge').textContent = `Μήνας ${mo.mCount}`;
+        document.getElementById('comp-m-text').textContent = `Μήνας ${mo.mCount}`;
+
+        const grid = document.getElementById('funds-grid');
+        grid.innerHTML = mo.fundStats.map((f, idx) => `
+          <div class="fund-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <div class="font-bold text-sm">${f.name}</div>
+                <div class="text-xs text-muted">${f.isin}</div>
+              </div>
+              <span class="badge badge-indigo">${fmtNum(f.units, 4)} μον.</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="text-xs text-muted">Τρέχουσα Τιμή (€):</span>
+              <input type="number" step="0.0001" class="inline-input fund-price-edit" data-idx="${idx}" value="${f.livePrice}" />
+            </div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;">
+              <span class="text-xs text-muted">Τρέχουσα Αξία:</span>
+              <strong class="text-gain">${fmtEur(f.value)}</strong>
+            </div>
+          </div>`).join('');
+
+        grid.querySelectorAll('.fund-price-edit').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            state.monthly.funds[e.target.dataset.idx].livePrice = parseFloat(e.target.value) || 0;
+            saveState(); renderDashboard(); renderMonthly(); renderCharts();
+          });
+        });
+
+        const retNetPct = mo.totalNet > 0 ? ((mo.liveTotal - mo.totalNet) / mo.totalNet) * 100 : 0;
+        const retPaidPct = mo.totalPaid > 0 ? ((mo.liveTotal - mo.totalPaid) / mo.totalPaid) * 100 : 0;
+        const diffEur = mo.liveTotal - mo.est84;
+        const diffPct = mo.est84 > 0 ? (diffEur / mo.est84) * 100 : 0;
+
+        document.getElementById('prog-val').textContent = fmtEur(mo.liveTotal);
+        document.getElementById('prog-paid').textContent = fmtEur(mo.totalPaid);
+        document.getElementById('prog-net').textContent = `Καθαρό Επενδεδυμένο: ${fmtEur(mo.totalNet)}`;
+
+        const rnEl = document.getElementById('prog-ret-net');
+        rnEl.textContent = fmtPct(retNetPct);
+        rnEl.className = retNetPct >= 0 ? 'text-gain' : 'text-loss';
+        document.getElementById('prog-ret-paid').textContent = `Έναντι καταβολών: ${fmtPct(retPaidPct)}`;
+
+        const deEl = document.getElementById('prog-diff-eur');
+        deEl.textContent = (diffEur >= 0 ? '+' : '') + fmtEur(diffEur);
+        deEl.className = diffEur >= 0 ? 'text-gain' : 'text-loss';
+        const dbEl = document.getElementById('prog-diff-badge');
+        dbEl.textContent = fmtPct(diffPct);
+        dbEl.className = 'badge ' + (diffEur >= 0 ? 'badge-gain' : 'badge-loss');
+        const dlEl = document.getElementById('prog-diff-label');
+        dlEl.textContent = diffEur >= 0 ? 'Πάνω από τη Μέση Εκτίμηση' : 'Κάτω από τη Μέση Εκτίμηση';
+        dlEl.className = 'text-xs font-bold ' + (diffEur >= 0 ? 'text-gain' : 'text-loss');
+
+        document.getElementById('comp-6').textContent = fmtEur(mo.est6);
+        document.getElementById('comp-84').textContent = fmtEur(mo.est84);
+        document.getElementById('comp-10').textContent = fmtEur(mo.est10);
+        document.getElementById('comp-act').textContent = fmtEur(mo.liveTotal);
+
+        const sb = document.getElementById('comp-status-badge');
+        if (mo.liveTotal >= mo.est10) { sb.textContent = 'Υπέρβαση Αισιόδοξης (10%)'; sb.className = 'badge badge-gain'; }
+        else if (mo.liveTotal >= mo.est84) { sb.textContent = 'Πάνω από τη Μέση Εκτίμηση (8,4%)'; sb.className = 'badge badge-gain'; }
+        else if (mo.liveTotal >= mo.est6) { sb.textContent = 'Μεταξύ 6% και 8,4%'; sb.className = 'badge badge-amber'; }
+        else { sb.textContent = 'Κάτω από τη Συντηρητική (6%)'; sb.className = 'badge badge-loss'; }
+
+        const span = Math.max(mo.est10 - mo.est6, 1);
+        const pctBar = Math.max(5, Math.min(100, ((mo.liveTotal - mo.est6) / span) * 100));
+        document.getElementById('comp-bar').style.width = pctBar + '%';
+
+        // Year Filter Dropdown
+        const years = [...new Set(state.monthly.history.map((h) => h.date.slice(0, 4)))].sort();
+        if (selectedYear !== 'ALL' && !years.includes(selectedYear)) {
+          selectedYear = years[years.length - 1] || 'ALL';
+        }
+        const ySel = document.getElementById('monthly-year-select');
+        const curY = String(new Date().getFullYear());
+        ySel.innerHTML = years.map((y) => `<option value="${y}" ${y === selectedYear ? 'selected' : ''}>${y}${y === curY ? ' (Τρέχον)' : ''}</option>`).join('')
+          + `<option value="ALL" ${selectedYear === 'ALL' ? 'selected' : ''}>Όλα τα έτη</option>`;
+
+        const filtered = selectedYear === 'ALL'
+          ? state.monthly.history
+          : state.monthly.history.filter((h) => h.date.startsWith(selectedYear));
+
+        const yrNet = filtered.reduce((a, h) => a + Number(h.invested), 0);
+        const lastF = filtered[filtered.length - 1];
+        const lastFVal = lastF ? (lastF.bcU * lastF.bcP + lastF.alU * lastF.alP + lastF.eaU * lastF.eaP) : 0;
+        document.getElementById('monthly-year-summary').innerHTML = `
+          <span>Μήνες: <strong>${filtered.length}</strong></span>
+          <span>Καθ. Επένδυση: <strong>${fmtEur(yrNet)}</strong></span>
+          <span>Τελευταία Αξία: <strong class="text-gain">${fmtEur(lastFVal)}</strong></span>`;
+
+        document.getElementById('monthly-history-tbody').innerHTML = [...filtered].reverse().map((h) => {
+          const val = h.bcU * h.bcP + h.alU * h.alP + h.eaU * h.eaP;
+          const est = calcMonthlyEstimate(h.m, 0.084);
+          return `<tr>
+            <td><strong>Μ${h.m}</strong> <span class="text-xs text-muted">${h.date.slice(5)}</span></td>
+            <td class="text-right">${fmtEur(h.paid)}</td>
+            <td class="text-right font-bold ${val >= est ? 'text-gain' : ''}">${fmtEur(val)}</td>
+            <td class="text-right text-indigo">${fmtEur(est)}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // ==================== CHARTS (SAFE) ====================
+      function renderCharts() {
+        if (typeof Chart === 'undefined') return;
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const txtColor = isDark ? '#cbd5e1' : '#475569';
+        const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)';
+
+        try {
+          const st = calcStocksSummary();
+          const etf = calcEtfSummary();
+          const mo = calcMonthlySummary();
+          const c = state.cash;
+
+          const labels = ['Alpha Gold', 'Μετοχές Χ.Α.', 'Μετρητά', 'Μην. Καταβολές', 'ETF Revolut'];
+          const vals = [c.alphaGoldBonds + c.alphaGoldCash, st.totalVal + c.piraeusBrokerCash, c.piraeusCash + c.alphaBankCash, mo.liveTotal, etf.val];
+          const colors = ['#f59e0b', '#059669', '#64748b', '#4f46e5', '#0284c7'];
+
+          if (charts.doughnut) charts.doughnut.destroy();
+          charts.doughnut = new Chart(document.getElementById('chart-doughnut'), {
+            type: 'doughnut',
+            data: { labels, datasets: [{ data: vals, backgroundColor: colors, borderWidth: 0 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: txtColor, boxWidth: 12 } } } },
+          });
+
+          if (charts.bar) charts.bar.destroy();
+          charts.bar = new Chart(document.getElementById('chart-bar'), {
+            type: 'bar',
+            data: { labels, datasets: [{ label: 'Αξία (€)', data: vals, backgroundColor: colors, borderRadius: 8 }] },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { x: { ticks: { color: txtColor }, grid: { display: false } }, y: { ticks: { color: txtColor }, grid: { color: gridColor } } },
+            },
+          });
+
+          // Dividends Chart
+          const byComp = {};
+          state.dividends.forEach((d) => { byComp[d.company] = (byComp[d.company] || 0) + Number(d.amount); });
+          const dEntries = Object.entries(byComp).sort((a, b) => b[1] - a[1]);
+          if (charts.dividends) charts.dividends.destroy();
+          charts.dividends = new Chart(document.getElementById('chart-dividends'), {
+            type: 'bar',
+            data: { labels: dEntries.map((x) => x[0]), datasets: [{ label: 'Μερίσματα (€)', data: dEntries.map((x) => x[1]), backgroundColor: '#059669', borderRadius: 6 }] },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { x: { ticks: { color: txtColor }, grid: { display: false } }, y: { ticks: { color: txtColor }, grid: { color: gridColor } } },
+            },
+          });
+
+          // Monthly Chart
+          const hist = state.monthly.history;
+          const mLabels = hist.map((h) => 'Μ' + h.m);
+          const mActual = hist.map((h) => Number((h.bcU * h.bcP + h.alU * h.alP + h.eaU * h.eaP).toFixed(2)));
+          const mEst6 = hist.map((h) => Number(calcMonthlyEstimate(h.m, 0.06).toFixed(2)));
+          const mEst84 = hist.map((h) => Number(calcMonthlyEstimate(h.m, 0.084).toFixed(2)));
+          const mEst10 = hist.map((h) => Number(calcMonthlyEstimate(h.m, 0.10).toFixed(2)));
+
+          if (charts.monthly) charts.monthly.destroy();
+          charts.monthly = new Chart(document.getElementById('chart-monthly'), {
+            type: 'line',
+            data: {
+              labels: mLabels,
+              datasets: [
+                { label: 'Πραγματική Αξία', data: mActual, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.12)', borderWidth: 3, tension: 0.25, fill: true },
+                { label: 'Μέση Εκτίμηση (8,4%)', data: mEst84, borderColor: '#4f46e5', borderDash: [5, 4], borderWidth: 2, tension: 0.25, pointRadius: 2 },
+                { label: 'Συντηρητική (6%)', data: mEst6, borderColor: '#0284c7', borderDash: [3, 3], borderWidth: 1.5, tension: 0.25, pointRadius: 0 },
+                { label: 'Αισιόδοξη (10%)', data: mEst10, borderColor: '#d97706', borderDash: [3, 3], borderWidth: 1.5, tension: 0.25, pointRadius: 0 },
+              ],
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { color: txtColor, boxWidth: 12 } } },
+              scales: { x: { ticks: { color: txtColor }, grid: { display: false } }, y: { ticks: { color: txtColor }, grid: { color: gridColor } } },
+            },
+          });
+        } catch (err) {
+          console.warn('Chart render skipped:', err);
+        }
+      }
+
+      // ==================== MODALS & TABS ====================
+      function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+      function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        ['dashboard', 'stocks', 'dividends', 'etf', 'monthly'].forEach((id) => {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+        });
+        renderCharts();
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+        applyTheme(savedTheme);
+
+        document.getElementById('auth-theme-btn').addEventListener('click', toggleTheme);
+        document.getElementById('header-theme-btn').addEventListener('click', toggleTheme);
+
+        // Password toggle
+        document.getElementById('pass-toggle-btn').addEventListener('click', () => {
+          const inp = document.getElementById('auth-password');
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          document.getElementById('eye-open').classList.toggle('hidden', show);
+          document.getElementById('eye-closed').classList.toggle('hidden', !show);
+        });
+
+        // Sign In
+        document.getElementById('auth-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('auth-email').value.trim().toLowerCase();
+          const pass = document.getElementById('auth-password').value;
+          const remember = document.getElementById('auth-remember').checked;
+          const user = ALLOWED_USERS.find((u) => u.email === email && u.pass === pass);
+          if (!user) {
+            document.getElementById('auth-error').classList.remove('hidden');
+            return;
+          }
+          document.getElementById('auth-error').classList.add('hidden');
+          const payload = JSON.stringify({ email: user.email, name: user.name });
+          localStorage.removeItem(AUTH_KEY);
+          sessionStorage.removeItem(AUTH_KEY);
+          (remember ? localStorage : sessionStorage).setItem(AUTH_KEY, payload);
+          enterApp(user);
+          showToast(`Καλώς ήρθες, ${user.name}!`);
+        });
+
+        // Sign Out
+        document.getElementById('btn-signout').addEventListener('click', () => {
+          localStorage.removeItem(AUTH_KEY);
+          sessionStorage.removeItem(AUTH_KEY);
+          document.getElementById('app-shell').classList.add('hidden');
+          document.getElementById('auth-screen').classList.remove('hidden');
+          document.getElementById('auth-password').value = '';
+          showToast('Αποσυνδεθήκατε.');
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Close Modals
+        document.querySelectorAll('[data-close]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
+
+        // Stocks Cash Input
+        document.getElementById('stocks-cash-input').addEventListener('change', (e) => {
+          state.cash.piraeusBrokerCash = parseFloat(e.target.value) || 0;
+          saveState(); renderDashboard(); renderStocks(); renderCharts();
+        });
+
+        // Add Stock Modal
+        document.getElementById('btn-add-stock').addEventListener('click', () => openModal('modal-stock'));
+        document.getElementById('form-stock').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('st-name').value.trim().toUpperCase();
+          const qty = parseInt(document.getElementById('st-qty').value, 10);
+          const price = parseFloat(document.getElementById('st-price').value);
+          const target = parseFloat(document.getElementById('st-target').value);
+          const note = document.getElementById('st-note').value.trim() || 'ΑΓΟΡΑ';
+          let existing = state.stocks.find((s) => s.name === name);
+          if (existing) {
+            existing.lots.push({ qty, price, note });
+            if (target > 0) existing.targetPrice = target;
+          } else {
+            state.stocks.push({ name, currentPrice: price, targetPrice: target || Number((price * 1.25).toFixed(2)), expDiv: 0, lots: [{ qty, price, note }] });
+          }
+          saveState(); closeModal('modal-stock'); e.target.reset(); renderAll(); showToast(`Καταχωρήθηκε αγορά ${name}.`);
+        });
+
+        // Add Dividend
+        document.getElementById('div-in-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('form-add-dividend').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const company = document.getElementById('div-in-company').value.trim().toUpperCase();
+          const amount = parseFloat(document.getElementById('div-in-amount').value);
+          const date = document.getElementById('div-in-date').value;
+          const status = document.getElementById('div-in-status').value;
+          state.dividends.push({ id: Date.now(), date, company, amount, status });
+          saveState(); e.target.reset(); document.getElementById('div-in-date').value = new Date().toISOString().slice(0, 10);
+          renderAll(); showToast('Το μέρισμα προστέθηκε.');
+        });
+
+        // ETF Price & Add ETF
+        document.getElementById('etf-price-input').addEventListener('change', (e) => {
+          state.etf.currentPrice = parseFloat(e.target.value) || 0;
+          saveState(); renderAll();
+        });
+        document.getElementById('btn-add-etf').addEventListener('click', () => openModal('modal-etf'));
+        document.getElementById('form-etf').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const qty = parseFloat(document.getElementById('etf-in-qty').value);
+          const price = parseFloat(document.getElementById('etf-in-price').value);
+          state.etf.lots.push({ qty, price });
+          saveState(); closeModal('modal-etf'); e.target.reset(); renderAll(); showToast('Η αγορά ETF καταχωρήθηκε.');
+        });
+
+        // Monthly Year Filter & Add Month
+        document.getElementById('monthly-year-select').addEventListener('change', (e) => {
+          selectedYear = e.target.value;
+          renderMonthly();
+        });
+        document.getElementById('btn-add-month').addEventListener('click', () => {
+          const last = state.monthly.history[state.monthly.history.length - 1];
+          document.getElementById('month-modal-title').textContent = `Καταχώρηση Μήνα ${(last ? last.m : 0) + 1}`;
+          document.getElementById('mc-date').value = new Date().toISOString().slice(0, 10);
+          document.getElementById('mc-bc').value = state.monthly.funds[0].livePrice;
+          document.getElementById('mc-al').value = state.monthly.funds[1].livePrice;
+          document.getElementById('mc-ea').value = state.monthly.funds[2].livePrice;
+          openModal('modal-month');
+        });
+        document.getElementById('form-month').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const last = state.monthly.history[state.monthly.history.length - 1] || { m: 0, paid: 0, bcU: 0, alU: 0, eaU: 0 };
+          const date = document.getElementById('mc-date').value;
+          const gross = parseFloat(document.getElementById('mc-gross').value);
+          const net = parseFloat(document.getElementById('mc-net').value);
+          const bcP = parseFloat(document.getElementById('mc-bc').value);
+          const alP = parseFloat(document.getElementById('mc-al').value);
+          const eaP = parseFloat(document.getElementById('mc-ea').value);
+
+          const newRec = {
+            m: last.m + 1,
+            date,
+            invested: net,
+            paid: Number((last.paid + gross).toFixed(2)),
+            bcP, bcU: last.bcU + (net * 0.70) / bcP,
+            alP, alU: last.alU + (net * 0.25) / alP,
+            eaP, eaU: last.eaU + (net * 0.05) / eaP,
+          };
+          state.monthly.history.push(newRec);
+          state.monthly.funds[0].livePrice = bcP;
+          state.monthly.funds[1].livePrice = alP;
+          state.monthly.funds[2].livePrice = eaP;
+          selectedYear = date.slice(0, 4);
+          saveState(); closeModal('modal-month'); renderAll(); showToast(`Καταχωρήθηκε ο Μήνας ${newRec.m}.`);
+        });
+
+        // Export / Import / Reset
+        document.getElementById('btn-export').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `portfolio_backup_${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          showToast('Το backup εξήχθη.');
+        });
+        document.getElementById('input-import').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              if (imported && imported.cash && Array.isArray(imported.stocks)) {
+                state = imported;
+                saveState(); renderAll(); showToast('Το backup εισήχθη επιτυχώς.');
+              }
+            } catch (err) { showToast('Μη έγκυρο αρχείο JSON.'); }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+        document.getElementById('btn-reset').addEventListener('click', () => openModal('modal-reset'));
+        document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+          state = clone(DEFAULT_DATA);
+          saveState(); closeModal('modal-reset'); renderAll(); showToast('Επαναφορά αρχικών δεδομένων.');
+        });
+
+        // Auto-login check
+        const session = getSession();
+        if (session) enterApp(session);
+      });
+    })();
   </script>
 </body>
 </html>
