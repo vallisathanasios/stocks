@@ -435,6 +435,7 @@
             </div>
             <div id="kpi-profit" class="kpi-value">0,00 €</div>
             <div id="kpi-profit-pct" class="kpi-sub font-bold">0,00%</div>
+            <div class="text-xs text-muted" style="margin-top:2px;">Μη πραγματοποιημένο (Μετοχές, ETF &amp; Μηνιαίες)</div>
           </div>
 
           <div class="card">
@@ -464,8 +465,9 @@
           <div class="card-header">
             <div>
               <div class="card-title">Αναλυτική Εικόνα Περιουσίας</div>
-              <div class="card-sub">Μπορείτε να επεξεργαστείτε απευθείας τα ποσά Alpha Gold &amp; Μετρητών. Οι επενδύσεις ενημερώνονται αυτόματα.</div>
+              <div class="card-sub">Μπορείτε να επεξεργαστείτε απευθείας τα ποσά Alpha Gold, Μετρητών &amp; προσαρμοσμένων κατηγοριών. Οι επενδύσεις ενημερώνονται αυτόματα.</div>
             </div>
+            <button type="button" id="btn-add-category" class="btn btn-accent">+ Προσθήκη Κατηγορίας</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -475,9 +477,11 @@
                   <th>Πηγή / Σημείωση</th>
                   <th class="text-right">Αξία (€)</th>
                   <th class="text-right">Βάρος (%)</th>
+                  <th class="text-center" style="width:54px;"></th>
                 </tr>
               </thead>
               <tbody id="summary-tbody"></tbody>
+              <tfoot id="summary-tfoot"></tfoot>
             </table>
           </div>
         </div>
@@ -1079,6 +1083,34 @@
     </div>
   </div>
 
+  <!-- Add Custom Wealth Category Modal -->
+  <div id="modal-category" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <strong style="font-size:16px;">+ Προσθήκη Κατηγορίας Περιουσίας</strong>
+        <button type="button" class="btn btn-sm" data-close="modal-category">✕</button>
+      </div>
+      <form id="form-category">
+        <div class="form-group">
+          <label class="form-label" for="cat-name">Όνομα Κατηγορίας / Λογαριασμού</label>
+          <input type="text" id="cat-name" class="input" required placeholder="π.χ. Revolut Μετρητά, Εθνική Τράπεζα" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cat-note">Πηγή / Σημείωση (προαιρετικό)</label>
+          <input type="text" id="cat-note" class="input" placeholder="Προσαρμοσμένη κατηγορία" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cat-value">Αξία (€)</label>
+          <input type="number" id="cat-value" class="input" step="0.01" value="0" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="modal-category">Ακύρωση</button>
+          <button type="submit" class="btn btn-accent">Προσθήκη</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     (function () {
@@ -1150,6 +1182,7 @@
           cashAvailable: 2454.75,
           baseSalesProfit: 4774.20,
         },
+        customCategories: [],
         stocks: [
           { ticker: 'ΕΛΠΕ', qty: 600, avgPrice: 8.00, currentPrice: 17.36, targetPrice: 20.00, expectedDivPerShare: 1.20 },
           { ticker: 'ΑΔΜΗΕ', qty: 827, avgPrice: 3.565732, currentPrice: 4.44, targetPrice: 5.00, expectedDivPerShare: 0.07 },
@@ -1229,6 +1262,7 @@
             const p = JSON.parse(raw);
             if (p && p.cash && Array.isArray(p.stocks) && p.monthly) {
               if (!Array.isArray(p.salesHistory)) p.salesHistory = [];
+              if (!Array.isArray(p.customCategories)) p.customCategories = [];
               return p;
             }
           }
@@ -1392,10 +1426,12 @@
         const mo = calcMonthlySummary();
         const div = calcDividendsSummary();
         const c = state.cash;
+        const customCats = Array.isArray(state.customCategories) ? state.customCategories : [];
+        const customTotal = customCats.reduce((sum, item) => sum + Number(item.value || 0), 0);
 
         const totalInvestedVal = st.totalVal + etf.val + mo.liveTotal;
         const totalInvestedCost = st.totalCost + etf.cost + mo.totalPaid;
-        const totalWealth = totalInvestedVal + c.cashAvailable + c.alphaGoldBonds + c.alphaGoldCash + c.piraeusCash + c.alphaBankCash;
+        const totalWealth = totalInvestedVal + c.cashAvailable + c.alphaGoldBonds + c.alphaGoldCash + c.piraeusCash + c.alphaBankCash + customTotal;
         const profit = totalInvestedVal - totalInvestedCost;
         const profitPct = totalInvestedCost > 0 ? (profit / totalInvestedCost) * 100 : 0;
 
@@ -1422,26 +1458,64 @@
           { label: 'Alpha Gold Μετρητά', note: 'Επεξεργάσιμο', val: c.alphaGoldCash, key: 'alphaGoldCash' },
           { label: 'Μετρητά Πειραιώς', note: 'Επεξεργάσιμο', val: c.piraeusCash, key: 'piraeusCash' },
           { label: 'Μετρητά Alpha Bank', note: 'Επεξεργάσιμο', val: c.alphaBankCash, key: 'alphaBankCash' },
+          ...customCats.map((cat) => ({
+            label: cat.name,
+            note: cat.note || 'Προσαρμοσμένη κατηγορία',
+            val: Number(cat.value || 0),
+            customId: cat.id,
+          })),
         ];
 
         const tbody = document.getElementById('summary-tbody');
         tbody.innerHTML = buckets.map((b) => {
           const w = totalWealth > 0 ? (b.val / totalWealth) * 100 : 0;
-          const valCell = b.key
-            ? `<input type="number" step="0.01" class="inline-input cash-edit" data-key="${b.key}" value="${b.val}" />`
-            : `<strong>${fmtEur(b.val)}</strong>`;
+          let valCell = `<strong>${fmtEur(b.val)}</strong>`;
+          if (b.key) {
+            valCell = `<input type="number" step="0.01" class="inline-input cash-edit" data-key="${b.key}" value="${b.val}" />`;
+          } else if (b.customId !== undefined) {
+            valCell = `<input type="number" step="0.01" class="inline-input custom-cat-edit" data-id="${b.customId}" value="${b.val}" />`;
+          }
+          const delCell = b.customId !== undefined
+            ? `<button type="button" class="btn btn-sm btn-danger custom-cat-del" data-id="${b.customId}" title="Διαγραφή κατηγορίας">✕</button>`
+            : '';
           return `<tr>
             <td class="font-bold">${b.label}</td>
             <td class="text-xs text-muted">${b.note}</td>
             <td class="text-right">${valCell}</td>
             <td class="text-right text-muted">${fmtNum(w, 1)}%</td>
+            <td class="text-center">${delCell}</td>
           </tr>`;
         }).join('');
+
+        document.getElementById('summary-tfoot').innerHTML = `
+          <tr>
+            <td colspan="2" style="font-size:14px;">Σύνολο Περιουσίας (Άθροισμα)</td>
+            <td class="text-right text-gain" style="font-size:15px;">${fmtEur(totalWealth)}</td>
+            <td class="text-right">100,0%</td>
+            <td></td>
+          </tr>`;
 
         tbody.querySelectorAll('.cash-edit').forEach((inp) => {
           inp.addEventListener('change', (e) => {
             state.cash[e.target.dataset.key] = parseFloat(e.target.value) || 0;
             saveState(); renderDashboard(); renderStocks(); renderCharts();
+          });
+        });
+
+        tbody.querySelectorAll('.custom-cat-edit').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const target = state.customCategories.find((x) => x.id === Number(e.target.dataset.id));
+            if (target) {
+              target.value = parseFloat(e.target.value) || 0;
+              saveState(); renderDashboard(); renderCharts();
+            }
+          });
+        });
+
+        tbody.querySelectorAll('.custom-cat-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.customCategories = state.customCategories.filter((x) => x.id !== Number(btn.dataset.id));
+            saveState(); renderDashboard(); renderCharts(); showToast('Η κατηγορία διαγράφηκε.');
           });
         });
       }
@@ -1859,10 +1933,18 @@
           const etf = calcEtfSummary();
           const mo = calcMonthlySummary();
           const c = state.cash;
+          const customCats = Array.isArray(state.customCategories) ? state.customCategories : [];
+          const customColors = ['#ec4899', '#14b8a6', '#8b5cf6', '#f97316', '#06b6d4', '#84cc16'];
 
           const labels = ['Alpha Gold', 'Μετοχές Χ.Α.', 'Μετρητά', 'Μην. Καταβολές', 'ETF Revolut'];
           const vals = [c.alphaGoldBonds + c.alphaGoldCash, st.totalVal + c.cashAvailable, c.piraeusCash + c.alphaBankCash, mo.liveTotal, etf.val];
           const colors = ['#f59e0b', '#059669', '#64748b', '#4f46e5', '#0284c7'];
+
+          customCats.forEach((cat, idx) => {
+            labels.push(cat.name);
+            vals.push(Number(cat.value || 0));
+            colors.push(customColors[idx % customColors.length]);
+          });
 
           if (charts.doughnut) charts.doughnut.destroy();
           charts.doughnut = new Chart(document.getElementById('chart-doughnut'), {
@@ -1994,6 +2076,24 @@
         document.getElementById('stocks-cash-input').addEventListener('change', (e) => {
           state.cash.cashAvailable = parseFloat(e.target.value) || 0;
           saveState(); renderDashboard(); renderStocks(); renderCharts();
+        });
+
+        // Custom Wealth Category
+        document.getElementById('btn-add-category').addEventListener('click', () => {
+          document.getElementById('form-category').reset();
+          document.getElementById('cat-value').value = '0';
+          openModal('modal-category');
+        });
+        document.getElementById('form-category').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('cat-name').value.trim();
+          const note = document.getElementById('cat-note').value.trim() || 'Προσαρμοσμένη κατηγορία';
+          const value = parseFloat(document.getElementById('cat-value').value) || 0;
+          if (!name) return;
+          if (!Array.isArray(state.customCategories)) state.customCategories = [];
+          state.customCategories.push({ id: Date.now(), name, note, value });
+          saveState(); closeModal('modal-category'); renderDashboard(); renderCharts();
+          showToast(`Προστέθηκε η κατηγορία «${name}».`);
         });
 
         // Buy Stock
@@ -2156,6 +2256,7 @@
               if (imported && imported.cash && Array.isArray(imported.stocks)) {
                 state = imported;
                 if (!Array.isArray(state.salesHistory)) state.salesHistory = [];
+                if (!Array.isArray(state.customCategories)) state.customCategories = [];
                 saveState(); renderAll(); showToast('Το backup εισήχθη επιτυχώς.');
               }
             } catch (err) { showToast('Μη έγκυρο αρχείο JSON.'); }
