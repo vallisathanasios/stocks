@@ -70,7 +70,7 @@
     }
 
     .hidden { display: none !important; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 16px; }
     .text-right { text-align: right; }
     .text-center { text-align: center; }
     .text-muted { color: var(--text-muted); }
@@ -88,14 +88,16 @@
     button, input, select { font-family: inherit; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid transparent;
+      padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border);
       font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s ease;
-      background: var(--surface-2); color: var(--text); border-color: var(--border);
+      background: var(--surface-2); color: var(--text); white-space: nowrap;
     }
     .btn:hover { filter: brightness(0.96); }
     [data-theme="dark"] .btn:hover { filter: brightness(1.12); }
     .btn-primary { background: var(--primary); color: #fff; border-color: transparent; }
     .btn-primary:hover { background: var(--primary-hover); filter: none; }
+    .btn-accent { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn-accent:hover { filter: brightness(0.92); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
     .btn-danger-solid { background: var(--danger); color: #fff; border-color: transparent; }
     .btn-icon { padding: 8px; }
@@ -108,7 +110,7 @@
     }
     .input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
     .inline-input {
-      width: 96px; padding: 5px 8px; border-radius: 8px; text-align: right;
+      width: 92px; padding: 5px 8px; border-radius: 8px; text-align: right;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
       font-size: 13px; font-weight: 700; outline: none;
     }
@@ -144,7 +146,7 @@
       padding: 10px 12px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600;
       margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
     }
-    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 18px; cursor: pointer; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; cursor: pointer; }
 
     /* Header & Tabs */
     .header {
@@ -175,7 +177,7 @@
     .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
     /* Layout & Cards */
-    .main { padding: 22px 0 48px; }
+    .main { padding: 22px 0 56px; }
     .section-stack { display: flex; flex-direction: column; gap: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -195,25 +197,27 @@
     .card-title { font-size: 15.5px; font-weight: 700; }
     .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
     .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
     .kpi-icon {
       width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      background: var(--accent-bg); color: var(--accent);
+      background: var(--accent-bg); color: var(--accent); flex-shrink: 0;
     }
     .kpi-icon.indigo { background: var(--indigo-bg); color: var(--indigo); }
     .kpi-icon.amber { background: var(--amber-bg); color: var(--amber); }
-    .kpi-value { font-size: 24px; font-weight: 800; margin-top: 8px; letter-spacing: -0.02em; }
+    .kpi-icon.sky { background: var(--sky-bg); color: var(--sky); }
+    .kpi-value { font-size: 23px; font-weight: 800; margin-top: 8px; letter-spacing: -0.02em; }
     .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 
     /* Tables */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
-      text-align: left; padding: 11px 12px; font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
+      text-align: left; padding: 10px 10px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted);
       background: var(--surface-2); border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-    td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tfoot td { background: var(--surface-2); border-top: 2px solid var(--border); font-weight: 700; }
     tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: var(--surface-2); }
 
@@ -227,16 +231,15 @@
     .badge-indigo { background: var(--indigo-bg); color: var(--indigo); }
     .badge-sky { background: var(--sky-bg); color: var(--sky); }
 
-    /* Progress Bar */
     .progress-track { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--sky), var(--indigo), var(--accent)); transition: width 0.3s; }
 
-    /* Chart Container */
     .chart-box { position: relative; height: 270px; width: 100%; }
     .chart-box-lg { position: relative; height: 310px; width: 100%; }
-    .chart-fallback {
-      height: 100%; display: flex; align-items: center; justify-content: center;
-      color: var(--text-muted); font-size: 13px; text-align: center; padding: 16px;
+
+    .info-box {
+      padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2);
+      border: 1px solid var(--border); font-size: 13px; margin-bottom: 14px;
     }
 
     /* Modals */
@@ -245,8 +248,8 @@
       backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal {
-      width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px; box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 490px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; box-shadow: var(--shadow-lg); max-height: 92vh; overflow-y: auto;
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
@@ -269,14 +272,17 @@
       border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
 
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
     @media (max-width: 1024px) {
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
       .grid-5-2, .grid-3-1 { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .hide-sm { display: none; }
-      .kpi-value { font-size: 21px; }
+      .kpi-value { font-size: 20px; }
     }
   </style>
 </head>
@@ -420,11 +426,11 @@
 
           <div class="card">
             <div class="kpi-top">
-              <span class="kpi-label">Συνολικά Μερίσματα</span>
+              <span class="kpi-label">Πραγματοποιημένα Κέρδη</span>
               <span class="kpi-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
             </div>
-            <div id="kpi-dividends" class="kpi-value">0,00 €</div>
-            <div class="kpi-sub">Κέρδος Πωλήσεων Χ.Α.: <strong id="kpi-realized-sales">4.774,20 €</strong></div>
+            <div id="kpi-realized-total" class="kpi-value text-gain">0,00 €</div>
+            <div class="kpi-sub">Πωλήσεις: <strong id="kpi-realized-sales">0,00 €</strong> • Μερίσματα: <strong id="kpi-dividends">0,00 €</strong></div>
           </div>
         </div>
 
@@ -466,39 +472,87 @@
 
       <!-- ==================== TAB 2: ΜΕΤΟΧΕΣ ΠΕΙΡΑΙΩΣ ==================== -->
       <section id="tab-stocks" class="section-stack hidden">
-        <div class="grid-4">
+        <!-- 6 KPI Cards -->
+        <div class="grid-3">
           <div class="card">
-            <div class="kpi-label">Τρέχουσα Αξία Μετοχών</div>
-            <div id="stocks-val" class="kpi-value">0,00 €</div>
-            <div id="stocks-ret" class="kpi-sub font-bold">0,00%</div>
-          </div>
-          <div class="card">
-            <div class="kpi-label">Ταμειακά Διαθέσιμα Χ.Α.</div>
-            <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
-              <input type="number" step="0.01" id="stocks-cash-input" class="inline-input" style="width:120px;font-size:16px;" />
-              <span class="font-bold text-muted">€</span>
+            <div class="kpi-top">
+              <span class="kpi-label">Τρέχουσα Αξία Χ.Α. (Μετοχές + Μετρητά)</span>
+              <span class="kpi-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
             </div>
-            <div class="kpi-sub">Σύνολο Πειραιώς: <strong id="stocks-grand">0,00 €</strong></div>
+            <div id="st-kpi-total-xa" class="kpi-value">0,00 €</div>
+            <div class="kpi-sub">Μετοχές: <strong id="st-kpi-stocks-val">0,00 €</strong> • Κόστος: <strong id="st-kpi-cost">0,00 €</strong></div>
           </div>
+
           <div class="card">
-            <div class="kpi-label">Μελλοντική Αξία Στόχων</div>
-            <div id="stocks-target-val" class="kpi-value text-gain">0,00 €</div>
-            <div id="stocks-target-upside" class="kpi-sub text-gain font-bold">+0,00%</div>
-          </div>
-          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-            <div class="text-xs text-muted" style="display:flex;justify-content:space-between;">
-              <span>Αναμ. Μερίσματα 2026:</span>
-              <strong id="stocks-exp-div" class="text-indigo">0,00 €</strong>
+            <div class="kpi-top">
+              <span class="kpi-label">Μη Πραγματοποιημένο Κέρδος</span>
+              <span class="kpi-icon indigo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
             </div>
-            <button type="button" id="btn-add-stock" class="btn btn-primary" style="width:100%;">+ Νέα Αγορά / Μετοχή</button>
+            <div id="st-kpi-unrealized" class="kpi-value">0,00 €</div>
+            <div id="st-kpi-unrealized-pct" class="kpi-sub font-bold">0,00%</div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Κέρδος από Πωλήσεις</span>
+              <span class="kpi-icon sky"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            </div>
+            <div id="st-kpi-sales-profit" class="kpi-value text-gain">0,00 €</div>
+            <div id="st-kpi-sales-pct" class="kpi-sub font-bold text-gain">+0,00% επί επενδυμένου</div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Κέρδος από Μερίσματα</span>
+              <span class="kpi-icon amber"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+            </div>
+            <div id="st-kpi-div-profit" class="kpi-value text-amber">0,00 €</div>
+            <div id="st-kpi-div-pct" class="kpi-sub font-bold text-amber">+0,00% επί επενδυμένου</div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-top">
+              <span class="kpi-label">Σύνολο Πραγματοποιημένων (Πωλήσεις + Μερίσματα)</span>
+              <span class="kpi-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            </div>
+            <div id="st-kpi-realized-sum" class="kpi-value text-gain">0,00 €</div>
+            <div id="st-kpi-realized-pct" class="kpi-sub font-bold text-gain">+0,00% επί επενδυμένου</div>
+          </div>
+
+          <div class="card card-highlight">
+            <div class="kpi-top">
+              <span class="kpi-label">Μελλοντική Αξία Χαρτοφυλακίου (Στόχος)</span>
+              <span class="kpi-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+            </div>
+            <div id="st-kpi-future-val" class="kpi-value text-gain">0,00 €</div>
+            <div id="st-kpi-future-sub" class="kpi-sub font-bold text-gain">+0,00% από σήμερα</div>
           </div>
         </div>
 
+        <!-- Toolbar & Cash Available -->
+        <div class="card" style="padding:14px 20px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="text-sm font-bold">Ταμειακά Διαθέσιμα Χ.Α.:</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <input type="number" step="0.01" id="stocks-cash-input" class="inline-input" style="width:120px;font-size:15px;" />
+                <span class="font-bold text-muted">€</span>
+              </div>
+              <span class="text-xs text-muted">• Αναμ. Μερίσματα 2026: <strong id="stocks-exp-div" class="text-indigo">0,00 €</strong></span>
+            </div>
+            <div class="toolbar">
+              <button type="button" id="btn-buy-stock" class="btn btn-accent">+ Αγορά Μετοχής</button>
+              <button type="button" id="btn-sell-stock" class="btn btn-danger">- Πώληση Μετοχής</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Stocks Table -->
         <div class="card">
           <div class="card-header">
             <div>
               <div class="card-title">Ελληνικές Μετοχές (Χ.Α. — Πειραιώς)</div>
-              <div class="card-sub">Αλλάξτε απευθείας την Τιμή Σήμερα ή τον Στόχο • Κάντε κλικ σε μια μετοχή για τα πακέτα αγοράς (lots)</div>
+              <div class="card-sub">Επεξεργαστείτε απευθείας την <strong>Τιμή Σήμερα</strong> και την <strong>Τιμή-Στόχο</strong> για άμεσο υπολογισμό Μελλοντικής Αξίας</div>
             </div>
           </div>
           <div class="table-wrap">
@@ -508,23 +562,30 @@
                   <th>Μετοχή</th>
                   <th class="text-right">Τεμάχια</th>
                   <th class="text-right">Μέση Τιμή</th>
+                  <th class="text-right">Αξία Αγοράς</th>
                   <th class="text-right">Τιμή Σήμερα (€)</th>
                   <th class="text-right">Τρέχουσα Αξία</th>
                   <th class="text-right">Απόδοση</th>
-                  <th class="text-right">Βάρος</th>
-                  <th class="text-right">Στόχος (€)</th>
-                  <th class="text-right">Αξία Στόχου</th>
-                  <th class="text-right">Περιθώριο</th>
+                  <th class="text-right">Τιμή-Στόχος (€)</th>
+                  <th class="text-right">Μελλοντική Αξία</th>
+                  <th class="text-right">Μελλ. Απόδοση</th>
+                  <th class="text-center">Ενέργεια</th>
                 </tr>
               </thead>
               <tbody id="stocks-tbody"></tbody>
+              <tfoot id="stocks-tfoot"></tfoot>
             </table>
           </div>
         </div>
 
+        <!-- Editable Expected Dividends 2026 -->
         <div class="card">
-          <div class="card-title" style="margin-bottom:4px;">Αναμενόμενα Μερίσματα 2026 (βάσει τρεχόντων τεμαχίων)</div>
-          <div class="card-sub" style="margin-bottom:12px;">Εκτιμώμενες αποδόσεις μερισμάτων ανά μετοχή</div>
+          <div class="card-header">
+            <div>
+              <div class="card-title">Αναμενόμενα Μερίσματα 2026 (Επεξεργάσιμα)</div>
+              <div class="card-sub">Αλλάξτε το <strong>Μέρισμα / Μετοχή (€)</strong> για οποιονδήποτε τίτλο — το σύνολο και οι αποδόσεις ενημερώνονται αυτόματα</div>
+            </div>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -533,9 +594,41 @@
                   <th class="text-right">Τεμάχια</th>
                   <th class="text-right">Μέρισμα / Μετοχή (€)</th>
                   <th class="text-right">Εκτιμώμενο Σύνολο (€)</th>
+                  <th class="text-right">Απόδοση (Κόστος)</th>
+                  <th class="text-right">Απόδοση (Τρέχουσα)</th>
                 </tr>
               </thead>
               <tbody id="exp-div-tbody"></tbody>
+              <tfoot id="exp-div-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sales History -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ιστορικό Πωλήσεων Χ.Α.</div>
+              <div class="card-sub">Αρχικό ιστορικό κέρδος πωλήσεων: <strong id="sales-base-display">4.774,20 €</strong> + καταχωρημένες πωλήσεις</div>
+            </div>
+            <span id="sales-total-badge" class="badge badge-gain">Σύνολο: 4.774,20 €</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ημερομηνία</th>
+                  <th>Τίτλος</th>
+                  <th class="text-right">Τεμάχια</th>
+                  <th class="text-right">Μέση Τιμή Κτήσης</th>
+                  <th class="text-right">Τιμή Πώλησης</th>
+                  <th class="text-right">Είσπραξη</th>
+                  <th class="text-right">Κέρδος / Ζημία (€)</th>
+                  <th class="text-right">Απόδοση (%)</th>
+                  <th class="text-center">Διαγραφή</th>
+                </tr>
+              </thead>
+              <tbody id="sales-history-tbody"></tbody>
             </table>
           </div>
         </div>
@@ -774,68 +867,119 @@
   </div>
 
   <!-- ==================== MODALS ==================== -->
-  <!-- Add Stock Modal -->
-  <div id="modal-stock" class="modal-backdrop hidden">
+  <!-- Buy Stock Modal (Existing OR New) -->
+  <div id="modal-buy" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-head">
-        <strong style="font-size:16px;">Νέα Αγορά / Προσθήκη Μετοχής</strong>
-        <button type="button" class="btn btn-sm" data-close="modal-stock">✕</button>
+        <strong style="font-size:16px;">+ Αγορά Μετοχής (Υφιστάμενος ή Νέος Τίτλος)</strong>
+        <button type="button" class="btn btn-sm" data-close="modal-buy">✕</button>
       </div>
-      <form id="form-stock">
+      <form id="form-buy">
         <div class="form-group">
-          <label class="form-label">Μετοχή (Σύμβολο)</label>
-          <input type="text" id="st-name" class="input" list="stocks-datalist" required placeholder="π.χ. ΕΛΠΕ" />
-          <datalist id="stocks-datalist"></datalist>
+          <label class="form-label">Επιλογή Τίτλου</label>
+          <select id="buy-select" class="select"></select>
         </div>
+
+        <div id="buy-existing-info" class="info-box"></div>
+
+        <div id="buy-new-fields" class="hidden">
+          <div class="form-group">
+            <label class="form-label">Όνομα Νέου Τίτλου (π.χ. ΟΠΑΠ, ΕΤΕ)</label>
+            <input type="text" id="buy-new-ticker" class="input" placeholder="π.χ. ΟΠΑΠ" />
+          </div>
+        </div>
+
         <div class="grid-2" style="gap:10px;">
           <div class="form-group">
-            <label class="form-label">Τεμάχια</label>
-            <input type="number" id="st-qty" class="input" min="1" step="1" required />
+            <label class="form-label">Ποσότητα Αγοράς</label>
+            <input type="number" id="buy-qty" class="input" min="1" step="1" required />
           </div>
           <div class="form-group">
             <label class="form-label">Τιμή Αγοράς (€)</label>
-            <input type="number" id="st-price" class="input" min="0.0001" step="0.0001" required />
+            <input type="number" id="buy-price" class="input" min="0.0001" step="0.0001" required />
           </div>
         </div>
-        <div class="grid-2" style="gap:10px;">
-          <div class="form-group">
-            <label class="form-label">Τιμή Στόχος (€) (προαιρετικό)</label>
-            <input type="number" id="st-target" class="input" min="0.01" step="0.01" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Σημείωση</label>
-            <input type="text" id="st-note" class="input" value="ΑΓΟΡΑ" />
+
+        <div id="buy-new-extra" class="hidden">
+          <div class="grid-3" style="gap:8px;">
+            <div class="form-group">
+              <label class="form-label">Τρέχουσα Τιμή (€)</label>
+              <input type="number" id="buy-cur-price" class="input" min="0.0001" step="0.01" placeholder="= Αγοράς" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Τιμή-Στόχος (€)</label>
+              <input type="number" id="buy-target-price" class="input" min="0.01" step="0.01" placeholder="Προαιρετικό" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Μέρισμα/Μετοχή (€)</label>
+              <input type="number" id="buy-exp-div" class="input" min="0" step="0.01" value="0" />
+            </div>
           </div>
         </div>
+
         <div class="modal-actions">
-          <button type="button" class="btn" data-close="modal-stock">Ακύρωση</button>
-          <button type="submit" class="btn btn-primary">Αποθήκευση</button>
+          <button type="button" class="btn" data-close="modal-buy">Ακύρωση</button>
+          <button type="submit" class="btn btn-accent">Καταχώρηση Αγοράς</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Stock Lots Modal -->
-  <div id="modal-lots" class="modal-backdrop hidden">
+  <!-- Sell Stock Modal -->
+  <div id="modal-sell" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-head">
-        <strong id="lots-title" style="font-size:16px;">Πακέτα Αγοράς</strong>
-        <button type="button" class="btn btn-sm" data-close="modal-lots">✕</button>
+        <strong style="font-size:16px;">- Πώληση Μετοχής</strong>
+        <button type="button" class="btn btn-sm" data-close="modal-sell">✕</button>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th class="text-right">Τεμάχια</th>
-              <th class="text-right">Τιμή (€)</th>
-              <th class="text-right">Κόστος (€)</th>
-              <th>Σημείωση</th>
-            </tr>
-          </thead>
-          <tbody id="lots-tbody"></tbody>
-        </table>
-      </div>
+      <form id="form-sell">
+        <div class="form-group">
+          <label class="form-label">Μετοχή προς Πώληση</label>
+          <select id="sell-select" class="select"></select>
+        </div>
+
+        <div id="sell-holding-info" class="info-box"></div>
+
+        <div class="grid-3" style="gap:10px;">
+          <div class="form-group">
+            <label class="form-label">Ποσότητα</label>
+            <input type="number" id="sell-qty" class="input" min="1" step="1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Τιμή Πώλησης (€)</label>
+            <input type="number" id="sell-price" class="input" min="0.0001" step="0.0001" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ημερομηνία</label>
+            <input type="date" id="sell-date" class="input" required />
+          </div>
+        </div>
+
+        <div id="sell-preview" class="info-box" style="border-color:var(--accent-border);">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span class="text-muted">Είσπραξη:</span>
+            <strong id="sell-prev-proceeds">0,00 €</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span class="text-muted">Κέρδος / Ζημία (€):</span>
+            <strong id="sell-prev-profit">0,00 €</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span class="text-muted">Απόδοση Πώλησης (%):</span>
+            <strong id="sell-prev-pct">0,00%</strong>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="sell-add-cash" checked />
+          <span>Προσθήκη είσπραξης στα Ταμειακά Διαθέσιμα Χ.Α.</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="modal-sell">Ακύρωση</button>
+          <button type="submit" class="btn btn-danger-solid">Επιβεβαίωση Πώλησης</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -927,9 +1071,9 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'vallis_portfolio_v4';
-      const AUTH_KEY = 'vallis_auth_v4';
-      const THEME_KEY = 'vallis_theme_v4';
+      const STORAGE_KEY = 'vallis_portfolio_v5';
+      const AUTH_KEY = 'vallis_auth_v5';
+      const THEME_KEY = 'vallis_theme_v5';
 
       const ALLOWED_USERS = [
         { email: 'vallisathanasios@gmail.com', pass: '6976058855', name: 'Θάνος Β.' },
@@ -942,19 +1086,20 @@
           alphaGoldCash: 290.00,
           piraeusCash: 10000.00,
           alphaBankCash: 1223.00,
-          piraeusBrokerCash: 2454.75,
-          realizedSalesProfit: 4774.20,
+          cashAvailable: 2454.75,
+          baseSalesProfit: 4774.20,
         },
         stocks: [
-          { name: 'ΕΛΠΕ', currentPrice: 17.36, targetPrice: 20, expDiv: 1.20, lots: [{ qty: 600, price: 8.00, note: 'ΑΓΟΡΑ' }] },
-          { name: 'ΑΔΜΗΕ', currentPrice: 4.44, targetPrice: 5, expDiv: 0.07, lots: [{ qty: 200, price: 2.62, note: 'ΑΓΟΡΑ+ΜΕΡΙΣΜΑ(200)' }, { qty: 157, price: 3.18, note: 'ΜΕΡΙΣΜΑ(500)' }, { qty: 130, price: 4.22, note: 'ΑΓΟΡΑ' }, { qty: 140, price: 4.05, note: 'ΑΓΟΡΑ' }, { qty: 200, price: 4.05, note: 'ΑΓΟΡΑ' }] },
-          { name: 'ΔΕΗ', currentPrice: 22.74, targetPrice: 27, expDiv: 0.80, lots: [{ qty: 69, price: 14.65, note: 'ΑΓΟΡΑ+ΜΕΡΙΣΜΑ(20)' }, { qty: 4, price: 14.21, note: 'ΑΓΟΡΑ+ΜΕΡΙΣΜΑ(26)' }] },
-          { name: 'UNIBIOS', currentPrice: 2.04, targetPrice: 4, expDiv: 0.00, lots: [{ qty: 479, price: 2.90, note: 'ΑΓΟΡΑ' }] },
-          { name: 'LAMDA', currentPrice: 5.66, targetPrice: 9, expDiv: 0.00, lots: [{ qty: 285, price: 7.18, note: 'ΑΓΟΡΑ' }, { qty: 275, price: 7.38, note: 'ΑΓΟΡΑ' }, { qty: 90, price: 6.20, note: 'ΑΓΟΡΑ' }, { qty: 90, price: 5.95, note: 'ΑΓΟΡΑ' }, { qty: 120, price: 5.10, note: 'ΑΓΟΡΑ' }, { qty: 150, price: 5.50, note: 'ΑΓΟΡΑ' }] },
-          { name: 'METLEN', currentPrice: 43.50, targetPrice: 55, expDiv: 1.50, lots: [{ qty: 29, price: 35.78, note: 'ΑΓΟΡΑ' }, { qty: 16, price: 33.00, note: 'ΑΓΟΡΑ' }, { qty: 17, price: 32.30, note: 'ΑΓΟΡΑ' }, { qty: 17, price: 33.70, note: 'ΑΓΟΡΑ' }, { qty: 15, price: 37.10, note: 'ΑΓΟΡΑ' }, { qty: 14, price: 42.80, note: 'ΑΓΟΡΑ' }, { qty: 12, price: 48.70, note: 'ΑΓΟΡΑ' }, { qty: 12, price: 45.60, note: 'ΑΓΟΡΑ' }] },
-          { name: 'ALLWYN', currentPrice: 10.08, targetPrice: 15, expDiv: 1.00, lots: [{ qty: 35, price: 14.65, note: 'ΑΓΟΡΑ' }, { qty: 35, price: 14.50, note: 'ΑΓΟΡΑ' }, { qty: 40, price: 14.08, note: 'ΑΓΟΡΑ' }, { qty: 40, price: 13.27, note: 'ΑΓΟΡΑ' }, { qty: 40, price: 13.20, note: 'ΑΓΟΡΑ' }, { qty: 45, price: 12.45, note: 'ΑΓΟΡΑ' }, { qty: 8, price: 13.47, note: 'ΑΓΟΡΑ' }, { qty: 45, price: 12.13, note: 'ΑΓΟΡΑ' }, { qty: 47, price: 11.95, note: 'ΑΓΟΡΑ' }, { qty: 50, price: 11.12, note: 'ΑΓΟΡΑ' }, { qty: 60, price: 9.50, note: 'ΑΓΟΡΑ' }, { qty: 57, price: 10.00, note: 'ΑΓΟΡΑ' }, { qty: 45, price: 12.60, note: 'ΑΓΟΡΑ' }] },
-          { name: 'ΟΛΠ', currentPrice: 41.15, targetPrice: 50, expDiv: 1.90, lots: [{ qty: 18, price: 38.00, note: 'ΑΓΟΡΑ' }] },
+          { ticker: 'ΕΛΠΕ', qty: 600, avgPrice: 8.00, currentPrice: 17.36, targetPrice: 20.00, expectedDivPerShare: 1.20 },
+          { ticker: 'ΑΔΜΗΕ', qty: 827, avgPrice: 3.565732, currentPrice: 4.44, targetPrice: 5.00, expectedDivPerShare: 0.07 },
+          { ticker: 'ΔΕΗ', qty: 73, avgPrice: 14.62589, currentPrice: 22.74, targetPrice: 27.00, expectedDivPerShare: 0.80 },
+          { ticker: 'UNIBIOS', qty: 479, avgPrice: 2.90, currentPrice: 2.04, targetPrice: 4.00, expectedDivPerShare: 0.00 },
+          { ticker: 'LAMDA', qty: 1010, avgPrice: 6.540891, currentPrice: 5.66, targetPrice: 9.00, expectedDivPerShare: 0.00 },
+          { ticker: 'METLEN', qty: 132, avgPrice: 37.688788, currentPrice: 43.50, targetPrice: 55.00, expectedDivPerShare: 1.50 },
+          { ticker: 'ALLWYN', qty: 547, avgPrice: 12.213455, currentPrice: 10.08, targetPrice: 15.00, expectedDivPerShare: 1.00 },
+          { ticker: 'ΟΛΠ', qty: 18, avgPrice: 38.00, currentPrice: 41.15, targetPrice: 50.00, expectedDivPerShare: 1.90 },
         ],
+        salesHistory: [],
         dividends: [
           { id: 1, date: '2024-05-01', company: 'ΕΛΠΕ', amount: 561, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
           { id: 2, date: '2025-03-01', company: 'ΕΛΠΕ', amount: 200, status: 'ΕΠΕΝΔΕΔΥΜΕΝΟ' },
@@ -1011,7 +1156,6 @@
 
       let state = loadState();
       let selectedYear = String(new Date().getFullYear());
-      let activeTab = 'dashboard';
       let charts = {};
 
       // ==================== HELPERS ====================
@@ -1021,8 +1165,11 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.cash && Array.isArray(parsed.stocks) && parsed.monthly) return parsed;
+            const p = JSON.parse(raw);
+            if (p && p.cash && Array.isArray(p.stocks) && p.monthly) {
+              if (!Array.isArray(p.salesHistory)) p.salesHistory = [];
+              return p;
+            }
           }
         } catch (e) {}
         return clone(DEFAULT_DATA);
@@ -1052,7 +1199,6 @@
         setTimeout(() => el.remove(), 2800);
       }
 
-      // Compound monthly estimate for a given annual rate & month count
       function calcMonthlyEstimate(monthIndex, annualRate) {
         const r = Math.pow(1 + annualRate, 1 / 12) - 1;
         let val = 0;
@@ -1073,14 +1219,11 @@
         const icon = theme === 'dark' ? SUN_SVG : MOON_SVG;
         document.getElementById('auth-theme-btn').innerHTML = icon;
         document.getElementById('header-theme-btn').innerHTML = icon;
-        if (!document.getElementById('app-shell').classList.contains('hidden')) {
-          renderCharts();
-        }
+        if (!document.getElementById('app-shell').classList.contains('hidden')) renderCharts();
       }
 
       function toggleTheme() {
-        const cur = document.documentElement.getAttribute('data-theme') || 'light';
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
+        applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark');
       }
 
       // ==================== AUTH ====================
@@ -1104,18 +1247,41 @@
       function calcStocksSummary() {
         let totalCost = 0, totalVal = 0, totalTarget = 0, totalExpDiv = 0;
         const rows = state.stocks.map((s, idx) => {
-          const qty = s.lots.reduce((a, l) => a + Number(l.qty), 0);
-          const cost = s.lots.reduce((a, l) => a + Number(l.qty) * Number(l.price), 0);
-          const avg = qty > 0 ? cost / qty : 0;
-          const val = qty * Number(s.currentPrice);
-          const targetVal = qty * Number(s.targetPrice);
+          const qty = Number(s.qty || 0);
+          const avg = Number(s.avgPrice || 0);
+          const cur = Number(s.currentPrice || 0);
+          const tgt = Number(s.targetPrice || 0);
+          const expDiv = Number(s.expectedDivPerShare || 0);
+
+          const cost = qty * avg;
+          const val = qty * cur;
+          const targetVal = qty * tgt;
           const retPct = cost > 0 ? ((val - cost) / cost) * 100 : 0;
-          const upsidePct = val > 0 ? ((targetVal - val) / val) * 100 : 0;
-          const expDivTotal = qty * Number(s.expDiv || 0);
+          const futureVsCostPct = cost > 0 ? ((targetVal - cost) / cost) * 100 : 0;
+          const upsideVsCurPct = val > 0 ? ((targetVal - val) / val) * 100 : 0;
+          const expDivTotal = qty * expDiv;
+          const yieldCost = cost > 0 ? (expDivTotal / cost) * 100 : 0;
+          const yieldCur = val > 0 ? (expDivTotal / val) * 100 : 0;
+
           totalCost += cost; totalVal += val; totalTarget += targetVal; totalExpDiv += expDivTotal;
-          return { ...s, idx, qty, cost, avg, val, targetVal, retPct, upsidePct, expDivTotal };
+          return { ...s, idx, qty, avg, cur, tgt, expDiv, cost, val, targetVal, retPct, futureVsCostPct, upsideVsCurPct, expDivTotal, yieldCost, yieldCur };
         });
-        return { rows, totalCost, totalVal, totalTarget, totalExpDiv };
+
+        const recordedSalesProfit = state.salesHistory.reduce((a, x) => a + Number(x.profit || 0), 0);
+        const totalSalesProfit = Number(state.cash.baseSalesProfit || 0) + recordedSalesProfit;
+
+        return { rows, totalCost, totalVal, totalTarget, totalExpDiv, totalSalesProfit };
+      }
+
+      function calcDividendsSummary() {
+        let total = 0, invested = 0, available = 0;
+        state.dividends.forEach((d) => {
+          const amt = Number(d.amount || 0);
+          total += amt;
+          if (d.status === 'ΕΠΕΝΔΕΔΥΜΕΝΟ') invested += amt;
+          else available += amt;
+        });
+        return { total, invested, available };
       }
 
       function calcEtfSummary() {
@@ -1132,31 +1298,21 @@
         const hist = state.monthly.history;
         const last = hist[hist.length - 1] || { m: 0, paid: 0, bcU: 0, alU: 0, eaU: 0 };
         const totalNet = hist.reduce((a, h) => a + Number(h.invested), 0);
-        const funds = state.monthly.funds;
         const unitsMap = { bc: last.bcU, al: last.alU, ea: last.eaU };
         let liveTotal = 0;
-        const fundStats = funds.map((f) => {
+        const fundStats = state.monthly.funds.map((f) => {
           const u = Number(unitsMap[f.key] || 0);
           const v = u * Number(f.livePrice);
           liveTotal += v;
           return { ...f, units: u, value: v };
         });
         const mCount = last.m || hist.length;
-        const est6 = calcMonthlyEstimate(mCount, 0.06);
-        const est84 = calcMonthlyEstimate(mCount, 0.084);
-        const est10 = calcMonthlyEstimate(mCount, 0.10);
-        return { last, mCount, totalNet, totalPaid: last.paid, liveTotal, fundStats, est6, est84, est10 };
-      }
-
-      function calcDividendsSummary() {
-        let total = 0, invested = 0, available = 0;
-        state.dividends.forEach((d) => {
-          const amt = Number(d.amount);
-          total += amt;
-          if (d.status === 'ΕΠΕΝΔΕΔΥΜΕΝΟ') invested += amt;
-          else available += amt;
-        });
-        return { total, invested, available };
+        return {
+          last, mCount, totalNet, totalPaid: last.paid, liveTotal, fundStats,
+          est6: calcMonthlyEstimate(mCount, 0.06),
+          est84: calcMonthlyEstimate(mCount, 0.084),
+          est10: calcMonthlyEstimate(mCount, 0.10),
+        };
       }
 
       // ==================== RENDERING ====================
@@ -1178,24 +1334,27 @@
 
         const totalInvestedVal = st.totalVal + etf.val + mo.liveTotal;
         const totalInvestedCost = st.totalCost + etf.cost + mo.totalPaid;
-        const totalWealth = totalInvestedVal + c.piraeusBrokerCash + c.alphaGoldBonds + c.alphaGoldCash + c.piraeusCash + c.alphaBankCash;
+        const totalWealth = totalInvestedVal + c.cashAvailable + c.alphaGoldBonds + c.alphaGoldCash + c.piraeusCash + c.alphaBankCash;
         const profit = totalInvestedVal - totalInvestedCost;
         const profitPct = totalInvestedCost > 0 ? (profit / totalInvestedCost) * 100 : 0;
 
         document.getElementById('kpi-total-wealth').textContent = fmtEur(totalWealth);
         document.getElementById('kpi-invested').textContent = fmtEur(totalInvestedVal);
+
         const pEl = document.getElementById('kpi-profit');
         pEl.textContent = (profit >= 0 ? '+' : '') + fmtEur(profit);
         pEl.className = 'kpi-value ' + (profit >= 0 ? 'text-gain' : 'text-loss');
         const ppEl = document.getElementById('kpi-profit-pct');
         ppEl.textContent = fmtPct(profitPct);
         ppEl.className = 'kpi-sub font-bold ' + (profit >= 0 ? 'text-gain' : 'text-loss');
+
+        document.getElementById('kpi-realized-total').textContent = fmtEur(st.totalSalesProfit + div.total);
+        document.getElementById('kpi-realized-sales').textContent = fmtEur(st.totalSalesProfit);
         document.getElementById('kpi-dividends').textContent = fmtEur(div.total);
-        document.getElementById('kpi-realized-sales').textContent = fmtEur(c.realizedSalesProfit);
 
         const buckets = [
           { label: 'Μετοχές Χ.Α. (Πειραιώς)', note: 'Αυτόματο από Μετοχές', val: st.totalVal, key: null },
-          { label: 'Ταμειακά Διαθέσιμα Χ.Α. (Πειραιώς)', note: 'Επεξεργάσιμο', val: c.piraeusBrokerCash, key: 'piraeusBrokerCash' },
+          { label: 'Ταμειακά Διαθέσιμα Χ.Α. (Πειραιώς)', note: 'Επεξεργάσιμο', val: c.cashAvailable, key: 'cashAvailable' },
           { label: 'ETF WORLD EX USA (Revolut)', note: 'Αυτόματο από ETF Revolut', val: etf.val, key: null },
           { label: 'Μηνιαίες Καταβολές (3 Τμήματα)', note: 'Αυτόματο από Ζωντανή Αποτίμηση', val: mo.liveTotal, key: null },
           { label: 'Alpha Gold Ομόλογα / Βραχυπρόθεσμες', note: 'Επεξεργάσιμο', val: c.alphaGoldBonds, key: 'alphaGoldBonds' },
@@ -1221,49 +1380,90 @@
         tbody.querySelectorAll('.cash-edit').forEach((inp) => {
           inp.addEventListener('change', (e) => {
             state.cash[e.target.dataset.key] = parseFloat(e.target.value) || 0;
-            saveState();
-            renderDashboard();
-            renderStocks();
-            renderCharts();
+            saveState(); renderDashboard(); renderStocks(); renderCharts();
           });
         });
       }
 
       function renderStocks() {
         const st = calcStocksSummary();
-        const retPct = st.totalCost > 0 ? ((st.totalVal - st.totalCost) / st.totalCost) * 100 : 0;
-        const upside = st.totalVal > 0 ? ((st.totalTarget - st.totalVal) / st.totalVal) * 100 : 0;
+        const div = calcDividendsSummary();
+        const cashXA = Number(state.cash.cashAvailable || 0);
 
-        document.getElementById('stocks-val').textContent = fmtEur(st.totalVal);
-        const rEl = document.getElementById('stocks-ret');
-        rEl.textContent = `${fmtPct(retPct)} (${st.totalVal - st.totalCost >= 0 ? '+' : ''}${fmtEur(st.totalVal - st.totalCost)})`;
-        rEl.className = 'kpi-sub font-bold ' + (retPct >= 0 ? 'text-gain' : 'text-loss');
+        const totalXA = st.totalVal + cashXA;
+        const unrealized = st.totalVal - st.totalCost;
+        const unrealizedPct = st.totalCost > 0 ? (unrealized / st.totalCost) * 100 : 0;
+        const salesPct = st.totalCost > 0 ? (st.totalSalesProfit / st.totalCost) * 100 : 0;
+        const divPct = st.totalCost > 0 ? (div.total / st.totalCost) * 100 : 0;
+        const realizedSum = st.totalSalesProfit + div.total;
+        const realizedPct = st.totalCost > 0 ? (realizedSum / st.totalCost) * 100 : 0;
 
-        document.getElementById('stocks-cash-input').value = state.cash.piraeusBrokerCash;
-        document.getElementById('stocks-grand').textContent = fmtEur(st.totalVal + state.cash.piraeusBrokerCash);
-        document.getElementById('stocks-target-val').textContent = fmtEur(st.totalTarget);
-        document.getElementById('stocks-target-upside').textContent = fmtPct(upside) + ' από σήμερα';
+        const futureTotalXA = st.totalTarget + cashXA;
+        const futureGainVsCur = st.totalTarget - st.totalVal;
+        const futureGainVsCurPct = st.totalVal > 0 ? (futureGainVsCur / st.totalVal) * 100 : 0;
+        const futureGainVsCostPct = st.totalCost > 0 ? ((st.totalTarget - st.totalCost) / st.totalCost) * 100 : 0;
+
+        document.getElementById('st-kpi-total-xa').textContent = fmtEur(totalXA);
+        document.getElementById('st-kpi-stocks-val').textContent = fmtEur(st.totalVal);
+        document.getElementById('st-kpi-cost').textContent = fmtEur(st.totalCost);
+
+        const uEl = document.getElementById('st-kpi-unrealized');
+        uEl.textContent = (unrealized >= 0 ? '+' : '') + fmtEur(unrealized);
+        uEl.className = 'kpi-value ' + (unrealized >= 0 ? 'text-gain' : 'text-loss');
+        const upEl = document.getElementById('st-kpi-unrealized-pct');
+        upEl.textContent = `${fmtPct(unrealizedPct)} επί κόστους`;
+        upEl.className = 'kpi-sub font-bold ' + (unrealized >= 0 ? 'text-gain' : 'text-loss');
+
+        document.getElementById('st-kpi-sales-profit').textContent = (st.totalSalesProfit >= 0 ? '+' : '') + fmtEur(st.totalSalesProfit);
+        document.getElementById('st-kpi-sales-pct').textContent = `${fmtPct(salesPct)} επί επενδυμένου κεφαλαίου`;
+
+        document.getElementById('st-kpi-div-profit').textContent = fmtEur(div.total);
+        document.getElementById('st-kpi-div-pct').textContent = `${fmtPct(divPct)} επί επενδυμένου κεφαλαίου`;
+
+        document.getElementById('st-kpi-realized-sum').textContent = (realizedSum >= 0 ? '+' : '') + fmtEur(realizedSum);
+        document.getElementById('st-kpi-realized-pct').textContent = `${fmtPct(realizedPct)} συνολική πραγματοποιημένη απόδοση`;
+
+        document.getElementById('st-kpi-future-val').textContent = fmtEur(futureTotalXA);
+        document.getElementById('st-kpi-future-sub').textContent = `${futureGainVsCur >= 0 ? '+' : ''}${fmtEur(futureGainVsCur)} (${fmtPct(futureGainVsCurPct)} από σήμερα • ${fmtPct(futureGainVsCostPct)} από κόστος)`;
+
+        document.getElementById('stocks-cash-input').value = cashXA;
         document.getElementById('stocks-exp-div').textContent = fmtEur(st.totalExpDiv);
         document.getElementById('div-expected').textContent = fmtEur(st.totalExpDiv);
 
-        document.getElementById('stocks-datalist').innerHTML = state.stocks.map((s) => `<option value="${s.name}">`).join('');
-
+        // Main Stocks Table
         const tbody = document.getElementById('stocks-tbody');
-        tbody.innerHTML = st.rows.map((r) => {
-          const weight = st.totalVal > 0 ? (r.val / st.totalVal) * 100 : 0;
-          return `<tr>
-            <td><button type="button" class="btn btn-sm stock-lots-btn" data-idx="${r.idx}" style="font-weight:800;">${r.name} <span class="text-xs text-muted">(${r.lots.length})</span></button></td>
+        tbody.innerHTML = st.rows.map((r) => `
+          <tr>
+            <td class="font-extrabold">${r.ticker}</td>
             <td class="text-right font-bold">${fmtNum(r.qty, 0)}</td>
             <td class="text-right text-muted">${fmtEur(r.avg)}</td>
-            <td class="text-right"><input type="number" step="0.01" class="inline-input st-cur-edit" data-idx="${r.idx}" value="${r.currentPrice}" /></td>
+            <td class="text-right text-muted">${fmtEur(r.cost)}</td>
+            <td class="text-right"><input type="number" step="0.01" min="0" class="inline-input st-cur-edit" data-idx="${r.idx}" value="${r.cur}" /></td>
             <td class="text-right font-bold">${fmtEur(r.val)}</td>
             <td class="text-right"><span class="badge ${r.retPct >= 0 ? 'badge-gain' : 'badge-loss'}">${fmtPct(r.retPct)}</span></td>
-            <td class="text-right text-muted">${fmtNum(weight, 1)}%</td>
-            <td class="text-right"><input type="number" step="0.1" class="inline-input st-tgt-edit" data-idx="${r.idx}" value="${r.targetPrice}" /></td>
-            <td class="text-right font-bold">${fmtEur(r.targetVal)}</td>
-            <td class="text-right text-gain font-bold">${fmtPct(r.upsidePct)}</td>
+            <td class="text-right"><input type="number" step="0.1" min="0" class="inline-input st-tgt-edit" data-idx="${r.idx}" value="${r.tgt}" /></td>
+            <td class="text-right font-bold text-gain">${fmtEur(r.targetVal)}</td>
+            <td class="text-right">
+              <div class="font-bold ${r.futureVsCostPct >= 0 ? 'text-gain' : 'text-loss'}">${fmtPct(r.futureVsCostPct)}</div>
+              <div class="text-xs text-muted">(${fmtPct(r.upsideVsCurPct)} τρέχ.)</div>
+            </td>
+            <td class="text-center">
+              <button type="button" class="btn btn-sm btn-danger quick-sell-btn" data-ticker="${r.ticker}">Πώληση</button>
+            </td>
+          </tr>`).join('');
+
+        document.getElementById('stocks-tfoot').innerHTML = `
+          <tr>
+            <td colspan="3">Σύνολο Μετοχών (${st.rows.length} τίτλοι)</td>
+            <td class="text-right">${fmtEur(st.totalCost)}</td>
+            <td></td>
+            <td class="text-right">${fmtEur(st.totalVal)}</td>
+            <td class="text-right"><span class="badge ${unrealizedPct >= 0 ? 'badge-gain' : 'badge-loss'}">${fmtPct(unrealizedPct)}</span></td>
+            <td></td>
+            <td class="text-right text-gain">${fmtEur(st.totalTarget)}</td>
+            <td class="text-right text-gain">${fmtPct(futureGainVsCostPct)} <div class="text-xs text-muted">(${fmtPct(futureGainVsCurPct)} τρέχ.)</div></td>
+            <td></td>
           </tr>`;
-        }).join('');
 
         tbody.querySelectorAll('.st-cur-edit').forEach((inp) => {
           inp.addEventListener('change', (e) => {
@@ -1277,36 +1477,66 @@
             saveState(); renderAll();
           });
         });
-        tbody.querySelectorAll('.stock-lots-btn').forEach((btn) => {
-          btn.addEventListener('click', () => openLotsModal(Number(btn.dataset.idx)));
+        tbody.querySelectorAll('.quick-sell-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openSellModal(btn.dataset.ticker));
         });
 
-        const expRows = st.rows.filter((r) => r.expDiv > 0);
-        document.getElementById('exp-div-tbody').innerHTML = expRows.map((r) => `
+        // Editable Expected Dividends Table (ALL stocks)
+        const expTbody = document.getElementById('exp-div-tbody');
+        expTbody.innerHTML = st.rows.map((r) => `
           <tr>
-            <td class="font-bold">${r.name}</td>
+            <td class="font-bold">${r.ticker}</td>
             <td class="text-right">${fmtNum(r.qty, 0)}</td>
-            <td class="text-right">${fmtEur(r.expDiv)}</td>
+            <td class="text-right"><input type="number" step="0.01" min="0" class="inline-input st-expdiv-edit" data-idx="${r.idx}" value="${r.expDiv}" /></td>
             <td class="text-right font-bold text-indigo">${fmtEur(r.expDivTotal)}</td>
-          </tr>`).join('') + `
-          <tr style="background:var(--surface-2);">
-            <td colspan="3" class="font-bold">Σύνολο Αναμενόμενων Μερισμάτων 2026</td>
-            <td class="text-right font-extrabold text-indigo">${fmtEur(st.totalExpDiv)}</td>
-          </tr>`;
-      }
-
-      function openLotsModal(idx) {
-        const s = state.stocks[idx];
-        document.getElementById('lots-title').textContent = `Πακέτα Αγοράς — ${s.name}`;
-        document.getElementById('lots-tbody').innerHTML = s.lots.map((l, i) => `
-          <tr>
-            <td>${i + 1}</td>
-            <td class="text-right font-bold">${fmtNum(l.qty, 0)}</td>
-            <td class="text-right">${fmtEur(l.price)}</td>
-            <td class="text-right font-bold">${fmtEur(l.qty * l.price)}</td>
-            <td class="text-xs text-muted">${l.note || 'ΑΓΟΡΑ'}</td>
+            <td class="text-right text-muted">${fmtNum(r.yieldCost, 2)}%</td>
+            <td class="text-right text-muted">${fmtNum(r.yieldCur, 2)}%</td>
           </tr>`).join('');
-        openModal('modal-lots');
+
+        const totYieldCost = st.totalCost > 0 ? (st.totalExpDiv / st.totalCost) * 100 : 0;
+        const totYieldCur = st.totalVal > 0 ? (st.totalExpDiv / st.totalVal) * 100 : 0;
+        document.getElementById('exp-div-tfoot').innerHTML = `
+          <tr>
+            <td colspan="3">Σύνολο Αναμενόμενων Μερισμάτων 2026</td>
+            <td class="text-right text-indigo">${fmtEur(st.totalExpDiv)}</td>
+            <td class="text-right">${fmtNum(totYieldCost, 2)}%</td>
+            <td class="text-right">${fmtNum(totYieldCur, 2)}%</td>
+          </tr>`;
+
+        expTbody.querySelectorAll('.st-expdiv-edit').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            state.stocks[e.target.dataset.idx].expectedDivPerShare = Math.max(0, parseFloat(e.target.value) || 0);
+            saveState(); renderAll();
+          });
+        });
+
+        // Sales History Table
+        document.getElementById('sales-base-display').textContent = fmtEur(state.cash.baseSalesProfit);
+        document.getElementById('sales-total-badge').textContent = `Σύνολο Πωλήσεων: ${fmtEur(st.totalSalesProfit)}`;
+        const shTbody = document.getElementById('sales-history-tbody');
+        if (state.salesHistory.length === 0) {
+          shTbody.innerHTML = `<tr><td colspan="9" class="text-center text-muted" style="padding:18px;">Δεν έχουν καταχωρηθεί νέες πωλήσεις ακόμα. (Υπολογίζεται το αρχικό κέρδος ${fmtEur(state.cash.baseSalesProfit)}).</td></tr>`;
+        } else {
+          shTbody.innerHTML = [...state.salesHistory].reverse().map((s) => `
+            <tr>
+              <td>${s.date}</td>
+              <td class="font-bold">${s.ticker}</td>
+              <td class="text-right">${fmtNum(s.qty, 0)}</td>
+              <td class="text-right text-muted">${fmtEur(s.avgPrice)}</td>
+              <td class="text-right">${fmtEur(s.sellPrice)}</td>
+              <td class="text-right font-bold">${fmtEur(s.qty * s.sellPrice)}</td>
+              <td class="text-right font-bold ${s.profit >= 0 ? 'text-gain' : 'text-loss'}">${s.profit >= 0 ? '+' : ''}${fmtEur(s.profit)}</td>
+              <td class="text-right"><span class="badge ${s.profitPct >= 0 ? 'badge-gain' : 'badge-loss'}">${fmtPct(s.profitPct)}</span></td>
+              <td class="text-center"><button type="button" class="btn btn-sm btn-danger sale-del-btn" data-id="${s.id}">✕</button></td>
+            </tr>`).join('');
+
+          shTbody.querySelectorAll('.sale-del-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.salesHistory = state.salesHistory.filter((x) => x.id !== Number(btn.dataset.id));
+              saveState(); renderAll(); showToast('Η εγγραφή πώλησης διαγράφηκε.');
+            });
+          });
+        }
       }
 
       function renderDividends() {
@@ -1444,7 +1674,6 @@
         const pctBar = Math.max(5, Math.min(100, ((mo.liveTotal - mo.est6) / span) * 100));
         document.getElementById('comp-bar').style.width = pctBar + '%';
 
-        // Year Filter Dropdown
         const years = [...new Set(state.monthly.history.map((h) => h.date.slice(0, 4)))].sort();
         if (selectedYear !== 'ALL' && !years.includes(selectedYear)) {
           selectedYear = years[years.length - 1] || 'ALL';
@@ -1478,7 +1707,86 @@
         }).join('');
       }
 
-      // ==================== CHARTS (SAFE) ====================
+      // ==================== BUY & SELL MODALS ====================
+      function openBuyModal() {
+        const sel = document.getElementById('buy-select');
+        sel.innerHTML = state.stocks.map((s) => `<option value="${s.ticker}">${s.ticker} (${s.qty} τεμ. @ ${fmtEur(s.avgPrice)})</option>`).join('')
+          + '<option value="__NEW__">+ Νέος Τίτλος...</option>';
+        document.getElementById('form-buy').reset();
+        updateBuyModalUI();
+        openModal('modal-buy');
+      }
+
+      function updateBuyModalUI() {
+        const val = document.getElementById('buy-select').value;
+        const isNew = val === '__NEW__';
+        document.getElementById('buy-new-fields').classList.toggle('hidden', !isNew);
+        document.getElementById('buy-new-extra').classList.toggle('hidden', !isNew);
+        document.getElementById('buy-new-ticker').required = isNew;
+
+        const info = document.getElementById('buy-existing-info');
+        if (isNew) {
+          info.classList.add('hidden');
+        } else {
+          const st = state.stocks.find((s) => s.ticker === val);
+          if (st) {
+            info.classList.remove('hidden');
+            info.innerHTML = `Τρέχουσα θέση <strong>${st.ticker}</strong>: <strong>${fmtNum(st.qty, 0)} τεμ.</strong> με μέση τιμή κτήσης <strong>${fmtEur(st.avgPrice)}</strong>. Η νέα αγορά θα ενημερώσει αυτόματα τη σταθμισμένη μέση τιμή.`;
+          }
+        }
+      }
+
+      function openSellModal(preselectedTicker) {
+        if (state.stocks.length === 0) {
+          showToast('Δεν υπάρχουν διαθέσιμες μετοχές προς πώληση.');
+          return;
+        }
+        const sel = document.getElementById('sell-select');
+        sel.innerHTML = state.stocks.map((s) => `<option value="${s.ticker}">${s.ticker} (Διαθέσιμα: ${s.qty} τεμ.)</option>`).join('');
+        if (preselectedTicker && state.stocks.some((s) => s.ticker === preselectedTicker)) {
+          sel.value = preselectedTicker;
+        }
+        document.getElementById('sell-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('sell-add-cash').checked = true;
+        updateSellModalUI(true);
+        openModal('modal-sell');
+      }
+
+      function updateSellModalUI(resetInputs) {
+        const ticker = document.getElementById('sell-select').value;
+        const st = state.stocks.find((s) => s.ticker === ticker);
+        if (!st) return;
+
+        document.getElementById('sell-holding-info').innerHTML = `Διαθέσιμα τεμάχια <strong>${st.ticker}</strong>: <strong>${fmtNum(st.qty, 0)}</strong> • Μέση Τιμή Κτήσης: <strong>${fmtEur(st.avgPrice)}</strong> • Τρέχουσα Τιμή: <strong>${fmtEur(st.currentPrice)}</strong>`;
+        const qtyInp = document.getElementById('sell-qty');
+        qtyInp.max = st.qty;
+        if (resetInputs) {
+          qtyInp.value = st.qty;
+          document.getElementById('sell-price').value = st.currentPrice;
+        }
+        updateSellPreview();
+      }
+
+      function updateSellPreview() {
+        const ticker = document.getElementById('sell-select').value;
+        const st = state.stocks.find((s) => s.ticker === ticker);
+        if (!st) return;
+        const qty = parseFloat(document.getElementById('sell-qty').value) || 0;
+        const sellPrice = parseFloat(document.getElementById('sell-price').value) || 0;
+        const proceeds = qty * sellPrice;
+        const profit = (sellPrice - st.avgPrice) * qty;
+        const pct = st.avgPrice > 0 ? ((sellPrice - st.avgPrice) / st.avgPrice) * 100 : 0;
+
+        document.getElementById('sell-prev-proceeds').textContent = fmtEur(proceeds);
+        const pEl = document.getElementById('sell-prev-profit');
+        pEl.textContent = (profit >= 0 ? '+' : '') + fmtEur(profit);
+        pEl.className = profit >= 0 ? 'text-gain' : 'text-loss';
+        const pcEl = document.getElementById('sell-prev-pct');
+        pcEl.textContent = fmtPct(pct);
+        pcEl.className = pct >= 0 ? 'text-gain' : 'text-loss';
+      }
+
+      // ==================== CHARTS ====================
       function renderCharts() {
         if (typeof Chart === 'undefined') return;
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1492,7 +1800,7 @@
           const c = state.cash;
 
           const labels = ['Alpha Gold', 'Μετοχές Χ.Α.', 'Μετρητά', 'Μην. Καταβολές', 'ETF Revolut'];
-          const vals = [c.alphaGoldBonds + c.alphaGoldCash, st.totalVal + c.piraeusBrokerCash, c.piraeusCash + c.alphaBankCash, mo.liveTotal, etf.val];
+          const vals = [c.alphaGoldBonds + c.alphaGoldCash, st.totalVal + c.cashAvailable, c.piraeusCash + c.alphaBankCash, mo.liveTotal, etf.val];
           const colors = ['#f59e0b', '#059669', '#64748b', '#4f46e5', '#0284c7'];
 
           if (charts.doughnut) charts.doughnut.destroy();
@@ -1513,7 +1821,6 @@
             },
           });
 
-          // Dividends Chart
           const byComp = {};
           state.dividends.forEach((d) => { byComp[d.company] = (byComp[d.company] || 0) + Number(d.amount); });
           const dEntries = Object.entries(byComp).sort((a, b) => b[1] - a[1]);
@@ -1528,7 +1835,6 @@
             },
           });
 
-          // Monthly Chart
           const hist = state.monthly.history;
           const mLabels = hist.map((h) => 'Μ' + h.m);
           const mActual = hist.map((h) => Number((h.bcU * h.bcP + h.alU * h.alP + h.eaU * h.eaP).toFixed(2)));
@@ -1564,7 +1870,6 @@
       function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
       function switchTab(tab) {
-        activeTab = tab;
         document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
         ['dashboard', 'stocks', 'dividends', 'etf', 'monthly'].forEach((id) => {
           document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
@@ -1572,15 +1877,13 @@
         renderCharts();
       }
 
-      // ==================== EVENT LISTENERS ====================
+      // ==================== EVENTS ====================
       document.addEventListener('DOMContentLoaded', () => {
-        const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
-        applyTheme(savedTheme);
+        applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
         document.getElementById('auth-theme-btn').addEventListener('click', toggleTheme);
         document.getElementById('header-theme-btn').addEventListener('click', toggleTheme);
 
-        // Password toggle
         document.getElementById('pass-toggle-btn').addEventListener('click', () => {
           const inp = document.getElementById('auth-password');
           const show = inp.type === 'password';
@@ -1589,7 +1892,6 @@
           document.getElementById('eye-closed').classList.toggle('hidden', !show);
         });
 
-        // Sign In
         document.getElementById('auth-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const email = document.getElementById('auth-email').value.trim().toLowerCase();
@@ -1609,7 +1911,6 @@
           showToast(`Καλώς ήρθες, ${user.name}!`);
         });
 
-        // Sign Out
         document.getElementById('btn-signout').addEventListener('click', () => {
           localStorage.removeItem(AUTH_KEY);
           sessionStorage.removeItem(AUTH_KEY);
@@ -1619,39 +1920,93 @@
           showToast('Αποσυνδεθήκατε.');
         });
 
-        // Tabs
         document.querySelectorAll('.tab-btn').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        // Close Modals
         document.querySelectorAll('[data-close]').forEach((btn) => {
           btn.addEventListener('click', () => closeModal(btn.dataset.close));
         });
 
-        // Stocks Cash Input
+        // Cash XA
         document.getElementById('stocks-cash-input').addEventListener('change', (e) => {
-          state.cash.piraeusBrokerCash = parseFloat(e.target.value) || 0;
+          state.cash.cashAvailable = parseFloat(e.target.value) || 0;
           saveState(); renderDashboard(); renderStocks(); renderCharts();
         });
 
-        // Add Stock Modal
-        document.getElementById('btn-add-stock').addEventListener('click', () => openModal('modal-stock'));
-        document.getElementById('form-stock').addEventListener('submit', (e) => {
+        // Buy Stock
+        document.getElementById('btn-buy-stock').addEventListener('click', openBuyModal);
+        document.getElementById('buy-select').addEventListener('change', updateBuyModalUI);
+        document.getElementById('form-buy').addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = document.getElementById('st-name').value.trim().toUpperCase();
-          const qty = parseInt(document.getElementById('st-qty').value, 10);
-          const price = parseFloat(document.getElementById('st-price').value);
-          const target = parseFloat(document.getElementById('st-target').value);
-          const note = document.getElementById('st-note').value.trim() || 'ΑΓΟΡΑ';
-          let existing = state.stocks.find((s) => s.name === name);
-          if (existing) {
-            existing.lots.push({ qty, price, note });
-            if (target > 0) existing.targetPrice = target;
+          const selVal = document.getElementById('buy-select').value;
+          const qty = parseInt(document.getElementById('buy-qty').value, 10);
+          const price = parseFloat(document.getElementById('buy-price').value);
+          if (!(qty > 0 && price > 0)) return;
+
+          if (selVal === '__NEW__') {
+            const ticker = document.getElementById('buy-new-ticker').value.trim().toUpperCase();
+            if (!ticker) return;
+            const curP = parseFloat(document.getElementById('buy-cur-price').value) || price;
+            const tgtP = parseFloat(document.getElementById('buy-target-price').value) || Number((price * 1.25).toFixed(2));
+            const expD = Math.max(0, parseFloat(document.getElementById('buy-exp-div').value) || 0);
+
+            const existing = state.stocks.find((s) => s.ticker === ticker);
+            if (existing) {
+              const newQty = existing.qty + qty;
+              existing.avgPrice = (existing.qty * existing.avgPrice + qty * price) / newQty;
+              existing.qty = newQty;
+            } else {
+              state.stocks.push({ ticker, qty, avgPrice: price, currentPrice: curP, targetPrice: tgtP, expectedDivPerShare: expD });
+            }
+            showToast(`Προστέθηκε ο τίτλος ${ticker} (${qty} τεμ.).`);
           } else {
-            state.stocks.push({ name, currentPrice: price, targetPrice: target || Number((price * 1.25).toFixed(2)), expDiv: 0, lots: [{ qty, price, note }] });
+            const existing = state.stocks.find((s) => s.ticker === selVal);
+            if (existing) {
+              const newQty = existing.qty + qty;
+              existing.avgPrice = (existing.qty * existing.avgPrice + qty * price) / newQty;
+              existing.qty = newQty;
+              showToast(`Ενημερώθηκε η θέση ${existing.ticker} (+${qty} τεμ.).`);
+            }
           }
-          saveState(); closeModal('modal-stock'); e.target.reset(); renderAll(); showToast(`Καταχωρήθηκε αγορά ${name}.`);
+          saveState(); closeModal('modal-buy'); renderAll();
+        });
+
+        // Sell Stock
+        document.getElementById('btn-sell-stock').addEventListener('click', () => openSellModal());
+        document.getElementById('sell-select').addEventListener('change', () => updateSellModalUI(true));
+        document.getElementById('sell-qty').addEventListener('input', updateSellPreview);
+        document.getElementById('sell-price').addEventListener('input', updateSellPreview);
+        document.getElementById('form-sell').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const ticker = document.getElementById('sell-select').value;
+          const idx = state.stocks.findIndex((s) => s.ticker === ticker);
+          if (idx === -1) return;
+          const st = state.stocks[idx];
+          const qty = parseInt(document.getElementById('sell-qty').value, 10);
+          const sellPrice = parseFloat(document.getElementById('sell-price').value);
+          const date = document.getElementById('sell-date').value;
+          const addCash = document.getElementById('sell-add-cash').checked;
+
+          if (!(qty > 0 && qty <= st.qty && sellPrice > 0)) {
+            showToast('Μη έγκυρη ποσότητα ή τιμή πώλησης.');
+            return;
+          }
+
+          const profit = (sellPrice - st.avgPrice) * qty;
+          const profitPct = st.avgPrice > 0 ? ((sellPrice - st.avgPrice) / st.avgPrice) * 100 : 0;
+
+          state.salesHistory.push({
+            id: Date.now(), date, ticker, qty,
+            avgPrice: st.avgPrice, sellPrice, profit, profitPct,
+          });
+
+          st.qty -= qty;
+          if (st.qty <= 0) state.stocks.splice(idx, 1);
+          if (addCash) state.cash.cashAvailable = Number((Number(state.cash.cashAvailable || 0) + qty * sellPrice).toFixed(2));
+
+          saveState(); closeModal('modal-sell'); renderAll();
+          showToast(`Πωλήθηκαν ${qty} τεμ. ${ticker} (${profit >= 0 ? '+' : ''}${fmtEur(profit)}).`);
         });
 
         // Add Dividend
@@ -1667,7 +2022,7 @@
           renderAll(); showToast('Το μέρισμα προστέθηκε.');
         });
 
-        // ETF Price & Add ETF
+        // ETF
         document.getElementById('etf-price-input').addEventListener('change', (e) => {
           state.etf.currentPrice = parseFloat(e.target.value) || 0;
           saveState(); renderAll();
@@ -1681,7 +2036,7 @@
           saveState(); closeModal('modal-etf'); e.target.reset(); renderAll(); showToast('Η αγορά ETF καταχωρήθηκε.');
         });
 
-        // Monthly Year Filter & Add Month
+        // Monthly
         document.getElementById('monthly-year-select').addEventListener('change', (e) => {
           selectedYear = e.target.value;
           renderMonthly();
@@ -1706,9 +2061,7 @@
           const eaP = parseFloat(document.getElementById('mc-ea').value);
 
           const newRec = {
-            m: last.m + 1,
-            date,
-            invested: net,
+            m: last.m + 1, date, invested: net,
             paid: Number((last.paid + gross).toFixed(2)),
             bcP, bcU: last.bcU + (net * 0.70) / bcP,
             alP, alU: last.alU + (net * 0.25) / alP,
@@ -1740,6 +2093,7 @@
               const imported = JSON.parse(ev.target.result);
               if (imported && imported.cash && Array.isArray(imported.stocks)) {
                 state = imported;
+                if (!Array.isArray(state.salesHistory)) state.salesHistory = [];
                 saveState(); renderAll(); showToast('Το backup εισήχθη επιτυχώς.');
               }
             } catch (err) { showToast('Μη έγκυρο αρχείο JSON.'); }
@@ -1753,7 +2107,6 @@
           saveState(); closeModal('modal-reset'); renderAll(); showToast('Επαναφορά αρχικών δεδομένων.');
         });
 
-        // Auto-login check
         const session = getSession();
         if (session) enterApp(session);
       });
