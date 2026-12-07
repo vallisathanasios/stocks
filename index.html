@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Το Χαρτοφυλάκιό μου — v8.3</title>
+  <title>Το Χαρτοφυλάκιό μου — v8.5</title>
   <meta name="theme-color" content="#059669" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -483,6 +483,58 @@
     }
     #toast.show { opacity: 1; transform: translateY(0); }
 
+        .priv-blur {
+      filter: blur(8px);
+      user-select: none;
+      transition: filter 0.2s ease;
+      cursor: pointer;
+    }
+    .priv-blur:hover {
+      filter: blur(5px);
+    }
+    .kpi-pct-big {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    .kpi-dual {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kpi-eur-sub {
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .summary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .baseline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+
     .spin { animation: spin 0.9s linear infinite; display: inline-block; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   </style>
@@ -496,7 +548,7 @@
       <div class="brand-icon"><img src="data:image/png;base64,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" alt="Logo" /></div>
       <div>
         <h1 class="login-title">Το Χαρτοφυλάκιό μου</h1>
-        <p class="login-sub">Πρόσβαση Επενδύσεων • Έκδοση v8.3</p>
+        <p class="login-sub">Πρόσβαση Επενδύσεων • Έκδοση v8.5</p>
       </div>
     </div>
     <div id="login-error" class="login-error hidden">Λάθος email ή κωδικός πρόσβασης.</div>
@@ -530,7 +582,7 @@
         <div>
           <div class="header-title">
             Το Χαρτοφυλάκιό μου
-            <span class="version-badge">v8.3</span>
+            <span class="version-badge">v8.5</span>
           </div>
           <div class="header-sub" id="header-updated">Βάλλης Αθανάσιος • Ενημέρωση τιμών: —</div>
         </div>
@@ -693,7 +745,10 @@ function getDefaultData() {
       cashPiraeusBank: 10000.00,
       cashAlphaBank: 1223.00
     },
-    customCategories: []
+    customCategories: [],
+    summaryBaselineMode: "investments",
+    summaryBaselineDate: "2026-07-09",
+    summaryBaselineAmount: 132070.44
   };
 }
 
@@ -743,6 +798,7 @@ function getEstimateForMonth(m) {
 let state = loadState();
 let activeTab = "summary";
 let selectedMonthlyYear = String(new Date().getFullYear());
+let summaryPrivacyHidden = true;
 let charts = {};
 
 function loadState() {
@@ -783,6 +839,9 @@ function normalizeState(d) {
   if (!Array.isArray(s.monthlyHistory)) s.monthlyHistory = def.monthlyHistory;
   if (!s.otherAssets) s.otherAssets = def.otherAssets;
   if (!s.eurUsd) s.eurUsd = 1.08;
+  if (!s.summaryBaselineMode) s.summaryBaselineMode = "investments";
+  if (!s.summaryBaselineDate) s.summaryBaselineDate = "2026-07-09";
+  if (s.summaryBaselineAmount === undefined || s.summaryBaselineAmount === null) s.summaryBaselineAmount = 132070.44;
   return s;
 }
 
@@ -1011,8 +1070,94 @@ function renderAll() {
 }
 
 // ==================== TAB 1: SUMMARY ====================
+function fmtDateGR(iso) {
+  if (!iso) return "—";
+  const parts = String(iso).split("-");
+  if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  return iso;
+}
+
+function toggleSummaryPrivacy() {
+  summaryPrivacyHidden = !summaryPrivacyHidden;
+  renderSummary(calcMetrics());
+}
+
+function setSummaryBaselineMode(mode) {
+  state.summaryBaselineMode = mode;
+  saveState();
+  renderSummary(calcMetrics());
+}
+
+function openBaselineModal() {
+  openModal(`
+    <div class="modal-head">
+      <h3 class="modal-title">Ρύθμιση Baseline Σύγκρισης</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <form onsubmit="submitBaselineSettings(event)">
+      <div class="form-group">
+        <label class="form-label">Τύπος Baseline για το Συνολικό Κέρδος / Ζημία</label>
+        <div class="radio-box">
+          <label class="radio-opt">
+            <input type="radio" name="bl-mode" value="investments" ${state.summaryBaselineMode === "investments" ? "checked" : ""} />
+            <div>
+              <strong>Κόστος Κτήσης Επενδύσεων (Μη πραγματοποιημένο)</strong><br/>
+              <span style="color:var(--muted);font-size:12px">Συγκρίνει την τρέχουσα αξία Μετοχών, Revolut & Μηνιαίων με το κόστος αγοράς τους</span>
+            </div>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="bl-mode" value="wealth" ${state.summaryBaselineMode === "wealth" ? "checked" : ""} />
+            <div>
+              <strong>Συνολική Περιουσία vs Ημερομηνία Baseline</strong><br/>
+              <span style="color:var(--muted);font-size:12px">Συγκρίνει όλη τη σημερινή περιουσία με το αρχικό σύνολο σε συγκεκριμένη ημερομηνία (π.χ. 09/07/2026)</span>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="grid-2" style="gap:10px;margin-top:12px">
+        <div>
+          <label class="form-label">Ημερομηνία Baseline</label>
+          <input id="bl-date" type="date" class="input" value="${esc(state.summaryBaselineDate)}" required />
+        </div>
+        <div>
+          <label class="form-label">Αρχική Περιουσία Baseline (€)</label>
+          <input id="bl-amount" type="number" step="0.01" min="0.01" class="input" value="${state.summaryBaselineAmount}" required />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal()">Ακύρωση</button>
+        <button type="submit" class="btn btn-primary">Αποθήκευση Baseline</button>
+      </div>
+    </form>
+  `);
+}
+
+function submitBaselineSettings(e) {
+  e.preventDefault();
+  state.summaryBaselineMode = document.querySelector('input[name="bl-mode"]:checked').value;
+  state.summaryBaselineDate = document.getElementById("bl-date").value;
+  state.summaryBaselineAmount = Math.max(0.01, parseFloat(document.getElementById("bl-amount").value) || 132070.44);
+  saveState();
+  closeModal();
+  renderSummary(calcMetrics());
+  showToast("Το Baseline σύγκρισης ενημερώθηκε.");
+}
+
 function renderSummary(m) {
   const el = document.getElementById("tab-summary");
+  const priv = summaryPrivacyHidden ? "priv-blur" : "";
+  const privClick = summaryPrivacyHidden ? 'onclick="toggleSummaryPrivacy()" title="Κλικ για εμφάνιση ποσών"' : "";
+
+  // Baseline calculation for Total Profit/Loss card
+  const isWealthMode = state.summaryBaselineMode === "wealth";
+  const gainEur = isWealthMode ? (m.totalWealth - state.summaryBaselineAmount) : m.unrealizedGain;
+  const gainPct = isWealthMode
+    ? (state.summaryBaselineAmount > 0 ? gainEur / state.summaryBaselineAmount : 0)
+    : m.unrealizedPct;
+  const baselineLabel = isWealthMode
+    ? `Baseline: ${fmtDateGR(state.summaryBaselineDate)} (Περιουσία ${fmtEUR(state.summaryBaselineAmount)})`
+    : `Baseline: Κόστος Κτήσης Επενδύσεων (${fmtEUR(m.totalInvestedCapital)}) • από 01/05/2024`;
+
   const rows = [
     { name: "Μετοχές Χ.Α. (Πειραιώς)", note: "Αυτόματο από Μετοχές", val: m.stocksValue, editable: false },
     { name: "Ταμειακά Διαθέσιμα Χ.Α. (Πειραιώς)", note: "Επεξεργάσιμο", val: m.cashXA, editable: true, key: "cashPiraeusXA" },
@@ -1030,7 +1175,7 @@ function renderSummary(m) {
       <td><strong>${esc(c.name)}</strong></td>
       <td style="color:var(--muted)">${esc(c.note || "Προσαρμοσμένη κατηγορία")}</td>
       <td class="num">
-        <input type="number" step="0.01" class="inline-input" value="${c.value}" onchange="updateCustomCat('${c.id}', this.value)" />
+        <input type="number" step="0.01" class="inline-input ${priv}" value="${c.value}" onchange="updateCustomCat('${c.id}', this.value)" />
       </td>
       <td class="num">${fmtPct(w, false)}</td>
       <td class="num"><button class="btn btn-danger-soft btn-sm" onclick="deleteCustomCat('${c.id}')">✕</button></td>
@@ -1040,8 +1185,8 @@ function renderSummary(m) {
   const baseRowsHtml = rows.map(r => {
     const w = m.totalWealth > 0 ? r.val / m.totalWealth : 0;
     const valCell = r.editable
-      ? `<input type="number" step="0.01" class="inline-input" value="${r.val}" onchange="updateSummaryAsset('${r.key}', this.value)" />`
-      : `<strong>${fmtEUR(r.val)}</strong>`;
+      ? `<input type="number" step="0.01" class="inline-input ${priv}" value="${r.val}" onchange="updateSummaryAsset('${r.key}', this.value)" />`
+      : `<strong class="${priv}" ${privClick}>${fmtEUR(r.val)}</strong>`;
     return `<tr>
       <td><strong>${r.name}</strong></td>
       <td style="color:var(--muted)">${r.note}</td>
@@ -1052,29 +1197,45 @@ function renderSummary(m) {
   }).join("");
 
   el.innerHTML = `
+    <div class="summary-toolbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="btn ${summaryPrivacyHidden ? 'btn-primary' : ''}" onclick="toggleSummaryPrivacy()">
+          ${summaryPrivacyHidden ? '👁 Εμφάνιση Ποσών' : '🙈 Απόκρυψη Ποσών (Θόλωμα)'}
+        </button>
+        <span style="font-size:12.5px;color:var(--muted)">
+          ${summaryPrivacyHidden ? 'Λειτουργία ιδιωτικότητας ενεργή — πατήστε «Εμφάνιση Ποσών» για να φανούν τα ποσά.' : 'Τα ποσά εμφανίζονται κανονικά.'}
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" onclick="openBaselineModal()">⚙ Ρύθμιση Baseline (${isWealthMode ? fmtDateGR(state.summaryBaselineDate) : 'Κόστος Επενδ.'})</button>
+      </div>
+    </div>
+
     <div class="grid-4">
       <div class="kpi-card highlight">
         <div class="kpi-label">Συνολική Περιουσία</div>
-        <div class="kpi-value">${fmtEUR(m.totalWealth)}</div>
+        <div class="kpi-value ${priv}" ${privClick}>${fmtEUR(m.totalWealth)}</div>
         <div class="kpi-sub">Επενδύσεις, Alpha Gold, Μετρητά & Κατηγορίες</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Επενδυμένο Κεφάλαιο</div>
-        <div class="kpi-value">${fmtEUR(m.totalInvestedCapital)}</div>
+        <div class="kpi-value ${priv}" ${privClick}>${fmtEUR(m.totalInvestedCapital)}</div>
         <div class="kpi-sub">Κόστος Μετοχών, Revolut & Μηνιαίων</div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card highlight">
         <div class="kpi-label">Συνολικό Κέρδος / Ζημία</div>
-        <div class="kpi-value ${m.unrealizedGain >= 0 ? 'pos' : 'neg'}">${m.unrealizedGain >= 0 ? '+' : ''}${fmtEUR(m.unrealizedGain)}</div>
-        <div class="kpi-sub">
-          <span class="badge ${m.unrealizedGain >= 0 ? 'badge-pos' : 'badge-neg'}">${fmtPct(m.unrealizedPct)}</span>
-          Μη πραγματοποιημένο (Μετοχές, Revolut & Μηνιαίες)
+        <div class="kpi-dual">
+          <span class="kpi-pct-big ${gainEur >= 0 ? 'pos' : 'neg'}">${fmtPct(gainPct)}</span>
+          <span class="kpi-eur-sub ${gainEur >= 0 ? 'pos' : 'neg'} ${priv}" ${privClick}>(${gainEur >= 0 ? '+' : ''}${fmtEUR(gainEur)})</span>
+        </div>
+        <div class="baseline-pill" onclick="openBaselineModal()" style="cursor:pointer" title="Κλικ για αλλαγή baseline">
+          📅 <span class="${priv}">${baselineLabel}</span>
         </div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Πραγματοποιημένα Κέρδη</div>
-        <div class="kpi-value accent">${fmtEUR(m.realizedTotal)}</div>
-        <div class="kpi-sub">Πωλήσεις: <strong>${fmtEUR(m.salesProfit)}</strong> • Μερίσματα: <strong>${fmtEUR(m.totalDividends)}</strong></div>
+        <div class="kpi-value accent ${priv}" ${privClick}>${fmtEUR(m.realizedTotal)}</div>
+        <div class="kpi-sub">Πωλήσεις: <strong class="${priv}" ${privClick}>${fmtEUR(m.salesProfit)}</strong> • Μερίσματα: <strong class="${priv}" ${privClick}>${fmtEUR(m.totalDividends)}</strong></div>
       </div>
     </div>
 
@@ -1095,7 +1256,7 @@ function renderSummary(m) {
             <p class="card-sub">Σύγκριση επενδυτικών λογαριασμών & διαθεσίμων</p>
           </div>
         </div>
-        <div class="chart-box"><canvas id="chart-bar"></canvas></div>
+        <div class="chart-box ${priv}" ${privClick}><canvas id="chart-bar"></canvas></div>
       </div>
     </div>
 
@@ -1125,7 +1286,7 @@ function renderSummary(m) {
           <tfoot>
             <tr class="tfoot-row">
               <td colspan="2">Σύνολο Περιουσίας (Άθροισμα)</td>
-              <td class="num pos">${fmtEUR(m.totalWealth)}</td>
+              <td class="num pos"><span class="${priv}" ${privClick}>${fmtEUR(m.totalWealth)}</span></td>
               <td class="num">100,00%</td>
               <td></td>
             </tr>
@@ -1303,20 +1464,28 @@ function renderStocks(m) {
   </tr>`).join("");
 
   el.innerHTML = `
-    <div class="grid-6">
-      <div class="kpi-card highlight">
+    <div class="grid-3">
+      <div class="kpi-card">
         <div class="kpi-label">Πραγματικά Επενδεδυμένο (από τσέπη)</div>
-        <div class="kpi-value pos">${fmtEUR(m.outOfPocketXA)}</div>
+        <div class="kpi-value">${fmtEUR(m.outOfPocketXA)}</div>
         <div class="kpi-sub">Βάση υπολογισμού όλων των % απόδοσης</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Τρέχουσα Αξία (+ Ταμειακά)</div>
         <div class="kpi-value">${fmtEUR(m.totalXAWithCash)}</div>
-        <div class="kpi-sub">
-          Μετοχές ${fmtEUR(m.stocksValue)} + Ταμειακά ${fmtEUR(m.cashXA)}<br/>
-          <span class="badge ${m.xaNetGain >= 0 ? 'badge-pos' : 'badge-neg'}" style="margin-top:4px">${fmtPct(m.xaNetGainPct)} (${m.xaNetGain >= 0 ? '+' : ''}${fmtEUR(m.xaNetGain)}) επί επενδ.</span>
-        </div>
+        <div class="kpi-sub">Μετοχές ${fmtEUR(m.stocksValue)} + Ταμειακά ${fmtEUR(m.cashXA)}</div>
       </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Συνολική Απόδοση Μετοχών (επί επενδ.)</div>
+        <div class="kpi-dual">
+          <span class="kpi-pct-big ${m.xaNetGain >= 0 ? 'pos' : 'neg'}">${fmtPct(m.xaNetGainPct)}</span>
+          <span class="kpi-eur-sub ${m.xaNetGain >= 0 ? 'pos' : 'neg'}">(${m.xaNetGain >= 0 ? '+' : ''}${fmtEUR(m.xaNetGain)})</span>
+        </div>
+        <div class="kpi-sub">Συνολικό κέρδος επί πραγματικά επενδεδυμένου (${fmtEUR(m.outOfPocketXA)})</div>
+      </div>
+    </div>
+
+    <div class="grid-4">
       <div class="kpi-card">
         <div class="kpi-label">Κέρδος από Πωλήσεις</div>
         <div class="kpi-value ${m.salesProfit >= 0 ? 'pos' : 'neg'}">${fmtEUR(m.salesProfit)}</div>
@@ -1901,10 +2070,13 @@ function renderRevolut(m) {
         <div class="kpi-value">${fmtEUR(m.revTotalCost)}</div>
         <div class="kpi-sub">Ισοτιμία EUR/USD: ${fmtNum(state.eurUsd, 4)}</div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card highlight">
         <div class="kpi-label">Συνολικό Κέρδος / Ζημία Revolut</div>
-        <div class="kpi-value ${revGain >= 0 ? 'pos' : 'neg'}">${revGain >= 0 ? '+' : ''}${fmtEUR(revGain)}</div>
-        <div class="kpi-sub"><span class="badge ${revGain >= 0 ? 'badge-pos' : 'badge-neg'}">${fmtPct(revGainPct)}</span></div>
+        <div class="kpi-dual">
+          <span class="kpi-pct-big ${revGain >= 0 ? 'pos' : 'neg'}">${fmtPct(revGainPct)}</span>
+          <span class="kpi-eur-sub ${revGain >= 0 ? 'pos' : 'neg'}">(${revGain >= 0 ? '+' : ''}${fmtEUR(revGain)})</span>
+        </div>
+        <div class="kpi-sub">Επί συνολικού κόστους Revolut (${fmtEUR(m.revTotalCost)})</div>
       </div>
     </div>
 
