@@ -2,9 +2,9 @@ name: Update Portfolio Prices
 
 on:
   schedule:
-    # Κάθε 30 λεπτά, Δευτέρα-Παρασκευή, 07:00-21:30 UTC (ώρες Χ.Α. & ΗΠΑ)
+    # Κάθε 30 λεπτά, Δευτέρα-Παρασκευή, 07:00-21:30 UTC (ώρες Χ.Α. & Ευρώπης/ΗΠΑ)
     - cron: '*/30 7-21 * * 1-5'
-  workflow_dispatch: # Επιτρέπει χειροκίνητη εκτέλεση όποτε θέλεις
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -21,73 +21,130 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install yfinance
-        run: pip install --quiet yfinance
+      - name: Install dependencies
+        run: pip install --quiet yfinance requests
 
       - name: Fetch latest prices
         run: |
           python - << 'EOF'
           import json
+          import re
           from datetime import datetime, timezone
+          import requests
           import yfinance as yf
 
-          # Εδώ προσθέτεις όποιο νέο ticker αγοράσεις στο μέλλον (π.χ. "NVDA", "AAPL")
+          # 1. Revolut ETF + 40+ μεγαλύτερες εταιρείες Χ.Α.
           TICKERS = [
-              # Ελληνικές Μετοχές (Χ.Α. - Πειραιώς)
-              "ELPE.AT",
-              "ADMIE.AT",
-              "PPC.AT",
-              "BIOSK.AT",
-              "LAMDA.AT",
-              "MTLN.AT",
-              "MYTIL.AT",
-              "ALWN.AT",
-              "OPAP.AT",
-              "PPA.AT",
-              # Revolut ETF & Μετοχές
+              # --- Revolut ETF ---
               "EXUS.DE",
-              # Μηνιαία Α/Κ (όσα υποστηρίζονται από Yahoo Finance)
-              "GRF000221009",
-              "GRF000213006",
-              "GRF000237005",
+
+              # --- 40+ Μεγαλύτερες Εταιρείες Χρηματιστηρίου Αθηνών ---
+              "EEE.AT",       # Coca-Cola HBC
+              "EUROB.AT",     # Eurobank
+              "ETE.AT",       # Εθνική Τράπεζα
+              "TPEIR.AT",     # Τράπεζα Πειραιώς
+              "ALPHA.AT",     # Alpha Bank
+              "OPAP.AT",      # ΟΠΑΠ / Allwyn
+              "ALWN.AT",      # Allwyn (εναλλακτικό)
+              "HTO.AT",       # ΟΤΕ
+              "MTLN.AT",      # Metlen Energy & Metals
+              "MYTIL.AT",     # Metlen (παλιό ticker)
+              "PPC.AT",       # ΔΕΗ
+              "BELA.AT",      # Jumbo
+              "TITC.AT",      # Titan Cement
+              "MOH.AT",       # Motor Oil
+              "ELPE.AT",      # Helleniq Energy (ΕΛΠΕ)
+              "GEKTERNA.AT",  # ΓΕΚ ΤΕΡΝΑ
+              "CENER.AT",     # Cenergy Holdings
+              "BOCHGR.AT",    # Bank of Cyprus
+              "AIA.AT",       # Διεθνής Αερολιμένας Αθηνών (ΔΑΑ)
+              "VIO.AT",       # Viohalco
+              "LAMDA.AT",     # Lamda Development
+              "AEGN.AT",      # Aegean Airlines
+              "PPA.AT",       # ΟΛΠ
+              "OPTIMA.AT",    # Optima Bank
+              "AKTR.AT",      # Aktor (Intrakat)
+              "SAR.AT",       # Σαράντης
+              "ELHA.AT",      # ElvalHalcor
+              "EYDAP.AT",     # ΕΥΔΑΠ
+              "ADMIE.AT",     # ΑΔΜΗΕ
+              "OTOEL.AT",     # Autohellas
+              "PRODEA.AT",    # Prodea Investments
+              "QUEST.AT",     # Quest Holdings
+              "INLOT.AT",     # Intralot
+              "EXAE.AT",      # ΕΧΑΕ
+              "KRI.AT",       # Κρι-Κρι
+              "OLTH.AT",      # ΟΛΘ
+              "FOURK.AT",     # Fourlis
+              "BRIQ.AT",      # BriQ Properties
+              "PLAT.AT",      # Πλαστικά Θράκης
+              "PROF.AT",      # Profile Software
+              "AVAX.AT",      # Άβαξ
+              "BIOSK.AT",     # Unibios
+              "TELL.AT",      # Τράπεζα της Ελλάδος
+              "DIMAND.AT",    # Dimand
+              "NOVAL.AT",     # Noval Property
+              "TRADE.AT",     # Trade Estates
           ]
 
-          def get_price(symbol):
+          # 2. Τα 3 Αμοιβαία Κεφάλαια της Alpha Bank (Μηνιαίες Καταβολές)
+          ALPHA_FUNDS = [
+              "GRF000221009",  # Alpha Global Blue Chips (70%)
+              "GRF000213006",  # Alpha Global Allocation (25%)
+              "GRF000237005",  # Alpha Euro Aggregate (5%)
+          ]
+
+          def get_yf_price(symbol):
               try:
                   t = yf.Ticker(symbol)
                   price = None
                   currency = "EUR"
-
                   try:
                       fi = t.fast_info
                       price = fi.get("lastPrice") or fi.get("regularMarketPreviousClose")
                       currency = fi.get("currency") or "EUR"
                   except Exception:
                       pass
-
                   if price is None:
                       hist = t.history(period="5d")
                       if not hist.empty:
                           price = float(hist["Close"].dropna().iloc[-1])
-
                   if price is not None and price > 0:
                       return {"price": round(float(price), 4), "currency": currency}
               except Exception as e:
-                  print(f"Skip {symbol}: {e}")
+                  print(f"YF skip {symbol}: {e}")
               return None
 
-          # Ισοτιμία EUR/USD για αυτόματη μετατροπή μετοχών σε δολάρια
-          fx = get_price("EURUSD=X")
+          def get_ft_fund_price(isin):
+              """Τραβάει την τελευταία τιμή NAV σε EUR από Financial Times (markets.ft.com)."""
+              url = f"https://markets.ft.com/data/funds/tearsheet/summary?s={isin}:EUR"
+              headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+              try:
+                  r = requests.get(url, headers=headers, timeout=15)
+                  if r.status_code == 200:
+                      m = re.search(r'class="mod-ui-data-list__value">([0-9.,]+)<', r.text)
+                      if m:
+                          val = float(m.group(1).replace(",", ""))
+                          if val > 0:
+                              return {"price": round(val, 4), "currency": "EUR"}
+              except Exception as e:
+                  print(f"FT skip {isin}: {e}")
+              return None
+
+          # Ισοτιμία EUR/USD
+          fx = get_yf_price("EURUSD=X")
           eur_usd = fx["price"] if fx else 1.08
 
           prices = {}
+
+          # Λήψη τιμών Μετοχών & ETF
           for sym in TICKERS:
-              res = get_price(sym)
+              res = get_yf_price(sym)
               if res:
                   prices[sym] = res
                   print(f"OK {sym}: {res['price']} {res['currency']}")
 
-          # Αντιστοίχιση εναλλακτικών tickers (Metlen / Allwyn-OPAP)
+          # Αντιστοίχιση εναλλακτικών tickers (Metlen & Allwyn/OPAP)
           if "MTLN.AT" in prices and "MYTIL.AT" not in prices:
               prices["MYTIL.AT"] = prices["MTLN.AT"]
           elif "MYTIL.AT" in prices and "MTLN.AT" not in prices:
@@ -98,6 +155,15 @@ jobs:
           elif "OPAP.AT" in prices and "ALWN.AT" not in prices:
               prices["ALWN.AT"] = prices["OPAP.AT"]
 
+          # Λήψη τιμών των 3 Α/Κ Alpha Bank (πρώτα FT, αλλιώς Yahoo)
+          for isin in ALPHA_FUNDS:
+              res = get_ft_fund_price(isin) or get_yf_price(isin)
+              if res:
+                  prices[isin] = res
+                  print(f"OK FUND {isin}: {res['price']} {res['currency']}")
+              else:
+                  print(f"WARN: Δεν βρέθηκε τιμή για {isin}")
+
           output = {
               "updatedAt": datetime.now(timezone.utc).isoformat(),
               "eurUsd": eur_usd,
@@ -107,7 +173,7 @@ jobs:
           with open("prices.json", "w", encoding="utf-8") as f:
               json.dump(output, f, ensure_ascii=False, indent=2)
 
-          print(f"Saved prices.json with {len(prices)} tickers (EUR/USD={eur_usd})")
+          print(f"Saved prices.json with {len(prices)} items (EUR/USD={eur_usd})")
           EOF
 
       - name: Commit and push prices.json
