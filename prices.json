@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T10:14:40.026357+00:00",
+  "updatedAt": "2026-12-07T10:16:42.077896+00:00",
   "eurUsd": 1.0857,
   "prices": {
     "ELPE.AT": {
@@ -7,7 +7,7 @@
       "currency": "EUR"
     },
     "ADMIE.AT": {
-      "price": 4.505,
+      "price": 4.51,
       "currency": "EUR"
     },
     "PPC.AT": {
@@ -15,11 +15,11 @@
       "currency": "EUR"
     },
     "BIOSK.AT": {
-      "price": 2.0,
+      "price": 1.998,
       "currency": "EUR"
     },
     "LAMDA.AT": {
-      "price": 5.445,
+      "price": 5.47,
       "currency": "EUR"
     },
     "MTLN.AT": {
@@ -27,15 +27,15 @@
       "currency": "EUR"
     },
     "ALWN.AT": {
-      "price": 10.1,
+      "price": 10.12,
       "currency": "EUR"
     },
     "PPA.AT": {
-      "price": 42.45,
+      "price": 42.65,
       "currency": "EUR"
     },
     "EXUS.DE": {
-      "price": 40.865,
+      "price": 40.855,
       "currency": "EUR"
     },
     "MYTIL.AT": {
@@ -43,7 +43,7 @@
       "currency": "EUR"
     },
     "OPAP.AT": {
-      "price": 10.1,
+      "price": 10.12,
       "currency": "EUR"
     }
   }
