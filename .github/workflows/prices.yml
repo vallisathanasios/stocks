@@ -1,0 +1,119 @@
+name: Update Portfolio Prices
+
+on:
+  schedule:
+    # Κάθε 30 λεπτά, Δευτέρα-Παρασκευή, 07:00-21:30 UTC (ώρες Χ.Α. & ΗΠΑ)
+    - cron: '*/30 7-21 * * 1-5'
+  workflow_dispatch: # Επιτρέπει χειροκίνητη εκτέλεση όποτε θέλεις
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install yfinance
+        run: pip install --quiet yfinance
+
+      - name: Fetch latest prices
+        run: |
+          python - << 'EOF'
+          import json
+          from datetime import datetime, timezone
+          import yfinance as yf
+
+          # Εδώ προσθέτεις όποιο νέο ticker αγοράσεις στο μέλλον (π.χ. "NVDA", "AAPL")
+          TICKERS = [
+              # Ελληνικές Μετοχές (Χ.Α. - Πειραιώς)
+              "ELPE.AT",
+              "ADMIE.AT",
+              "PPC.AT",
+              "BIOSK.AT",
+              "LAMDA.AT",
+              "MTLN.AT",
+              "MYTIL.AT",
+              "ALWN.AT",
+              "OPAP.AT",
+              "PPA.AT",
+              # Revolut ETF & Μετοχές
+              "EXUS.DE",
+              # Μηνιαία Α/Κ (όσα υποστηρίζονται από Yahoo Finance)
+              "GRF000221009",
+              "GRF000213006",
+              "GRF000237005",
+          ]
+
+          def get_price(symbol):
+              try:
+                  t = yf.Ticker(symbol)
+                  price = None
+                  currency = "EUR"
+
+                  try:
+                      fi = t.fast_info
+                      price = fi.get("lastPrice") or fi.get("regularMarketPreviousClose")
+                      currency = fi.get("currency") or "EUR"
+                  except Exception:
+                      pass
+
+                  if price is None:
+                      hist = t.history(period="5d")
+                      if not hist.empty:
+                          price = float(hist["Close"].dropna().iloc[-1])
+
+                  if price is not None and price > 0:
+                      return {"price": round(float(price), 4), "currency": currency}
+              except Exception as e:
+                  print(f"Skip {symbol}: {e}")
+              return None
+
+          # Ισοτιμία EUR/USD για αυτόματη μετατροπή μετοχών σε δολάρια
+          fx = get_price("EURUSD=X")
+          eur_usd = fx["price"] if fx else 1.08
+
+          prices = {}
+          for sym in TICKERS:
+              res = get_price(sym)
+              if res:
+                  prices[sym] = res
+                  print(f"OK {sym}: {res['price']} {res['currency']}")
+
+          # Αντιστοίχιση εναλλακτικών tickers (Metlen / Allwyn-OPAP)
+          if "MTLN.AT" in prices and "MYTIL.AT" not in prices:
+              prices["MYTIL.AT"] = prices["MTLN.AT"]
+          elif "MYTIL.AT" in prices and "MTLN.AT" not in prices:
+              prices["MTLN.AT"] = prices["MYTIL.AT"]
+
+          if "ALWN.AT" in prices and "OPAP.AT" not in prices:
+              prices["OPAP.AT"] = prices["ALWN.AT"]
+          elif "OPAP.AT" in prices and "ALWN.AT" not in prices:
+              prices["ALWN.AT"] = prices["OPAP.AT"]
+
+          output = {
+              "updatedAt": datetime.now(timezone.utc).isoformat(),
+              "eurUsd": eur_usd,
+              "prices": prices,
+          }
+
+          with open("prices.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, ensure_ascii=False, indent=2)
+
+          print(f"Saved prices.json with {len(prices)} tickers (EUR/USD={eur_usd})")
+          EOF
+
+      - name: Commit and push prices.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git diff --staged --quiet || git commit -m "Auto-update prices.json"
+          git push
