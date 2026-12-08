@@ -1,73 +1,73 @@
 {
-  "updatedAt": "2026-12-08T08:19:55.502484+00:00",
-  "eurUsd": 1.087,
+  "updatedAt": "2026-12-08T09:40:57.601143+00:00",
+  "eurUsd": 1.0853,
   "prices": {
     "EXUS.DE": {
-      "price": 40.655,
+      "price": 40.805,
       "currency": "EUR"
     },
     "EEE.AT": {
-      "price": 53.9,
+      "price": 53.4,
       "currency": "EUR"
     },
     "EUROB.AT": {
-      "price": 4.79,
+      "price": 4.874,
       "currency": "EUR"
     },
     "ETE.AT": {
-      "price": 16.635,
+      "price": 16.89,
       "currency": "EUR"
     },
     "TPEIR.AT": {
-      "price": 9.43,
+      "price": 9.566,
       "currency": "EUR"
     },
     "ALPHA.AT": {
-      "price": 4.298,
+      "price": 4.41,
       "currency": "EUR"
     },
     "ALWN.AT": {
-      "price": 10.15,
+      "price": 10.1,
       "currency": "EUR"
     },
     "HTO.AT": {
-      "price": 18.75,
+      "price": 18.72,
       "currency": "EUR"
     },
     "MTLN.AT": {
-      "price": 41.38,
+      "price": 41.5,
       "currency": "EUR"
     },
     "PPC.AT": {
-      "price": 22.56,
+      "price": 22.62,
       "currency": "EUR"
     },
     "BELA.AT": {
-      "price": 28.2,
+      "price": 27.98,
       "currency": "EUR"
     },
     "TITC.AT": {
-      "price": 46.5,
+      "price": 46.78,
       "currency": "EUR"
     },
     "MOH.AT": {
-      "price": 59.45,
+      "price": 59.25,
       "currency": "EUR"
     },
     "ELPE.AT": {
-      "price": 17.89,
+      "price": 18.36,
       "currency": "EUR"
     },
     "GEKTERNA.AT": {
-      "price": 44.2,
+      "price": 45.02,
       "currency": "EUR"
     },
     "CENER.AT": {
-      "price": 20.8,
+      "price": 21.22,
       "currency": "EUR"
     },
     "BOCHGR.AT": {
-      "price": 10.44,
+      "price": 10.49,
       "currency": "EUR"
     },
     "AIA.AT": {
@@ -75,15 +75,15 @@
       "currency": "EUR"
     },
     "VIO.AT": {
-      "price": 14.34,
+      "price": 14.46,
       "currency": "EUR"
     },
     "LAMDA.AT": {
-      "price": 5.375,
+      "price": 5.425,
       "currency": "EUR"
     },
     "AEGN.AT": {
-      "price": 11.01,
+      "price": 11.04,
       "currency": "EUR"
     },
     "PPA.AT": {
@@ -91,43 +91,43 @@
       "currency": "EUR"
     },
     "OPTIMA.AT": {
-      "price": 16.1,
+      "price": 16.16,
       "currency": "EUR"
     },
     "AKTR.AT": {
-      "price": 8.5,
+      "price": 8.62,
       "currency": "EUR"
     },
     "SAR.AT": {
-      "price": 12.36,
+      "price": 12.3,
       "currency": "EUR"
     },
     "ELHA.AT": {
-      "price": 3.205,
+      "price": 3.22,
       "currency": "EUR"
     },
     "EYDAP.AT": {
-      "price": 13.02,
+      "price": 12.94,
       "currency": "EUR"
     },
     "ADMIE.AT": {
-      "price": 4.52,
+      "price": 4.515,
       "currency": "EUR"
     },
     "OTOEL.AT": {
-      "price": 10.26,
+      "price": 10.3,
       "currency": "EUR"
     },
     "PRODEA.AT": {
-      "price": 3.4,
+      "price": 3.38,
       "currency": "EUR"
     },
     "QUEST.AT": {
-      "price": 7.16,
+      "price": 7.19,
       "currency": "EUR"
     },
     "EXAE.AT": {
-      "price": 10.0,
+      "price": 10.14,
       "currency": "EUR"
     },
     "KRI.AT": {
@@ -143,19 +143,19 @@
       "currency": "EUR"
     },
     "PLAT.AT": {
-      "price": 5.18,
+      "price": 5.2,
       "currency": "EUR"
     },
     "PROF.AT": {
-      "price": 9.86,
+      "price": 9.91,
       "currency": "EUR"
     },
     "AVAX.AT": {
-      "price": 3.11,
+      "price": 3.125,
       "currency": "EUR"
     },
     "BIOSK.AT": {
-      "price": 1.974,
+      "price": 1.998,
       "currency": "EUR"
     },
     "TELL.AT": {
@@ -163,7 +163,7 @@
       "currency": "EUR"
     },
     "DIMAND.AT": {
-      "price": 14.55,
+      "price": 14.5,
       "currency": "EUR"
     },
     "NOVAL.AT": {
@@ -171,11 +171,11 @@
       "currency": "EUR"
     },
     "MYTIL.AT": {
-      "price": 41.38,
+      "price": 41.5,
       "currency": "EUR"
     },
     "OPAP.AT": {
-      "price": 10.15,
+      "price": 10.1,
       "currency": "EUR"
     }
   }
