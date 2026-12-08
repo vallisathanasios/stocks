@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-08T15:28:52.862507+00:00",
-  "eurUsd": 1.0851,
+  "updatedAt": "2026-12-08T16:34:40.523466+00:00",
+  "eurUsd": 1.0873,
   "prices": {
     "EXUS.DE": {
-      "price": 40.645,
+      "price": 40.515,
       "currency": "EUR"
     },
     "EEE.AT": {
@@ -139,7 +139,7 @@
       "currency": "EUR"
     },
     "BRIQ.AT": {
-      "price": 3.4,
+      "price": 3.36,
       "currency": "EUR"
     },
     "PLAT.AT": {
@@ -155,7 +155,7 @@
       "currency": "EUR"
     },
     "BIOSK.AT": {
-      "price": 1.996,
+      "price": 1.982,
       "currency": "EUR"
     },
     "TELL.AT": {
