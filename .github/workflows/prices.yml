@@ -2,7 +2,7 @@ name: Update Portfolio Prices
 
 on:
   schedule:
-    # Κάθε 30 λεπτά, Δευτέρα-Παρασκευή, 07:00-21:30 UTC (ώρες Χ.Α. & Ευρώπης/ΗΠΑ)
+    # Κάθε 30 λεπτά, Δευτέρα-Παρασκευή, 07:00-21:30 UTC (ώρες Χ.Α., Ευρώπης & ΗΠΑ)
     - cron: '*/30 7-21 * * 1-5'
   workflow_dispatch:
 
@@ -33,10 +33,42 @@ jobs:
           import requests
           import yfinance as yf
 
-          # 1. Revolut ETF + 40+ μεγαλύτερες εταιρείες Χ.Α.
+          # 1. Revolut ETFs, Μεγάλες Μετοχές ΗΠΑ/Ευρώπης & 40+ Ελληνικές Μετοχές Χ.Α.
           TICKERS = [
-              # --- Revolut ETF ---
-              "EXUS.DE",
+              # --- Revolut ETFs ---
+              "EXUS.DE",      # Xtrackers MSCI World ex USA
+              "VWCE.DE",      # Vanguard FTSE All-World
+              "VUAA.DE",      # Vanguard S&P 500
+              "CSPX.L",       # iShares Core S&P 500
+              "EQQQ.DE",      # Invesco Nasdaq-100
+
+              # --- Revolut Μεμονωμένες Μετοχές (ΗΠΑ & Ευρώπη) ---
+              "NVDA",         # NVIDIA
+              "MU",           # Micron Technology
+              "AAPL",         # Apple
+              "MSFT",         # Microsoft
+              "AMZN",         # Amazon
+              "GOOGL",        # Alphabet (Google)
+              "META",         # Meta Platforms
+              "TSLA",         # Tesla
+              "AMD",          # AMD
+              "AVGO",         # Broadcom
+              "TSM",          # TSMC
+              "ASML",         # ASML
+              "INTC",         # Intel
+              "PLTR",         # Palantir
+              "NFLX",         # Netflix
+              "ORCL",         # Oracle
+              "CRM",          # Salesforce
+              "V",            # Visa
+              "MA",           # Mastercard
+              "JPM",          # JPMorgan Chase
+              "BRK-B",        # Berkshire Hathaway
+              "LLY",          # Eli Lilly
+              "NVO",          # Novo Nordisk
+              "UBER",         # Uber
+              "SPOT",         # Spotify
+              "COIN",         # Coinbase
 
               # --- 40+ Μεγαλύτερες Εταιρείες Χρηματιστηρίου Αθηνών ---
               "EEE.AT",       # Coca-Cola HBC
