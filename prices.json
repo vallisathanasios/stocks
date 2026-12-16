@@ -1,153 +1,153 @@
 {
-  "updatedAt": "2026-12-16T14:38:16.738599+00:00",
-  "eurUsd": 1.0708,
+  "updatedAt": "2026-12-16T15:29:35.813034+00:00",
+  "eurUsd": 1.0695,
   "prices": {
     "EXUS.DE": {
-      "price": 39.125,
+      "price": 39.01,
       "currency": "EUR"
     },
     "VWCE.DE": {
-      "price": 162.18,
+      "price": 161.98,
       "currency": "EUR"
     },
     "VUAA.DE": {
-      "price": 125.6,
+      "price": 125.35,
       "currency": "EUR"
     },
     "CSPX.L": {
-      "price": 749.53,
+      "price": 748.78,
       "currency": "USD"
     },
     "EQQQ.DE": {
-      "price": 596.3,
+      "price": 596.6,
       "currency": "EUR"
     },
     "NVDA": {
-      "price": 123.24,
+      "price": 120.52,
       "currency": "USD"
     },
     "MU": {
-      "price": 795.635,
+      "price": 790.96,
       "currency": "USD"
     },
     "AAPL": {
-      "price": 323.7,
+      "price": 326.505,
       "currency": "USD"
     },
     "MSFT": {
-      "price": 420.7,
+      "price": 421.02,
       "currency": "USD"
     },
     "AMZN": {
-      "price": 247.05,
+      "price": 247.65,
       "currency": "USD"
     },
     "GOOGL": {
-      "price": 260.4166,
+      "price": 262.0,
       "currency": "USD"
     },
     "META": {
-      "price": 668.745,
+      "price": 674.2925,
       "currency": "USD"
     },
     "TSLA": {
-      "price": 364.47,
+      "price": 364.46,
       "currency": "USD"
     },
     "AMD": {
-      "price": 439.75,
+      "price": 444.03,
       "currency": "USD"
     },
     "AVGO": {
-      "price": 363.645,
+      "price": 360.9651,
       "currency": "USD"
     },
     "TSM": {
-      "price": 332.135,
+      "price": 331.615,
       "currency": "USD"
     },
     "ASML": {
-      "price": 1336.8199,
+      "price": 1331.525,
       "currency": "USD"
     },
     "INTC": {
-      "price": 54.31,
+      "price": 52.71,
       "currency": "USD"
     },
     "PLTR": {
-      "price": 179.76,
+      "price": 180.84,
       "currency": "USD"
     },
     "NFLX": {
-      "price": 58.6,
+      "price": 58.61,
       "currency": "USD"
     },
     "ORCL": {
-      "price": 113.71,
+      "price": 111.13,
       "currency": "USD"
     },
     "CRM": {
-      "price": 157.1,
+      "price": 154.4663,
       "currency": "USD"
     },
     "V": {
-      "price": 415.44,
+      "price": 418.65,
       "currency": "USD"
     },
     "MA": {
-      "price": 636.295,
+      "price": 640.44,
       "currency": "USD"
     },
     "JPM": {
-      "price": 288.81,
+      "price": 290.1815,
       "currency": "USD"
     },
     "BRK-B": {
-      "price": 551.645,
+      "price": 555.225,
       "currency": "USD"
     },
     "LLY": {
-      "price": 1325.0,
+      "price": 1338.155,
       "currency": "USD"
     },
     "NVO": {
-      "price": 39.495,
+      "price": 39.8802,
       "currency": "USD"
     },
     "UBER": {
-      "price": 57.14,
+      "price": 56.56,
       "currency": "USD"
     },
     "SPOT": {
-      "price": 602.07,
+      "price": 605.29,
       "currency": "USD"
     },
     "COIN": {
-      "price": 88.15,
+      "price": 87.365,
       "currency": "USD"
     },
     "EEE.AT": {
-      "price": 54.7,
+      "price": 54.6,
       "currency": "EUR"
     },
     "EUROB.AT": {
-      "price": 4.579,
+      "price": 4.583,
       "currency": "EUR"
     },
     "ETE.AT": {
-      "price": 15.08,
+      "price": 15.0,
       "currency": "EUR"
     },
     "TPEIR.AT": {
-      "price": 8.854,
+      "price": 8.768,
       "currency": "EUR"
     },
     "ALPHA.AT": {
-      "price": 3.938,
+      "price": 3.901,
       "currency": "EUR"
     },
     "ALWN.AT": {
-      "price": 9.098,
+      "price": 9.018,
       "currency": "EUR"
     },
     "HTO.AT": {
@@ -155,23 +155,23 @@
       "currency": "EUR"
     },
     "MTLN.AT": {
-      "price": 39.54,
+      "price": 39.4,
       "currency": "EUR"
     },
     "PPC.AT": {
-      "price": 21.0,
+      "price": 20.9,
       "currency": "EUR"
     },
     "BELA.AT": {
-      "price": 27.18,
+      "price": 26.96,
       "currency": "EUR"
     },
     "TITC.AT": {
-      "price": 40.08,
+      "price": 39.5,
       "currency": "EUR"
     },
     "MOH.AT": {
-      "price": 50.15,
+      "price": 49.12,
       "currency": "EUR"
     },
     "ELPE.AT": {
@@ -179,59 +179,59 @@
       "currency": "EUR"
     },
     "GEKTERNA.AT": {
-      "price": 39.88,
+      "price": 39.12,
       "currency": "EUR"
     },
     "CENER.AT": {
-      "price": 18.76,
+      "price": 18.7,
       "currency": "EUR"
     },
     "BOCHGR.AT": {
-      "price": 10.08,
+      "price": 10.0,
       "currency": "EUR"
     },
     "AIA.AT": {
-      "price": 11.94,
+      "price": 11.68,
       "currency": "EUR"
     },
     "VIO.AT": {
-      "price": 12.24,
+      "price": 12.56,
       "currency": "EUR"
     },
     "LAMDA.AT": {
-      "price": 5.095,
+      "price": 5.045,
       "currency": "EUR"
     },
     "AEGN.AT": {
-      "price": 11.12,
+      "price": 11.07,
       "currency": "EUR"
     },
     "PPA.AT": {
-      "price": 42.6,
+      "price": 42.35,
       "currency": "EUR"
     },
     "OPTIMA.AT": {
-      "price": 14.27,
+      "price": 14.06,
       "currency": "EUR"
     },
     "AKTR.AT": {
-      "price": 7.15,
+      "price": 7.07,
       "currency": "EUR"
     },
     "SAR.AT": {
-      "price": 11.84,
+      "price": 11.78,
       "currency": "EUR"
     },
     "ELHA.AT": {
-      "price": 2.9,
+      "price": 2.895,
       "currency": "EUR"
     },
     "EYDAP.AT": {
-      "price": 11.02,
+      "price": 10.96,
       "currency": "EUR"
     },
     "ADMIE.AT": {
-      "price": 4.2,
+      "price": 4.23,
       "currency": "EUR"
     },
     "OTOEL.AT": {
@@ -239,47 +239,47 @@
       "currency": "EUR"
     },
     "PRODEA.AT": {
-      "price": 2.96,
+      "price": 3.0,
       "currency": "EUR"
     },
     "QUEST.AT": {
-      "price": 6.59,
+      "price": 6.76,
       "currency": "EUR"
     },
     "EXAE.AT": {
-      "price": 10.2,
+      "price": 10.1,
       "currency": "EUR"
     },
     "KRI.AT": {
-      "price": 41.5,
+      "price": 41.4,
       "currency": "EUR"
     },
     "OLTH.AT": {
-      "price": 36.9,
+      "price": 38.5,
       "currency": "EUR"
     },
     "BRIQ.AT": {
-      "price": 3.23,
+      "price": 3.32,
       "currency": "EUR"
     },
     "PLAT.AT": {
-      "price": 5.02,
+      "price": 4.965,
       "currency": "EUR"
     },
     "PROF.AT": {
-      "price": 9.28,
+      "price": 9.08,
       "currency": "EUR"
     },
     "AVAX.AT": {
-      "price": 2.84,
+      "price": 2.8,
       "currency": "EUR"
     },
     "BIOSK.AT": {
-      "price": 1.76,
+      "price": 1.77,
       "currency": "EUR"
     },
     "TELL.AT": {
-      "price": 14.75,
+      "price": 14.8,
       "currency": "EUR"
     },
     "DIMAND.AT": {
@@ -287,15 +287,15 @@
       "currency": "EUR"
     },
     "NOVAL.AT": {
-      "price": 2.35,
+      "price": 2.32,
       "currency": "EUR"
     },
     "MYTIL.AT": {
-      "price": 39.54,
+      "price": 39.4,
       "currency": "EUR"
     },
     "OPAP.AT": {
-      "price": 9.098,
+      "price": 9.018,
       "currency": "EUR"
     }
   }
