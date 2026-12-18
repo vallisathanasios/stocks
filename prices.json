@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T17:00:46.695344+00:00",
-  "eurUsd": 1.0695,
+  "updatedAt": "2026-12-18T17:29:34.282038+00:00",
+  "eurUsd": 1.0687,
   "prices": {
     "EXUS.DE": {
       "price": 40.2,
@@ -23,107 +23,107 @@
       "currency": "EUR"
     },
     "NVDA": {
-      "price": 138.32,
+      "price": 139.385,
       "currency": "USD"
     },
     "MU": {
-      "price": 789.11,
+      "price": 791.66,
       "currency": "USD"
     },
     "AAPL": {
-      "price": 337.7,
+      "price": 338.05,
       "currency": "USD"
     },
     "MSFT": {
-      "price": 449.29,
+      "price": 449.95,
       "currency": "USD"
     },
     "AMZN": {
-      "price": 265.87,
+      "price": 265.855,
       "currency": "USD"
     },
     "GOOGL": {
-      "price": 281.18,
+      "price": 282.1,
       "currency": "USD"
     },
     "META": {
-      "price": 713.15,
+      "price": 714.2572,
       "currency": "USD"
     },
     "TSLA": {
-      "price": 390.96,
+      "price": 391.725,
       "currency": "USD"
     },
     "AMD": {
-      "price": 510.0643,
+      "price": 513.5532,
       "currency": "USD"
     },
     "AVGO": {
-      "price": 392.37,
+      "price": 392.525,
       "currency": "USD"
     },
     "TSM": {
-      "price": 355.8763,
+      "price": 357.205,
       "currency": "USD"
     },
     "ASML": {
-      "price": 1416.27,
+      "price": 1423.85,
       "currency": "USD"
     },
     "INTC": {
-      "price": 57.9201,
+      "price": 58.0007,
       "currency": "USD"
     },
     "PLTR": {
-      "price": 204.7,
+      "price": 204.53,
       "currency": "USD"
     },
     "NFLX": {
-      "price": 62.015,
+      "price": 61.885,
       "currency": "USD"
     },
     "ORCL": {
-      "price": 120.77,
+      "price": 120.16,
       "currency": "USD"
     },
     "CRM": {
-      "price": 158.78,
+      "price": 158.075,
       "currency": "USD"
     },
     "V": {
-      "price": 431.165,
+      "price": 430.99,
       "currency": "USD"
     },
     "MA": {
-      "price": 659.68,
+      "price": 659.51,
       "currency": "USD"
     },
     "JPM": {
-      "price": 305.915,
+      "price": 306.53,
       "currency": "USD"
     },
     "BRK-B": {
-      "price": 576.53,
+      "price": 575.61,
       "currency": "USD"
     },
     "LLY": {
-      "price": 1311.09,
+      "price": 1311.26,
       "currency": "USD"
     },
     "NVO": {
-      "price": 38.785,
+      "price": 38.885,
       "currency": "USD"
     },
     "UBER": {
-      "price": 60.1,
+      "price": 59.995,
       "currency": "USD"
     },
     "SPOT": {
-      "price": 590.0,
+      "price": 591.37,
       "currency": "USD"
     },
     "COIN": {
-      "price": 92.3844,
+      "price": 91.862,
       "currency": "USD"
     },
     "EEE.AT": {
