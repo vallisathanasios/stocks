@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T21:06:32.371091+00:00",
-  "eurUsd": 1.0704,
+  "updatedAt": "2026-12-22T22:00:07.025862+00:00",
+  "eurUsd": 1.0703,
   "prices": {
     "EXUS.DE": {
       "price": 40.535,
@@ -63,7 +63,7 @@
       "currency": "USD"
     },
     "TSM": {
-      "price": 347.12,
+      "price": 347.09,
       "currency": "USD"
     },
     "ASML": {
@@ -83,43 +83,43 @@
       "currency": "USD"
     },
     "ORCL": {
-      "price": 118.02,
+      "price": 118.06,
       "currency": "USD"
     },
     "CRM": {
-      "price": 154.67,
+      "price": 154.69,
       "currency": "USD"
     },
     "V": {
-      "price": 438.7,
+      "price": 438.72,
       "currency": "USD"
     },
     "MA": {
-      "price": 669.64,
+      "price": 669.88,
       "currency": "USD"
     },
     "JPM": {
-      "price": 307.6,
+      "price": 307.5,
       "currency": "USD"
     },
     "BRK-B": {
-      "price": 584.0,
+      "price": 584.17,
       "currency": "USD"
     },
     "LLY": {
-      "price": 1321.91,
+      "price": 1321.72,
       "currency": "USD"
     },
     "NVO": {
-      "price": 38.775,
+      "price": 38.77,
       "currency": "USD"
     },
     "UBER": {
-      "price": 60.911,
+      "price": 60.92,
       "currency": "USD"
     },
     "SPOT": {
-      "price": 618.8075,
+      "price": 618.72,
       "currency": "USD"
     },
     "COIN": {
