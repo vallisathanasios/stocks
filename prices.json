@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-12-23T07:53:43.471403+00:00",
-  "eurUsd": 1.0686,
+  "updatedAt": "2026-12-23T08:41:52.887789+00:00",
+  "eurUsd": 1.0679,
   "prices": {
     "EXUS.DE": {
-      "price": 40.535,
+      "price": 40.7,
       "currency": "EUR"
     },
     "VWCE.DE": {
-      "price": 169.22,
+      "price": 169.96,
       "currency": "EUR"
     },
     "VUAA.DE": {
-      "price": 132.255,
+      "price": 132.965,
       "currency": "EUR"
     },
     "CSPX.L": {
-      "price": 788.77,
+      "price": 791.77,
       "currency": "USD"
     },
     "EQQQ.DE": {
-      "price": 625.4,
+      "price": 630.0,
       "currency": "EUR"
     },
     "NVDA": {
