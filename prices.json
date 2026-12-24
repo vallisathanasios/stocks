@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T12:33:55.630211+00:00",
-  "eurUsd": 1.0697,
+  "updatedAt": "2026-12-24T13:46:23.194404+00:00",
+  "eurUsd": 1.07,
   "prices": {
     "EXUS.DE": {
       "price": 40.855,
@@ -15,7 +15,7 @@
       "currency": "EUR"
     },
     "CSPX.L": {
-      "price": 799.82,
+      "price": 799.88,
       "currency": "USD"
     },
     "EQQQ.DE": {
