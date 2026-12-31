@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T10:38:17.631142+00:00",
-  "eurUsd": 1.0601,
+  "updatedAt": "2026-12-31T11:34:13.195855+00:00",
+  "eurUsd": 1.0595,
   "prices": {
     "EXUS.DE": {
       "price": 41.355,
@@ -15,7 +15,7 @@
       "currency": "EUR"
     },
     "CSPX.L": {
-      "price": 790.3,
+      "price": 790.5445,
       "currency": "USD"
     },
     "EQQQ.DE": {
@@ -131,15 +131,15 @@
       "currency": "EUR"
     },
     "EUROB.AT": {
-      "price": 4.733,
+      "price": 4.737,
       "currency": "EUR"
     },
     "ETE.AT": {
-      "price": 15.58,
+      "price": 15.615,
       "currency": "EUR"
     },
     "TPEIR.AT": {
-      "price": 9.178,
+      "price": 9.166,
       "currency": "EUR"
     },
     "ALPHA.AT": {
@@ -147,19 +147,19 @@
       "currency": "EUR"
     },
     "ALWN.AT": {
-      "price": 8.77,
+      "price": 8.734,
       "currency": "EUR"
     },
     "HTO.AT": {
-      "price": 20.66,
+      "price": 20.64,
       "currency": "EUR"
     },
     "MTLN.AT": {
-      "price": 41.0,
+      "price": 41.06,
       "currency": "EUR"
     },
     "PPC.AT": {
-      "price": 22.96,
+      "price": 23.04,
       "currency": "EUR"
     },
     "BELA.AT": {
@@ -167,35 +167,35 @@
       "currency": "EUR"
     },
     "TITC.AT": {
-      "price": 41.16,
+      "price": 41.08,
       "currency": "EUR"
     },
     "MOH.AT": {
-      "price": 53.3,
+      "price": 53.35,
       "currency": "EUR"
     },
     "ELPE.AT": {
-      "price": 17.32,
+      "price": 17.39,
       "currency": "EUR"
     },
     "GEKTERNA.AT": {
-      "price": 42.56,
+      "price": 43.12,
       "currency": "EUR"
     },
     "CENER.AT": {
-      "price": 21.8,
+      "price": 21.84,
       "currency": "EUR"
     },
     "BOCHGR.AT": {
-      "price": 10.46,
+      "price": 10.47,
       "currency": "EUR"
     },
     "AIA.AT": {
-      "price": 11.71,
+      "price": 11.68,
       "currency": "EUR"
     },
     "VIO.AT": {
-      "price": 13.82,
+      "price": 13.8,
       "currency": "EUR"
     },
     "LAMDA.AT": {
@@ -203,11 +203,11 @@
       "currency": "EUR"
     },
     "AEGN.AT": {
-      "price": 11.69,
+      "price": 11.68,
       "currency": "EUR"
     },
     "PPA.AT": {
-      "price": 43.35,
+      "price": 43.85,
       "currency": "EUR"
     },
     "OPTIMA.AT": {
@@ -215,7 +215,7 @@
       "currency": "EUR"
     },
     "AKTR.AT": {
-      "price": 7.54,
+      "price": 7.5,
       "currency": "EUR"
     },
     "SAR.AT": {
@@ -223,15 +223,15 @@
       "currency": "EUR"
     },
     "ELHA.AT": {
-      "price": 3.1,
+      "price": 3.115,
       "currency": "EUR"
     },
     "EYDAP.AT": {
-      "price": 11.1,
+      "price": 11.12,
       "currency": "EUR"
     },
     "ADMIE.AT": {
-      "price": 4.43,
+      "price": 4.48,
       "currency": "EUR"
     },
     "OTOEL.AT": {
@@ -239,11 +239,11 @@
       "currency": "EUR"
     },
     "PRODEA.AT": {
-      "price": 3.16,
+      "price": 3.18,
       "currency": "EUR"
     },
     "QUEST.AT": {
-      "price": 7.44,
+      "price": 7.45,
       "currency": "EUR"
     },
     "EXAE.AT": {
@@ -251,7 +251,7 @@
       "currency": "EUR"
     },
     "KRI.AT": {
-      "price": 39.85,
+      "price": 40.05,
       "currency": "EUR"
     },
     "OLTH.AT": {
@@ -267,23 +267,23 @@
       "currency": "EUR"
     },
     "PROF.AT": {
-      "price": 9.45,
+      "price": 9.46,
       "currency": "EUR"
     },
     "AVAX.AT": {
-      "price": 3.01,
+      "price": 3.045,
       "currency": "EUR"
     },
     "BIOSK.AT": {
-      "price": 1.84,
+      "price": 1.83,
       "currency": "EUR"
     },
     "TELL.AT": {
-      "price": 14.9,
+      "price": 15.0,
       "currency": "EUR"
     },
     "DIMAND.AT": {
-      "price": 14.9,
+      "price": 14.95,
       "currency": "EUR"
     },
     "NOVAL.AT": {
@@ -291,11 +291,11 @@
       "currency": "EUR"
     },
     "MYTIL.AT": {
-      "price": 41.0,
+      "price": 41.06,
       "currency": "EUR"
     },
     "OPAP.AT": {
-      "price": 8.77,
+      "price": 8.734,
       "currency": "EUR"
     }
   }
